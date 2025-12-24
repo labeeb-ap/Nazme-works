@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="menu_qc_checking_model" name="Quality Checking"
+              action="action_before_qc_checking_records"
+              groups="dgz_collection_management.quality_checking_user_access"
+              sequence="10"/>
+
+    <menuitem id="menu_before_quality_checking"
+              name="Before QC"
+              action="action_before_qc_checking_records"
+              parent="menu_qc_checking_model"
+              groups="dgz_collection_management.quality_checking_user_access"
+              sequence="20"/>
+    <menuitem id="menu_after_quality_checking"
+              name="After QC"
+              action="action_after_qc_checking_records"
+              parent="menu_qc_checking_model"
+              groups="dgz_collection_management.quality_checking_user_access"
+              sequence="21"/>
+    <menuitem id="menu_quality_checking_all"
+              name="All QC"
+              action="action_after_qc_checking_records_all"
+              parent="menu_qc_checking_model"
+              groups="dgz_collection_management.quality_checking_administrator"
+              sequence="21"/>
+    <menuitem id="menu_return_quality_checking"
+              name="QC Return"
+              action="action_return_qc_checking_records"
+              parent="menu_qc_checking_model"
+              groups="dgz_collection_management.quality_checking_administrator"
+              sequence="21"/>
+    <menuitem id="menu_all_in_collection_details_records_new"
+              name="All Collection "
+              action="action_collection_details_model"
+              parent="menu_qc_checking_model"
+              groups="dgz_collection_management.quality_checking_user_access"
+              sequence="21"/>
+
+    <menuitem id="menu_collection_details_model" name="Collection Details"
+              action="action_outbound_details_model"
+              groups="dgz_collection_management.nazme_delivery_user_access"
+              sequence="10"/>
+    <!-- Add a New Menu Item -->
+    <menuitem id="menu_all_out_bound_records"
+              name="OUT BOUND"
+              action="action_outbound_details_model"
+              parent="menu_collection_details_model"
+              groups="dgz_collection_management.nazme_delivery_user_access"
+              sequence="20"/>
+    <menuitem id="menu_all_in_bound_records"
+              name="IN BOUND"
+              action="action_inbound_details_model"
+              parent="menu_collection_details_model"
+              groups="dgz_collection_management.nazme_delivery_user_access"
+              sequence="21"/>
+    <menuitem id="menu_all_in_collection_details_records"
+              name="All Collection Details"
+              action="action_collection_details_model"
+              parent="menu_collection_details_model"
+              groups="dgz_collection_management.nazme_delivery_user_administrator"
+              sequence="21"/>
+    <menuitem id="menu_quality_checking_all_new"
+              name="QC"
+              action="action_after_qc_checking_records_all_collection"
+              parent="menu_collection_details_model"
+              groups="dgz_collection_management.nazme_delivery_user_access"
+              sequence="21"/>
+
+    <menuitem id="art_print_menu" name="Production"
+              action="art_print_action_production_manager"
+              groups="dgz_collection_management.art_printing_administrator"
+              sequence="10"/>
+    <menuitem id="art_print_menu_child" name="Production"
+              action="art_print_action_production_manager"
+              parent="art_print_menu"
+              groups="dgz_collection_management.art_printing_user_access"
+              sequence="10"/>
+    <menuitem id="menu_all_in_production_details_records"
+              name="All production Details"
+              action="art_print_action"
+              parent="art_print_menu"
+              groups="dgz_collection_management.art_printing_administrator"
+              sequence="21"/>
+
+</odoo>

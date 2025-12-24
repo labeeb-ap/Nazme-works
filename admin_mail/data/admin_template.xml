@@ -1,0 +1,136 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="business_updates_administrator" model="mail.template">
+            <field name="name">Email: Business Updates</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="subject">Business Updates</field>
+            <field name="email_from">hello@naazme.com</field>
+<!--            <field name="email_from">erp@naazme.ae</field>-->
+            <field name="email_to">hareesh@naazme.com</field>
+            <field name="email_cc">Business updates</field>
+            <field name="body_html" type="html">
+                <div style="font-family: Arial, sans-serif; color: #333; padding: 20px; background-color: #f4f4f4;">
+                    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
+                        <h2 style="color: #2C3E50; border-bottom: 2px solid #3498DB; padding-bottom: 5px; text-align: center;">
+                            📢 Business Updates Summary (Per Salesperson)
+                        </h2>
+
+                        <p style="font-size: 16px; color: #555;">Dear Admin,</p>
+                        <p style="font-size: 16px; color: #555;">
+                            Here is the latest summary of business activities for each salesperson:
+                        </p>
+
+                        <t t-if="ctx.get('salesperson_data')">
+                            <t t-foreach="ctx['salesperson_data']" t-as="data">
+                                <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+                                    <h3 style="color: #2C3E50; border-bottom: 1px solid #3498DB; padding-bottom: 5px;">
+                                        <t t-esc="data['name']"/>
+                                    </h3>
+
+                                    <p>
+                                        <strong>Total Database:</strong>
+                                    </p>
+                                    <ul>
+                                        <li>Today Database:
+                                            <t t-esc="data['leads']['today']"/>
+                                        </li>
+                                        <li>Weekly Database:
+                                            <t t-esc="data['leads']['weekly']"/>
+                                        </li>
+                                        <li>Monthly Database:
+                                            <t t-esc="data['leads']['monthly']"/>
+                                        </li>
+                                    </ul>
+
+                                    <p>
+                                        <strong>Total Enquiries:</strong>
+                                    </p>
+                                    <ul>
+                                        <li>Today Enquiries:
+                                            <t t-esc="data['opportunities']['today']['count']"/>
+                                            opportunities,
+                                            <strong>Revenue: $</strong>
+                                            <t t-esc="data['opportunities']['today']['revenue']"/>
+                                        </li>
+                                        <li>Weekly Enquiries:
+                                            <t t-esc="data['opportunities']['weekly']['count']"/>
+                                            opportunities,
+                                            <strong>Revenue: $</strong>
+                                            <t t-esc="data['opportunities']['weekly']['revenue']"/>
+                                        </li>
+                                        <li>Monthly Enquiries:
+                                            <t t-esc="data['opportunities']['monthly']['count']"/>
+                                            opportunities,
+                                            <strong>Revenue: $</strong>
+                                            <t t-esc="data['opportunities']['monthly']['revenue']"/>
+                                        </li>
+                                        <li>Enquiries Stages:</li>
+                                        <ul>
+                                            <t t-foreach="data['opportunities_by_stage'].items()" t-as="stage">
+                                                <li>
+                                                    <strong><t t-esc="stage[0]"/>:
+                                                    </strong>
+                                                    Today:<t t-esc="stage[1]['today']"/>,
+                                                    Weekly:<t t-esc="stage[1]['weekly']"/>,
+                                                    Monthly:
+                                                    <t t-esc="stage[1]['monthly']"/>
+                                                </li>
+                                            </t>
+                                        </ul>
+
+                                    </ul>
+                                    <p>
+                                        <strong>Sales Orders:</strong>
+                                    </p>
+                                    <ul>
+                                        <li>Today:
+                                            <t t-esc="data['sales']['today']['count']"/>
+                                            orders,
+                                            <strong>Revenue: $</strong>
+                                            <t t-esc="data['sales']['today']['revenue']"/>
+                                        </li>
+                                        <li>Weekly:
+                                            <t t-esc="data['sales']['weekly']['count']"/>
+                                            orders,
+                                            <strong>Revenue: $</strong>
+                                            <t t-esc="data['sales']['weekly']['revenue']"/>
+                                        </li>
+                                        <li>Monthly:
+                                            <t t-esc="data['sales']['monthly']['count']"/>
+                                            orders,
+                                            <strong>Revenue: $</strong>
+                                            <t t-esc="data['sales']['monthly']['revenue']"/>
+                                        </li>
+                                    </ul>
+
+                                    <p>
+                                        <strong>Meetings:</strong>
+                                    </p>
+                                    <ul>
+                                        <li>Today:
+                                            <t t-esc="data['meetings']['today']"/>
+                                        </li>
+                                        <li>Weekly:
+                                            <t t-esc="data['meetings']['weekly']"/>
+                                        </li>
+                                        <li>Monthly:
+                                            <t t-esc="data['meetings']['monthly']"/>
+                                        </li>
+                                    </ul>
+
+                                </div>
+                            </t>
+                        </t>
+
+                        <p style="font-size: 16px; color: #333; margin-top: 20px;">
+                            <strong>Thank you for overseeing the business operations. Your leadership is key to
+                                continued growth and success!
+                            </strong>
+                        </p>
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

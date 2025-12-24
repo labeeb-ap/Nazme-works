@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+     Define the Product Status Form View
+    <record id="view_product_status_form" model="ir.ui.view">
+        <field name="name">product.status.form</field>
+        <field name="model">product.status</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Status">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+     Define the Product Status Tree View
+    <record id="view_product_status_tree" model="ir.ui.view">
+        <field name="name">product.status.tree</field>
+        <field name="model">product.status</field>
+        <field name="arch" type="xml">
+            <tree string="Purchase Status">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Define the Action for the Product Status -->
+    <record id="action_product_status" model="ir.actions.act_window">
+        <field name="name">Purchase Status</field>
+        <field name="res_model">product.status</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define different statuses for products.
+            </p>
+        </field>
+    </record>
+
+    <!-- Add the Menu Item under Sales -> Orders -->
+    <menuitem id="menu_product_status_configuration"
+              name="Purchase Status"
+              parent="sale.menu_sale_config"
+              action="action_product_status"
+              sequence="10"/>
+</odoo>

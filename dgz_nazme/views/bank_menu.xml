@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_res_partner_bank_tree" model="ir.ui.view">
+        <field name="name">res.partner.bank.tree</field>
+        <field name="model">res.partner.bank</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="acc_number"/>
+                <field name="partner_id"/>
+                <field name="bank_id"/>
+                <field name="currency_id"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_res_partner_bank" model="ir.actions.act_window">
+        <field name="name">Bank Accounts</field>
+        <field name="res_model">res.partner.bank</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_res_partner_bank"
+              name="Bank Accounts"
+              parent="account.menu_finance_configuration"
+              action="action_res_partner_bank"
+              sequence="10"/>
+</odoo>

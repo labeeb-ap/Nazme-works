@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_sale_order_form_custom_readonly" model="ir.ui.view">
+        <field name="name">sale.order.form.readonly</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=',
+                    True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=',
+                    True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=',
+                    True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+<!--            <xpath expr="//group[@name='sale_header']/group[@name='order_details']/div[@class='o_td_label']"-->
+<!--                   position="attributes">-->
+<!--                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': [('is_readonly', '=',-->
+<!--                    True)]}-->
+<!--                </attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//group[@name='sale_header']/group[@name='order_details']/div[@class='o_td_label']"-->
+<!--                   position="attributes">-->
+<!--                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': [('is_readonly', '=',-->
+<!--                    True)]}-->
+<!--                </attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='date_order'][1]" position="attributes">-->
+<!--                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': [('is_readonly', '=',-->
+<!--                    True)]}-->
+<!--                </attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='date_order']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_order'][1]" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                 <attribute name="attrs">{'required': [('is_empty', '=', True)], 'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='client_order_ref']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='medium_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='commitment_date']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='signed_on']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='signature']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='validity_date']" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_order']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)]}</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']/field[@name='date_order']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)]}</attribute>
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']//label[@for='date_order']" position="attributes">
+                <attribute name="attrs">{'required': [('is_empty', '=', True)]}</attribute>
+                <attribute name="attrs">{'readonly': [('is_readonly', '=', True)]}</attribute>
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>

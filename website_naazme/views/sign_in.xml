@@ -1,0 +1,103 @@
+<odoo>
+    <template id="custom_login_form" inherit_id="web.login">
+        <xpath expr="//form" position="replace">
+            <div class="inner-pages">
+                <div class="bread-crumbs">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <ul>
+                                    <li>
+                                        <a href="#">Home</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Login</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="log-page">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="login-C">
+                                    <h2>log in to your account</h2>
+                                    <form role="form" t-attf-action="/web/login"
+                                        method="post"
+                                        onsubmit="this.action = '/web/login' + location.hash"
+                                        style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                        <input type="hidden" name="csrf_token"
+                                            t-att-value="request.csrf_token()" />
+                                        <div class="log-inC">
+                                            <h3>
+                                                <i class="fa fa-google" aria-hidden="true"></i> Sign
+                                                in with google </h3>
+                                            <h4>Or continue with email</h4>
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label"> Email <sup>
+                                                        *</sup>
+                                                </label>
+
+                                                <input type="text"
+                                                    placeholder="Ex. sample@email.com" name="login"
+                                                    t-att-value="login"
+                                                    id="login" class="form-control"
+                                                    required="required" autocomplete="username"
+                                                    autofocus="autofocus" autocapitalize="off" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label"> Password <sup>
+                                                        *</sup>
+                                                </label>
+                                                <div class="rltv-div">
+                                                    <input type="password" placeholder="Password" name="password"
+                                                       t-att-value="login" id="password" class="form-control"
+                                                       required="required" autocomplete="username"
+                                                       autofocus="autofocus" autocapitalize="off"/>
+                                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                                </div>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"
+                                                    value=""
+                                                    id="checkDefault" />
+                                                <label class="form-check-label" for="checkDefault">By
+                                                    continuing, I agree to the <a href="">Terms of
+                                                    Use
+                                                        &amp; Privacy Policy.</a>
+                                                </label>
+                                            </div>
+                                            <div class="row dnt">
+                                                <div class="col-lg-8 col-12">
+                                                    <p>
+                                                        <a href="/web/signup">Don't have an
+                                                            account?</a>
+                                                    </p>
+                                                    <p>
+                                                        <a href="/web/reset_password?">Forgot Password?</a>
+                                                    </p>
+                                                </div>
+                                                <div class="col-lg-4 col-12">
+                                                    <button type="submit" class="red-btn">Login</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="login-img">
+                                    <img src="/website_naazme/static/images/login-img.png" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

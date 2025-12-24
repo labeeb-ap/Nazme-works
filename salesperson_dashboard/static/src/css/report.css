@@ -1,0 +1,715 @@
+
+
+            .css-wkv9lt {
+            position: relative;
+            display: inline-flex;
+            vertical-align: middle;
+            flex-shrink: 0;
+            }
+            .css-wkv9lt .MuiBadge-badge {
+            height: auto;
+            padding: 0.45em 0.775em;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border: medium;
+            border-radius: 0.25rem;
+            background: linear-gradient(310deg, rgb(98, 117, 148), rgb(168, 184, 216));
+            color: rgb(255, 255, 255);
+            position: relative;
+            transform: none;
+            }
+            .css-ncgt6w {
+            display: flex;
+            flex-flow: wrap;
+            -moz-box-pack: center;
+            place-content: center;
+            -moz-box-align: center;
+            align-items: center;
+            position: absolute;
+            box-sizing: border-box;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            min-width: 20px;
+            line-height: 1;
+            padding: 0px 6px;
+            height: 20px;
+            border-radius: 10px;
+            z-index: 1;
+            transition: transform 225ms cubic-bezier(0.4, 0, 0.2, 1);
+            top: 0px;
+            right: 0px;
+            transform: scale(1) translate(50%, -50%);
+            transform-origin: 100% 0% 0px;
+            }
+            .css-1tm3hxr {
+            padding-top: 24px;
+            padding-bottom: 24px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            *, ::before, ::after {
+            margin: 0px;
+            padding: 0px;
+            padding-top: 0px;
+            padding-bottom: 0px;
+            }
+            .css-1m2bfm7 {
+            margin-bottom: 24px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-ai83io {
+            color: rgba(0, 0, 0, 0.87);
+            transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-width: 0px;
+            overflow-wrap: break-word;
+            background-color: rgb(255, 255, 255);
+            background-clip: border-box;
+            border: 0px solid rgba(0, 0, 0, 0.125);
+            border-radius: 0rem;
+            box-shadow: rgba(103, 116, 142, 0.075) 0rem 0rem 1rem 0rem;
+            margin-left: -1%;
+            margin-right: -1%;
+            }
+            *, ::before, ::after {
+            margin: 0px;
+            padding: 0px;
+            }
+            .css-1vp2p9o {
+            display: flex;
+            -moz-box-pack: justify;
+            justify-content: space-between;
+            -moz-box-align: center;
+            align-items: center;
+            padding: 24px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+            element {
+            }
+            .css-1mv8yxg {
+            margin: 0px;
+
+            font-size: 1.8rem;
+
+            line-height: 1.625;
+
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+
+            font-weight: 600;
+
+            opacity: 1;
+
+            text-transform: none;
+
+            vertical-align: unset;
+
+            text-decoration: none;
+
+            color: rgb(52, 71, 103);
+
+            }
+            .css-a8v6ox {
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-iobn4o {
+            width: 100%;
+            overflow-x: auto;
+            background-color: rgb(255, 255, 255);
+            box-shadow: rgba(103, 116, 142, 0.075) 0rem 0rem 1rem 0rem;
+            border-radius: 1rem;
+            }
+            .css-cjw41f {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0px;
+            }
+
+            .css-qlyyob {
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+            .css-1wwgglu {
+            color: inherit;
+            display: table-row;
+            vertical-align: middle;
+            outline: 0px;
+            }
+
+            .css-xjiaae {
+            width: auto;
+            padding: 12px 24px 10px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 0.7;
+            background: transparent;
+            color: rgb(131, 146, 171);
+            border-bottom: 0.0625rem solid rgb(233, 236, 239);
+            }
+            .css-1p8bvej {
+            width: auto;
+            padding: 12px 24px 10px 8px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 0.7;
+            background: transparent;
+            color: rgb(131, 146, 171);
+            border-bottom: 0.0625rem solid rgb(233, 236, 239);
+            }
+
+            .css-1gnvdkn {
+            width: auto;
+            padding: 12px 24px 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 0.7;
+            background: transparent;
+            color: rgb(131, 146, 171);
+            border-bottom: 0.0625rem solid rgb(233, 236, 239);
+            }
+
+            .css-1xnox0e {
+            display: table-row-group;
+            }
+            .css-1wwgglu {
+            color: inherit;
+            display: table-row;
+            vertical-align: middle;
+            outline: 0px;
+            }
+            .css-a8v6ox .MuiTableRow-root:not(:last-child) td {
+            border-bottom: 0.0625rem solid rgb(222, 226, 230);
+            }
+            .css-2ax647 {
+            padding: 8px;
+            text-align: left;
+            line-height: 0.65;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-lo0lue {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            font-weight: 400;
+            display: inline-block;
+            width: max-content;
+            }
+            .css-9y1zh3 {
+            display: flex;
+            -moz-box-align: center;
+            align-items: center;
+            padding: 4px 8px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-jh6owl {
+            margin-right: 16px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-rlspz6 {
+            position: relative;
+            display: flex;
+            -moz-box-align: center;
+            align-items: center;
+            -moz-box-pack: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            line-height: 1;
+            overflow: hidden;
+            user-select: none;
+            transition: 200ms ease-in-out;
+            border-radius: 0.75rem;
+            background: transparent;
+            font-weight: 700;
+            width: 2.25rem;
+            height: 2.25rem;
+            font-size: 0.875rem;
+            }
+            .css-u226zh {
+            width: 100%;
+            text-align: center;
+            object-fit: cover;
+            color: transparent;
+            text-indent: 10000px;
+            height: auto;
+            }
+            .css-1lac3hc {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-1kpn7od {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(52, 71, 103);
+            font-weight: 600;
+            }
+            .css-20cq4p {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.25;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            }
+            .css-a8v6ox .MuiTableRow-root:not(:last-child) td {
+            border-bottom: 0.0625rem solid rgb(222, 226, 230);
+            }
+            .css-lo0lue {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            font-weight: 400;
+            display: inline-block;
+            width: max-content;
+            }
+            .css-420v1 {
+            padding: 8px;
+            text-align: center;
+            line-height: 0.65;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-rvko3s {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 0.75rem;
+            line-height: 1.25;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(103, 116, 142);
+            font-weight: 600;
+            }
+
+            .css-1lac3hc {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-lo0lue {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            font-weight: 400;
+            display: inline-block;
+            width: max-content;
+            }
+            .css-930pwq {
+            position: relative;
+            display: inline-flex;
+            vertical-align: middle;
+            flex-shrink: 0;
+            }
+            .css-930pwq .MuiBadge-badge {
+            height: auto;
+            padding: 0.45em 0.775em;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border: medium;
+            border-radius: 0.25rem;
+            background: linear-gradient(310deg, rgb(45, 206, 137), rgb(45, 206, 204));
+            color: rgb(255, 255, 255);
+            position: relative;
+            transform: none;
+            }
+            .css-ncgt6w {
+            display: flex;
+            flex-flow: wrap;
+            -moz-box-pack: center;
+            place-content: center;
+            -moz-box-align: center;
+            align-items: center;
+            position: absolute;
+            box-sizing: border-box;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-weight: 600;
+            font-size: 0.75rem;
+            min-width: 20px;
+            line-height: 1;
+            padding: 0px 6px;
+            height: 20px;
+            border-radius: 10px;
+            z-index: 1;
+            transition: transform 225ms cubic-bezier(0.4, 0, 0.2, 1);
+            top: 0px;
+            right: 0px;
+            transform: scale(1) translate(50%, -50%);
+            transform-origin: 100% 0% 0px;
+            }
+
+            .css-a8v6ox .MuiTableRow-root:not(:last-child) td {
+            border-bottom: 0.0625rem solid rgb(222, 226, 230);
+            }
+            .css-420v1 {
+            padding: 8px;
+            text-align: center;
+            line-height: 0.65;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+            .css-lo0lue {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            font-weight: 400;
+            display: inline-block;
+            width: max-content;
+            }
+
+            .css-16qsveb {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.25;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            font-weight: 600;
+            }
+            .css-a8v6ox .MuiTableRow-root:not(:last-child) td {
+            border-bottom: 0.0625rem solid rgb(222, 226, 230);
+            }
+            .css-420v1 {
+            padding: 8px;
+            text-align: center;
+            line-height: 0.65;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-ai83io {
+            color: rgba(0, 0, 0, 0.87);
+            transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-width: 0px;
+            overflow-wrap: break-word;
+            background-color: rgb(255, 255, 255);
+            background-clip: border-box;
+            border: 0px solid rgba(0, 0, 0, 0.125);
+            border-radius: 0rem;
+            box-shadow: rgba(103, 116, 142, 0.075) 0rem 0rem 1rem 0rem;
+            }
+            .css-1vp2p9o {
+            display: flex;
+            -moz-box-pack: justify;
+            justify-content: space-between;
+            -moz-box-align: center;
+            align-items: center;
+            padding: 24px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-a8v6ox {
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-iobn4o {
+            width: 100%;
+            overflow-x: auto;
+            background-color: rgb(255, 255, 255);
+            box-shadow: rgba(103, 116, 142, 0.075) 0rem 0rem 1rem 0rem;
+            border-radius: 1rem;
+            }
+            .css-cjw41f {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0px;
+            }
+            .css-qlyyob {
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-1xnox0e {
+            display: table-row-group;
+            }
+            .css-1wwgglu {
+            color: inherit;
+            display: table-row;
+            vertical-align: middle;
+            outline: 0px;
+            }
+            .css-a8v6ox .MuiTableRow-root:not(:last-child) td {
+            border-bottom: 0.0625rem solid rgb(222, 226, 230);
+            }
+            .css-kn305f {
+            padding: 8px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+            .css-14glw9d {
+            display: flex;
+            -moz-box-align: center;
+            align-items: center;
+            padding: 4px 8px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+            .css-jh6owl {
+            margin-right: 16px;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+            .css-wb1cx4 {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(52, 71, 103);
+            font-weight: 600;
+            width: max-content;
+            }
+            .css-rlspz6 {
+            position: relative;
+            display: flex;
+            -moz-box-align: center;
+            align-items: center;
+            -moz-box-pack: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            line-height: 1;
+            overflow: hidden;
+            user-select: none;
+            transition: 200ms ease-in-out;
+            border-radius: 0.75rem;
+            background: transparent;
+            font-weight: 700;
+            width: 2.25rem;
+            height: 2.25rem;
+            font-size: 0.875rem;
+            }
+
+            .css-u226zh {
+            width: 100%;
+            text-align: center;
+            object-fit: cover;
+            color: transparent;
+            text-indent: 10000px;
+            height: auto;
+            }
+            .css-a8v6ox .MuiTableRow-root:not(:last-child) td {
+            border-bottom: 0.0625rem solid rgb(222, 226, 230);
+            }
+            .css-420v1 {
+            padding: 8px;
+            text-align: center;
+            line-height: 0.65;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-lo0lue {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(131, 146, 171);
+            font-weight: 400;
+            display: inline-block;
+            width: max-content;
+            }
+            .css-10wdmqw {
+            display: flex;
+            -moz-box-align: center;
+            align-items: center;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-rvko3s {
+            margin: 0px;
+            font-family: "Open Sans", "Helvetica", "Arial", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.25;
+            opacity: 1;
+            text-transform: none;
+            vertical-align: unset;
+            text-decoration: none;
+            color: rgb(103, 116, 142);
+            font-weight: 600;
+            }
+
+            .css-13o90hm {
+            width: 8rem;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+            .css-1e8v31a {
+            display: block;
+            z-index: 0;
+            height: 0.1875rem;
+            border-radius: 0.5rem;
+            overflow: visible;
+            position: relative;
+            background-color: rgb(233, 236, 239);
+            }
+            .css-1e8v31a .MuiLinearProgress-bar {
+            background: linear-gradient(310deg, rgb(17, 113, 239), rgb(17, 205, 239));
+            width: 60%;
+            color: rgb(103, 116, 142);
+            }
+            .css-139zicb {
+            width: 100%;
+            left: 0px;
+            bottom: 0px;
+            top: 0px;
+            transform-origin: left center 0px;
+            height: 100%;
+            border-radius: 0.25rem;
+            position: absolute;
+            transform: translate(0px) !important;
+            transition: width 0.6s !important;
+            }
+            .css-ai83io{border-radius:0px!important;margin-right: -1.4%;
+  margin-left: -1.4%;}
+            .css-1m2bfm7{cursor: default; margin-left: -1.4%;}
+            .progress {
+            height: 30px; /* Increase the height of the progress bar */
+            background-color: #f3f3f3;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            margin-bottom: 10px; /* Add spacing between bars if needed */
+            width: 100%; /* Make the progress container take full width */
+            }
+
+            .progress-bar {
+            height: 100%;
+            text-align: center;
+            color: white; /* Text color set to white */
+            white-space: nowrap;
+            transition: width 0.6s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            /* Increase the width of the progress bar */
+            flex-grow: 1;
+            max-width: 100%; /* Ensure the bar doesn't exceed the container */
+            }
+
+            .progress-bar-approved {
+            background-color: #4caf50;
+            }
+
+            .progress-bar-to-approve {
+            background-color: #f44336;
+            }
+
+            .progress-value {
+            width: 100%;
+            text-align: center;
+            color: white; /* Ensure text is white */
+            font-weight: bold;
+            }
+            .css-13o90hm {
+            width: 15rem;
+            opacity: 1;
+            background: transparent;
+            color: rgb(52, 71, 103);
+            }
+
+
+
+

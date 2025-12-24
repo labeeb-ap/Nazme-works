@@ -1,0 +1,65 @@
+<odoo>
+
+      <record id="crm.crm_menu_root" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [ref('group_crm_show')])]"/>
+        </record>
+
+    <record id="sale.sale_menu_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_sales_show')])]"/>
+    </record>
+
+    <record id="contacts.menu_contacts" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_contacts_show')])]"/>
+    </record>
+
+    <record id="calendar.mail_menu_calendar" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_calendar_show')])]"/>
+    </record>
+
+    <record id="account_accountant.menu_accounting" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_accounting_show')])]"/>
+    </record>
+
+    <record id="website.menu_website_configuration" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_website_show')])]"/>
+    </record>
+
+    <record id="purchase.menu_purchase_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_purchase_show')])]"/>
+    </record>
+
+    <record id="stock.menu_stock_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_inventory_show')])]"/>
+    </record>
+    <record id="dgz_sale_inherit.menu_sale_order_app" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_saleorder_show')])]"/>
+    </record>
+
+    <record id="mrp.menu_mrp_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_manufacturing_show')])]"/>
+    </record>
+
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_employees_show')])]"/>
+    </record>
+
+    <record id="hr_holidays.menu_hr_holidays_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_timeoff_show')])]"/>
+    </record>
+
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_apps_show')])]"/>
+    </record>
+
+    <record id="hr_expense.menu_hr_expense_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_expense_show')])]"/>
+    </record>
+
+    <record id="spreadsheet_dashboard.spreadsheet_dashboard_menu_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_dashboard_show')])]"/>
+    </record>
+    <record id="sale.menu_sale_order" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('group_order_show')])]"/>
+    </record>
+
+</odoo>

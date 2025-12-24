@@ -1,0 +1,90 @@
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<!--<odoo>-->
+<!--    <record id="branding_creation_form_view" model="ir.ui.view">-->
+<!--        <field name="name">branding.creation.form</field>-->
+<!--        <field name="model">branding.data</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="Branding Form">-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="name"/>-->
+<!--                            <field name="brand_amount"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="branding_data_tree_view" model="ir.ui.view">-->
+<!--        <field name="name">branding.data.tree</field>-->
+<!--        <field name="model">branding.data</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree>-->
+<!--                <field name="name"/>-->
+<!--                <field name="brand_amount"/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+<!--    <record id="action_branding_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Branding</field>-->
+<!--        <field name="res_model">branding.data</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
+<!--    </record>-->
+
+
+<!--    <record id="branding_position_form_view" model="ir.ui.view">-->
+<!--        <field name="name">branding.position.form</field>-->
+<!--        <field name="model">brand.position.data</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="Branding position Form">-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="name"/>-->
+<!--                            <field name="position_amount"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+<!--    <record id="branding_position_tree_view" model="ir.ui.view">-->
+<!--    <field name="name">branding.position.form</field>-->
+<!--    <field name="model">brand.position.data</field>-->
+<!--    <field name="arch" type="xml">-->
+<!--        <tree>-->
+<!--            <field name="name"/>-->
+<!--            <field name="position_amount"/>-->
+<!--        </tree>-->
+<!--    </field>-->
+<!--    </record>-->
+
+
+
+<!--    <record id="action_branding_position_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Branding Position</field>-->
+<!--        <field name="res_model">brand.position.data</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
+<!--    </record>-->
+
+
+<!--    <menuitem id="branding_menu_view"-->
+<!--              name="Branding"-->
+<!--              parent="sale.menu_sale_config"-->
+<!--              sequence="50"-->
+<!--              action="action_branding_view"/>-->
+
+<!--    <menuitem id="branding_position_menu_view"-->
+<!--              name="Branding Position"-->
+<!--              parent="sale.menu_sale_config"-->
+<!--              sequence="55"-->
+<!--              action="action_branding_position_view"/>-->
+
+
+<!--</odoo>-->

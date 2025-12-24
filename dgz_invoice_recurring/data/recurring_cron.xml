@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_recurring_account_move" model="ir.cron">
+        <field name="name">Create Recurring Account Moves</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_create_recurring_moves()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field> <!-- Run indefinitely -->
+        <field name="nextcall">2025-06-01 00:00:00</field> <!-- Adjust to desired start date -->
+        <field name="priority">10</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

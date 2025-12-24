@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="custom_invoice_template" inherit_id="account.report_invoice_document">
+
+
+
+<!--        #header content like custom company details,etc...-->
+        <xpath expr="//div[@class='mt-5']" position="before">
+            <div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                    <div>
+                        <p style="margin: 0;">Invoice No.
+                            <strong>1456</strong>
+                        </p>
+                        <p style="margin: 0;">Ref. No.
+                            <strong>DS/SA/50/1024/O</strong>
+                        </p>
+                    </div>
+                    <div>
+                        <p style="margin: 0;">Dated
+                            <strong>1-Dec-2024</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div style="text-align: right;">
+<!--                    <strong style="font-size:17px; color:black;">Global Edge Advertisements LLC</strong>-->
+<!--                    <p style="line-height: 10pt; margin:1px;">Emirate: Sharjah</p>-->
+<!--                    <p style="line-height: 10pt; margin:7px;">TRN: 100268963400003</p>-->
+<!--                    <p style="line-height: 10pt; margin:7px;">Email: info@geadvt.com</p>-->
+<!--                    <strong style="font-size:17px; color:black;">Tax Invoice</strong>-->
+                    <p style="line-height: 10pt; margin:5px; margin-left:20px;">Party :
+                        <strong style="color:black;"><span t-esc="o.partner_id.name"/></strong>
+                        <br/>
+<!--                        -->
+                    </p>
+                    <p style="line-height: 10pt; margin:5px; margin-left:20px;">Address :
+                        <strong style="color:black;"><span t-esc="o.partner_id.street"/></strong>
+                        <br/>
+<!--           -->
+                    </p>
+                    <p style="line-height: 10pt; margin:7px;">Phone :  <strong style="color:black;"><span t-esc="o.partner_id.phone"/></strong></p>
+                     <p style="line-height: 10pt; margin:7px;">Country :  <strong style="color:black;"><span t-esc="o.partner_id.country_code"/></strong></p>
+
+                    <br/>
+                </div>
+            </div>
+        </xpath>
+<!--        #header content ending....-->
+
+
+        #
+        <xpath expr="//div[@t-field='o.invoice_payment_term_id.note']" position="after">
+            <div style="font-size: 14px;">
+                <p>Amount Chargeable (in words)</p>
+                <p>
+<!--                    #currency in words-->
+                    <span>
+                        <strong style="color:black;"><t t-esc="o.currency_id.amount_to_text(current_subtotal)"/></strong>
+                    </span>
+                </p>
+            </div>
+
+                <div style="page-break-inside:avoid;">
+               <div style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif;">
+    <div style="display: flex; font-weight: bold; background-color: #f2f2f2; padding: 10px; border: 1px solid #ddd;">
+        <div style="flex: 1; padding: 5px;">Beneficiary</div>
+        <div style="flex: 1; padding: 5px;">Bank Name</div>
+        <div style="flex: 1; padding: 5px;">Branch</div>
+        <div style="flex: 1; padding: 5px;">A/C No</div>
+        <div style="flex: 1; padding: 5px;">IBAN No</div>
+        <div style="flex: 1; padding: 5px;">Swift</div>
+    </div>
+
+    <div style="display: flex; border: 1px solid #ddd; border-top: none;">
+        <div style="flex: 1; padding: 10px;">Naazme Gifts Trading LLC.</div>
+        <div style="flex: 1; padding: 10px;">Emirates NBD</div>
+        <div style="flex: 1; padding: 10px;">Dubai - UAE</div>
+        <div style="flex: 1; padding: 10px;">6605801019001</div>
+        <div style="flex: 1; padding: 10px;">AE920260006605801019001</div>
+        <div style="flex: 1; padding: 10px;">EBILAEAD</div>
+    </div>
+
+    <div style="display: flex; border: 1px solid #ddd; border-top: none;">
+        <div style="flex: 1; padding: 10px;">Naazme Gifts Trading LLC.</div>
+        <div style="flex: 1; padding: 10px;">Commercial Bank of Dubai</div>
+        <div style="flex: 1; padding: 10px;">Main Branch</div>
+        <div style="flex: 1; padding: 10px;">1005137367</div>
+        <div style="flex: 1; padding: 10px;">AE490230000001005137367</div>
+        <div style="flex: 1; padding: 10px;">CBDUAEAD</div>
+    </div>
+</div>
+
+
+                </div>
+        </xpath>
+
+
+<!--#table header ordernumber,paymentterm-->
+        <xpath expr="//table[@class='table table-sm o_main_table table-borderless']//thead" position="before">
+
+            <thead>
+                <th style="text-align:left;" colspan="2">order number
+                    <p style="font-size:12px; font-weight:normal;">ORO24-101002 <br></br>10-Oct-2024
+                    </p>
+                </th>
+
+                <th style="text-align:left;" colspan="6" rowspan="1">payment term
+                    <br></br>
+                    <span t-field="o.invoice_payment_term_id" style="font-size:12px; font-weight:normal;"/>
+                </th>
+            </thead>
+        </xpath>
+
+<!--      #serial number  -->
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_SN" class="text-start">SI no</th>
+            <t t-set="counter" t-value="0"/>
+            <t t-set="total_qty" t-value="0"/>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']" position="before">
+            <td name="account_invoice_line_name">
+                <t t-set="counter" t-value="counter+1"/>
+                <t t-set="total_qty" t-value="total_qty+line.quantity"/>
+                <span>
+                    <t t-esc="counter"/>
+                </span>
+            </td>
+        </xpath>
+
+
+        <xpath expr="//div[@id='informations']" position="replace">
+        </xpath>
+
+<!--        <xpath expr="//span[@t-field='o.name']" position="replace">-->
+<!--        </xpath>-->
+
+        <xpath expr="//div[@class='page']//span[1]" position="replace">
+        </xpath>
+<!--# tax table hiding-->
+        <xpath expr="//div[@class='clearfix mb-4']" position="replace">
+        </xpath>
+
+        <xpath expr="//p[@class='mt-4']" position="replace">
+        </xpath>
+         <xpath expr="//div[@class='offset-col-6 col-6']" position="replace">
+
+        </xpath>
+        <xpath expr="//th[@name='th_priceunit']/span" position="replace">
+    <span>Rate</span>
+</xpath>
+
+<!--# table content like subtotal,total,Vat-->
+        <xpath expr="//table[@class='table table-sm o_main_table table-borderless']//tbody" position="inside">
+            <tr>
+                <td>
+
+                </td>
+
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+                <td></td>
+                <td style="border-top:1px solid black;">
+                    <strong>
+                        <span style="color:black; float:right; ">
+                            <t t-esc="current_subtotal"/>
+                        </span>
+                    </strong>
+                </td>
+
+
+            </tr>
+            <tr>
+                <td>
+
+                </td>
+
+                <td style="color:black;  text-align:right;">VAT
+
+                </td>
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+                <td>
+
+                </td>
+
+                <td>
+                    <span t-esc="payment_vals"/>
+                </td>
+                <td></td>
+
+
+            </tr>
+
+
+            <tr>
+                <td style="border-top:1px solid black;">
+
+                </td>
+
+                <td style=" border-top:1px solid black; text-align:right; color:black;">TOTAL
+
+                </td>
+                <td style=" border-top:1px solid black; text-align:right; color:black;"></td>
+                <td style="border-top:1px solid black;">
+                    <strong>
+                        <span style=" color:black; float:right;">
+                            <t t-esc="total_qty"/>
+                        </span>
+                    </strong>
+
+                </td>
+                <td style="border-top:1px solid black;">
+
+                </td>
+                <td style="border-top:1px solid black;">
+
+                </td>
+                <td style="border-top:1px solid black;">
+
+                </td>
+                <td style="border-top:1px solid black;">
+                    <span t-field="o.amount_residual"/>
+                </td>
+            </tr>
+
+
+        </xpath>
+        <xpath expr="//th[@name='th_priceunit']" position="after">
+            <th name="th_uom">Per</th>
+
+        </xpath>
+        <xpath expr="//span[@class='text-nowrap']" position="after">
+            <td class="text-end"><span t-field="line.product_uom_id"/>
+            </td>
+        </xpath>
+        <xpath expr="//td[@name='account_invoice_line_name']/span" position="before">
+            <t t-if="line.image_128">
+                <img style="width: 70px; height: 40px"
+                     t-attf-src="data:image/*;base64,{{line.image_128}}"/>
+            </t>
+        </xpath>
+
+    </template>
+
+<!--    #footer setting-->
+    <template id="custom_invoice_template_1" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[@t-attf-class='footer o_boxed_footer o_company_#{company.id}_layout']" position="replace">
+            <div t-attf-class="footer o_boxed_footer o_company_#{company.id}_layout">
+                <div class="text-center">
+                                        <h6 style="color:black;">
+                        <span style="display: flex; align-items: center;">
+                            <t t-if="company.partner_id.phone">
+                                Tel:
+                                <t t-esc="company.partner_id.phone" style="margin-right: 10px;"/>
+                                <span style="margin: 0 5px;">|</span>
+                            </t>
+                            <t t-if="company.partner_id.email">
+                                Mail:
+                                <t t-esc="company.partner_id.email" style="color: blue; margin-right: 10px;"/>
+                                <span style="margin: 0 5px;">|</span>
+                            </t>
+                            <t t-if="company.partner_id.website">
+                                Web:
+                                <a>
+                                    <t t-esc="company.partner_id.website"/>
+                                </a>
+                                <span style="margin: 0 5px;">|</span>
+                            </t>
+                            <t t-if="company.partner_id.vat">
+                                Trn:
+                                <t t-esc="company.partner_id.vat"/>
+                            </t>
+                        </span>
+                    </h6>
+
+                    <!--                    <div t-field="company.report_footer"/>-->
+                    <div t-if="report_type == 'pdf'">
+                        Page:
+                        <span class="page"/>
+                        /
+                        <span class="topage"/>
+                    </div>
+                    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                        <span t-field="o.name"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>

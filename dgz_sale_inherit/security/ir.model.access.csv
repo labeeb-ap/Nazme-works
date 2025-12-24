@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+dgz_sale_inherit.access_sale_order_custom,access_sale_order_custom,dgz_sale_inherit.model_sale_order_custom,base.group_user,1,1,1,1
+
+

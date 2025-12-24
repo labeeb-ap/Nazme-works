@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_create_rfq_wizard_form" model="ir.ui.view">
+        <field name="name">create.rfq.wizard.form</field>
+        <field name="model">create.rfq.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create RFQ">
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="delivery_date"/>
+                        <field name="art_attachment_ids" readonly="0" widget="many2many_binary" invisible="1"/>
+                    </group>
+                </group>
+                <field name="required_product_ids" widget="one2many_list">
+                    <tree editable="bottom" create="false">
+                        <field name="product_id" readonly="0"/>
+                        <field name="image_128" widget="image" class="oe_avatar" options="{'size': [80, 80]}"/>
+                        <field name="available_quantity" readonly="1" width="140px" class="text-right"/>
+                        <field name="needed_quantity" readonly="1" width="130px" class="text-right"/>
+                        <field name="purchase_qty" readonly="0" width="120px" class="text-right"/>
+                        <field name="unit_price" readonly="0" width="120px" class="text-right"/>
+                        <field name="selling_price" readonly="0" width="120px" class="text-right"/>
+                        <field name="vendor_id" readonly="0" width="120px"/>
+                        <field name="source_document" readonly="0" width="10%"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_create_rfq_required" type="object" string="Create RFQ" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

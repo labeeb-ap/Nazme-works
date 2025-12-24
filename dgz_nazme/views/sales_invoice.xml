@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_sale_order_form_customise" model="ir.ui.view">
+        <field name="name">sale.order.form.customise</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                <field name="art_attachment"/>
+                <label for="delivery_location" string="Delivery Location"/>
+                <div class="o_row">
+                    <field name="delivery_location" class="oe_inline"/>
+                    <button name="redirect_to_map"
+                            type="object"
+                            class="btn btn-primary btn-sm">
+                        View on Map
+                    </button>
+
+                </div>
+                <field name="purchase_intention" string="Purchase Status"/>
+                <field name="purchase_collection"/>
+                <field name="purchase_order_numbers" readonly="1"
+                       attrs="{'invisible': [('purchase_order_numbers', '=', False)]}"/>
+                <field name="final_produt_qc"/>
+            </xpath>
+            <!--                        <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="before">-->
+            <!--                <field name="out_of_stock_products"/>-->
+            <!--            </xpath>-->
+
+
+        </field>
+    </record>
+
+
+    <record id="view_sale_order_form_custom" model="ir.ui.view">
+        <field name="name">sale.order.form.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="create_rfq" string="CREATE RFQ" type="object" class="oe_stat_button"/>
+                <!--                <button name="action_open_order_line_wizard"-->
+                <!--                        type="object"-->
+                <!--                        string="Open Wizard"-->
+                <!--                        class="btn-primary"/>-->
+            </header>
+            <xpath expr="//button[@name='action_confirm'][1]" position="attributes">
+                <attribute name="groups">dgz_nazme.group_operation_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="groups">dgz_nazme.group_operation_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send'][6]" position="attributes">
+                <attribute name="attrs">{'invisible': ['|','|', ('state', '!=', 'draft'), ('invoice_count','&gt;=',1),('is_operation_manager','=',True)]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send'][9]" position="attributes">
+                <attribute name="attrs">{'invisible': ['|','|', ('state', '!=', 'draft'), ('invoice_count','&gt;=',1),('is_operation_manager','=',True)]}</attribute>
+            </xpath>
+
+            <!--                        <xpath expr="//form/header/button[@name='action_confirm']" position="attributes">-->
+            <!--                            <attribute name="attrs">-->
+            <!--                                {'invisible': ['|', ('state', 'not in', ['draft']), ('is_user_in_group', '=', True)]}-->
+            <!--                            </attribute>-->
+            <!--                            &lt;!&ndash;                <button name="action_confirm" data-hotkey="v" string="Confirm" type="object" context="{'validate_analytic': True}" attrs=""/>&ndash;&gt;-->
+            <!--                            &lt;!&ndash;                <attribute name="groups">sales_invoice_.group_operation_manager</attribute>&ndash;&gt;-->
+            <!--                        </xpath>-->
+            <!--            <xpath expr="//form/header/button[@id='action_confirm']" position="attributes">-->
+            <!--                &lt;!&ndash;                <attribute name="invisible">1</attribute>&ndash;&gt;-->
+            <!--                <attribute name="groups">sales_invoice_.group_operation_manager</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//button[@name='action_confirm']" position="attributes">-->
+            <!--                &lt;!&ndash;                <attribute name="invisible">1</attribute>&ndash;&gt;-->
+            <!--                <attribute name="groups">sales_invoice_.group_operation_manager</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//form/header/button[@name='action_confirm']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//button[@name='action_confirm']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--                &lt;!&ndash;                <attribute name="groups">sales_invoice_.group_operation_manager</attribute>&ndash;&gt;-->
+            <!--            </xpath>-->
+            <!--            <header>-->
+            <!--                            <button name="action_confirm" data-hotkey="v"-->
+            <!--                                    string="Confirm" type="object" context="{'validate_analytic': True}"-->
+            <!--                                    attrs="{'invisible': [('state', 'not in', ['saleconfirm'])]}"/>-->
+            <!--                            <button name="action_sale_confirmed" type="object"-->
+            <!--                                    class="oe_stat_button" string="Order Confirm"-->
+            <!--                                    attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>-->
+            <!--                            <button name="action_cancel" type="object" string="Cancel"-->
+            <!--                                    attrs="{'invisible': [('state', '!=', 'saleconfirm')]}"-->
+            <!--                                    data-hotkey="z"/>-->
+            <!--                &lt;!&ndash;                <button name="action_cancel" type="object" string="Cancel"&ndash;&gt;-->
+            <!--                &lt;!&ndash;                        attrs="{'invisible': [('state', '!=', 'saleconfirm')]}"&ndash;&gt;-->
+            <!--                &lt;!&ndash;                        data-hotkey="z"/>&ndash;&gt;-->
+
+            <!--            </header>-->
+            <!--            <xpath expr="//button[@id='create_invoice']" position="attributes">-->
+            <!--                <attribute name="attrs">{'invisible': [('state', '!=', 'saleconfirm')]}</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//button[@name='action_quotation_send']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <!--                                    <xpath expr="//field[@name='state']" position="attributes">-->
+            <!--                                        <attribute name="widget">statusbar</attribute>-->
+            <!--                                        <attribute name="statusbar_visible">draft,sent,sale,saleconfirm</attribute>-->
+            <!--                                    </xpath>-->
+
+            <!--             Add Expected Delivery field after the order date field-->
+            <field name="date_order" position="after">
+                <field name="expected_delivery"/>
+            </field>
+
+            <field name="expected_delivery" position="after">
+                <field name="invoice_number" readonly="1" attrs="{'invisible': [('is_payment_info_set', '=', False)]}"/>
+                <field name="payment_status" readonly="1" attrs="{'invisible': [('is_payment_info_set', '=', False)]}"/>
+                <field name="delivery_schedule_date" attrs="{'invisible': [('delivery_schedule_date', '=', False)]}"/>
+                <field name="is_payment_info_set" readonly="1" invisible="1"/>
+                <field name="delivery_status" readonly="1" attrs="{'invisible': [('delivery_status', '=', False)]}"/>
+                <field name="product_status" readonly="1"/>
+                <field name="quality_checking_status" readonly="1"/>
+                <field name="confirmation_status" readonly="1"/>
+                <field name="stock_approved" readonly="1"/>
+                <field name="seq" readonly="1"/>
+                <!--                <field name="picking_id"/>-->
+            </field>
+            <!--            <xpath expr="//page[@name='other_information']//group[@name='sales_person']" position="inside">-->
+            <!--                <field name="collection_agent"/>-->
+            <!--                <field name="is_user_in_group"/>-->
+            <!--            </xpath>-->
+
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Advance Payment" name="advance_payment">
+                    <field name="proforma_payment_ids">
+                        <tree>
+                            <field name="percentage_payment"/>
+                            <field name="description"/>
+                            <field name="percentage_pay"/>
+                        </tree>
+                    </field>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sale_order_tree_custom" model="ir.ui.view">
+        <field name="name">sale.order.tree.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="string">NO</attribute>
+            </field>
+            <field name="activity_ids" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="company_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="state" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <field name="name" position="after">
+                <field name="confirmation_status" optional="show"/>
+                <field name="product_status" optional="show"/>
+                <field name="purchase_intention" optional="show"/>
+                <field name="purchase_collection" optional="show"/>
+                <field name="stock_approved" optional="show"/>
+                <field name="delivery_status" optional="show"/>
+                <field name="final_produt_qc" optional="show"/>
+                <!--                <field name="amount_total" string="Amount" optional="hide"/>-->
+                <field name="expected_delivery" string="Expected date" optional="hide"/>
+                <field name="date_order" string="Order Date" optional="hide"/>
+                <field name="days_between" readonly="1" optional="hide"/>
+                <field name="delivery_schedule_date" optional="hide"/>
+                <field name="quality_checking_status" optional="hide"/>
+            </field>
+            <xpath expr="//tree/field[@name='amount_total']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='create_date']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='partner_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='user_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <!--            <xpath expr="//tree/field[@name='expected_delivery']" position="attributes">-->
+            <!--                <attribute name="optional">hide</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//tree/field[@name='date_order']" position="attributes">-->
+            <!--                <attribute name="optional">hide</attribute>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+
+
+    <record id="view_deliver_form_custom" model="ir.ui.view">
+        <field name="name">view.delivery.custom</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_validate']" position="attributes">
+                <attribute name="attrs">{'invisible': [('state', 'in', ('waiting', 'confirmed','done'))]}
+                </attribute>
+            </xpath>
+
+            <!--            <xpath expr="//button[@name='button_validate']" position="before">-->
+            <!--                <button name="in_possession" data-hotkey="v"-->
+            <!--                        string="In Possession" type="object" context="{'validate_analytic': True}"-->
+            <!--                        attrs="{'invisible': [('state', 'not in', ['assigned'])]}"/>-->
+            <!--                <button name="action_qc_rejected_stock_picking" data-hotkey="v"-->
+            <!--                        string="QC Rejected" type="object"-->
+            <!--                        attrs="{'invisible': [('state', 'not in', ['qc_approved','assigned'])]}"/>-->
+            <!--                <button name="action_qc_approved_stock_picking" data-hotkey="v"-->
+            <!--                        string="QC Approved" type="object"-->
+            <!--                        attrs="{'invisible': [('state', 'not in', ['qc_rejected','assigned'])]}"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="widget">statusbar</attribute>
+                <attribute name="statusbar_visible">draft,confirmed,assigned,pending_stock_entry,done,cancel</attribute>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="quality_checking" attrs="{'invisible': [('quality_checking_visible', '=', False)]}"/>
+                <field name="stock_approved" invisible="0"/>
+                <button name="quality_checking_products" type="object" string="Quality Checking"/>
+                <field name="quality_checking_visible" invisible="1"/>
+            </xpath>
+            <!--            <xpath expr="//field[@name='partner_id']" position="after">-->
+            <!--                <field name="collection_agent_id"/>-->
+            <!--            </xpath>-->
+
+        </field>
+    </record>
+
+
+    <!--    <record id="action_all_stock_picking" model="ir.actions.act_window">-->
+    <!--        <field name="name">Collection</field>-->
+    <!--        <field name="res_model">stock.picking</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--        &lt;!&ndash;        <field name="domain">[('collection_agent_id', '=', uid)]</field>&ndash;&gt;-->
+    <!--    </record>-->
+
+    <!--    &lt;!&ndash; Add a New Menu Item &ndash;&gt;-->
+    <!--    <menuitem id="menu_all_stock_picking"-->
+    <!--              name="Collection"-->
+    <!--              action="action_all_stock_picking"-->
+    <!--              sequence="20"/>-->
+
+    <!--    <record id="view_mrp_production_custom" model="ir.ui.view">-->
+    <!--        <field name="name">view.mrp.production</field>-->
+    <!--        <field name="model">mrp.production</field>-->
+    <!--        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//button[@name='button_mark_done']" position="after">-->
+    <!--                <button name="action_qc_rejected" data-hotkey="v"-->
+    <!--                        string="QC REJECTED" type="object"-->
+    <!--                        attrs="{'invisible': [('state', 'not in', ['draft','qc_approved','confirmed','progress','to_close'])]}"/>-->
+    <!--                <button name="action_qc_approved" data-hotkey="v"-->
+    <!--                        string="QC Approved" type="object"-->
+    <!--                        attrs="{'invisible': [('state', 'not in', ['draft','qc_rejected','confirmed','progress','to_close'])]}"/>-->
+    <!--                &lt;!&ndash;                <button name="button_mark_done" data-hotkey="v"&ndash;&gt;-->
+    <!--                &lt;!&ndash;                        string="MARK AS DONE" type="object"&ndash;&gt;-->
+    <!--                &lt;!&ndash;                        attrs="{'invisible': [('state', 'not in', ['draft','confirmed','progress'])]}"/>&ndash;&gt;-->
+    <!--            </xpath>-->
+    <!--            &lt;!&ndash;            <xpath expr="//field[@name='state']" position="attributes">&ndash;&gt;-->
+    <!--            &lt;!&ndash;                <attribute name="widget">statusbar</attribute>&ndash;&gt;-->
+    <!--            &lt;!&ndash;                <attribute name="statusbar_visible">draft,confirmed,progress,qc_approved,done,cancel</attribute>&ndash;&gt;-->
+    <!--            &lt;!&ndash;            </xpath>&ndash;&gt;-->
+    <!--            &lt;!&ndash;            <xpath expr="//form/sheet/group/group/div" position="after">&ndash;&gt;-->
+    <!--            &lt;!&ndash;                <field name="collection_agent_id"/>&ndash;&gt;-->
+    <!--            &lt;!&ndash;            </xpath>&ndash;&gt;-->
+    <!--            &lt;!&ndash;            <xpath expr="//form/sheet/group/group/div[2]" position="after">&ndash;&gt;-->
+    <!--            &lt;!&ndash;                <field name="Qc_checking"/>&ndash;&gt;-->
+    <!--            &lt;!&ndash;            </xpath>&ndash;&gt;-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+
+</odoo>
+

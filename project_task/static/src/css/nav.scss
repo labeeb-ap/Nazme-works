@@ -1,0 +1,105 @@
+#systray_notification_ws {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #243742;
+  position: absolute;
+  left: auto;
+  right: 0;
+}
+.button-container {
+  display: flex; /* Align buttons in a row */
+  justify-content: space-between; /* Space out the buttons */
+}
+
+.no-ws-found-badge {
+  display: inline-block;
+  background-color: #e10000;
+  color: white;
+  padding: 0px 8px;
+  font-weight: 500;
+  border-radius: 10px;
+}
+
+.o-channel-link {
+  font-size: 14px;
+  padding: 8px;
+  background-color: #243742;
+  border: none;
+  width: 33.33%; /* Ensure buttons are evenly spaced */
+  margin: 0;
+  display: inline-block; /* Use inline-block to allow for alignment */
+  text-align: center; /* Center text inside the button */
+  color: white;
+  transition: all 0.3s;
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+.o-channel-link.active {
+  background-color: white; /* Background color when active */
+  color: black; /* Text color when active */
+}
+
+.o-channel-link.active .button-text {
+  transform: scale(1.2); /* Expand the text when the button is active */
+}
+
+.o-channel-link:hover .button-text {
+  transform: scale(1.2); /* Expand the text when hovered and not active */
+}
+
+.button-text {
+  display: inline-block; /* Ensure the text doesn't wrap */
+  transition: transform 0.3s; /* Add a smooth transition for the text expansion */
+}
+
+.drop-menu {
+  position: absolute;
+  top: 100%;
+  left: 0; /* Align the dropdown to the left edge of the parent */
+  right: 0; /* Ensure it takes full width if necessary */
+}
+
+.task-list {
+  margin: 0; /* Ensure no margin on the task list */
+  padding: 0; /* Ensure no padding on the task list */
+  width: 100%; /* Full width of the container */
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f9f9f9;
+  transition: background-color 0.3s, transform 0.3s;
+  margin: 0; /* No margin around the task card */
+  width: calc(100% - 0px); /* Full width of the container */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.task-card:hover {
+  background-color: #f0f0f0; /* Lighter background on hover */
+  transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.task-details {
+  font-size: 13px;
+  color: black;
+  flex: 1; /* Allow task details to take up the remaining space */
+}
+
+.task-details strong {
+  font-size: 13px;
+}
+
+.task-details .task-field {
+  margin-bottom: 5px;
+}
+
+.task-details .task-field:last-child {
+  margin-bottom: 0;
+}
+
+.task-list .task-card:last-child {
+  border-bottom: none; /* Remove border from the last card */
+}

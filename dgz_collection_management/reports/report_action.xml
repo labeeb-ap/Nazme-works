@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Step 1: Define Custom Paper Format -->
+        <record id="custom_paperformat_delivery_slip" model="report.paperformat">
+            <field name="name">Custom Delivery Slip Format</field>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">30</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">28</field>
+            <field name="dpi">90</field>
+        </record>
+        <!-- Step 2: Update the Delivery Slip Report to Use the New Paper Format -->
+        <record id="stock.action_report_delivery" model="ir.actions.report">
+            <field name="paperformat_id" ref="dgz_collection_management.custom_paperformat_delivery_slip"/>
+        </record>
+    </data>
+</odoo>

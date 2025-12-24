@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="daily_task_report_email_template" model="mail.template">
+            <field name="name">Daily Task Report</field>
+            <field name="model_id" ref="dgz_crm_task.model_custom_task"/>
+            <field name="subject">>Daily Task Report</field>
+<!--            <field name="email_from">${object.company_id.email or 'erp@naazme.ae'}</field>-->
+<!--            <field name="email_to">hareesh@naazme.com</field>-->
+            <field name="email_cc">Daily Task</field>
+            <field name="body_html" type="html">
+
+                <div style="font-family: Arial, sans-serif; color: #333; padding: 20px; background-color: #f4f4f4;">
+                    <div style="max-width: 600px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
+                        <h2 style="color: #2C3E50; border-bottom: 2px solid #3498DB; padding-bottom: 5px; text-align: center;">
+                            📋 Daily Task Report - <t t-out="report_date"/>
+                        </h2>
+
+                        <p style="font-size: 16px; color: #555;">Dear Administrator,</p>
+                        <p style="font-size: 16px; color: #555;">
+                            Here is the summary of tasks created today:
+                        </p>
+
+                      <t t-if="ctx.get('task_data')">
+                        <t t-foreach="ctx['task_data']" t-as="data">
+                                <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+                                    <h3 style="color: #2C3E50; border-bottom: 1px solid #3498DB; padding-bottom: 5px;">
+                                        <t t-out="data['name']"/>
+                                    </h3>
+
+                                    <p>
+                                        <strong>Task Statistics:</strong>
+                                    </p>
+                                    <ul>
+                                        <li>To Do: <t t-out="data['tasks']['todo']"/></li>
+                                        <li>Doing: <t t-out="data['tasks']['doing']"/></li>
+                                        <li>Hand over Concern Person: <t t-out="data['tasks']['handover']"/></li>
+                                        <li>Total Tasks: <t t-out="data['tasks']['total']"/></li>
+                                        <li>Completed Task percentage: <t t-out="data['tasks']['handover_percentage']"/>%</li>
+                                    </ul>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <p style="font-size: 16px; color: #555;">
+                                No tasks were created today.
+                            </p>
+                        </t>
+
+                        <p style="font-size: 16px; color: #333; margin-top: 20px;">
+                            <strong>Thank you for overseeing the task management process!</strong>
+                        </p>
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

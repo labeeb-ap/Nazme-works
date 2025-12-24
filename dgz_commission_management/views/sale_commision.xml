@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Form View (Admins Only) -->
+    <record id="view_sales_commission_form" model="ir.ui.view">
+        <field name="name">sales.commission.form</field>
+        <field name="model">sales.commission</field>
+        <field name="arch" type="xml">
+            <form string="Sales Commission" groups="base.group_system">
+                <sheet>
+                    <group>
+                        <field name="salesperson_id"/>
+                        <field name="target_amount"/>
+                        <field name="commission_percentage"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="remaining_days" readonly="1"/>
+                        <field name="balance_amount" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="achieved_amount" readonly="1"/>
+                        <field name="achieved_percentage" readonly="1"/>
+                        <field name="commission_amount" readonly="1"/>
+                        <field name="is_commission_earned" readonly="1" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View (Both Admin and Salesperson) -->
+    <record id="view_sales_commission_tree_admin" model="ir.ui.view">
+        <field name="name">sales.commission.tree</field>
+        <field name="model">sales.commission</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Commissions Admin">
+                <field name="salesperson_id"/>
+                <field name="target_amount"/>
+                <field name="remaining_days"/>
+                <field name="achieved_amount"/>
+                <field name="achieved_percentage"/>
+                <field name="commission_amount"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_sales_commission_tree_user" model="ir.ui.view">
+        <field name="name">sales.commission.tree</field>
+        <field name="model">sales.commission</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Commission sUser" edit="false" create="false">
+                <field name="salesperson_id"/>
+                <field name="target_amount"/>
+                <field name="remaining_days"/>
+                <field name="achieved_amount"/>
+                <field name="achieved_percentage"/>
+                <field name="commission_amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Kanban View (Both Admin and Salesperson) -->
+    <record id="view_sales_commission_kanban" model="ir.ui.view">
+        <field name="name">sales.commission.kanban</field>
+        <field name="model">sales.commission</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="salesperson_id" class="o_kanban_column o_opportunity_kanban" create="false"
+                    sample="1"
+                    records_draggable="0" on_create="0">
+                <style>
+                    .o_kanban_add_column {
+                    display: none !important;
+                    }
+                </style>
+                <field name="salesperson_id"/>
+                <field name="target_amount"/>
+                <field name="achieved_amount"/>
+                <field name="commission_amount"/>
+                <field name="remaining_days"/>
+                <field name="balance_amount"/> <!-- Add balance_amount to the fields list -->
+                <field name="target_commission"/>
+                <field name="end_date"/>
+                <field name="is_commission_earned"/> <!-- Add the new computed field -->
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record" role="button" tabindex="0"
+                             padding-top="5px">
+                            <!-- Header Section -->
+                            <div t-attf-class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary o_text_overflow">
+                                        <strong>
+                                            <field name="salesperson_id"/>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Content Section -->
+                            <div class="o_kanban_card_content" style="border: none;">
+                                <span class="btn btn-link" style="color:black!important">
+                                    Probability to Gain Commission:
+                                </span>
+                                <span class="btn btn-link" style="color:black!important">
+                                    Target Amount:
+                                </span>
+                                <span class="btn btn-link" style="color:black!important">
+                                    =
+                                    <field name="target_amount"/>
+                                    AED
+                                </span>
+                                <br/>
+                                <br/>
+
+                                <span class="btn btn-link" style="color:green!important">
+                                    Now Achieved:
+                                </span>
+                                <span class="btn btn-link" style="color:green!important">
+                                    =
+                                    <field name="achieved_amount"/>
+                                    AED
+                                </span>
+                                <br/>
+                                <br/>
+
+                                <t t-if="record.is_commission_earned.raw_value">
+                                    <div class="alert alert-success" role="alert">
+                                        Congratulations! You earned
+                                        <strong>
+                                            <field name="commission_amount"/>
+                                            AED
+                                        </strong>
+                                        in commission.
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="alert alert-success" role="alert">
+                                        Now you need to achieve
+                                        <strong>
+                                            <field name="balance_amount"/>
+                                            AED
+                                        </strong>
+                                        to earn a commission of
+                                        <strong>
+                                            <field name="commission_amount"/>
+                                            AED
+                                        </strong>
+                                        .
+                                    </div>
+                                </t>
+
+                                <span class="btn btn-link" style="color:red!important">
+                                    Expires in:
+                                    <field name="remaining_days"/>
+                                    Days
+                                    <span style="color:black!important;font-size:11px">(<field name="end_date"/>)
+                                    </span>
+                                </span>
+                                <br/>
+                                <br/>
+
+                                <!-- Single Button to Redirect to Invoices -->
+                                <!-- <button name="action_view_invoices" class="btn btn-primary" type="object">
+                                    View Invoices
+                                </button> -->
+                            </div>
+                            <!-- Progress Bar Section -->
+                            <div style="border: none; width: 106%; margin-left: -9px; margin-bottom: -8px; background-color: #e9ecef;">
+                                <field name="achieved_amount" widget="progressbar" title="Commission Progress"
+                                       options="{'current_value': 'achieved_amount', 'max_value': 'target_amount', 'editable': false, 'edit_max_value': false}"
+                                       modifiers="{'readonly': true}"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_sales_commission_search" model="ir.ui.view">
+        <field name="name">sales.commission.search</field>
+        <field name="model">sales.commission</field>
+        <field name="arch" type="xml">
+            <search string="Search Sales Commission">
+                <field name="salesperson_id"/>
+                <filter string="This Month" name="this_month"
+                        domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-01')), ('create_date', '&lt;=', (context_today() + relativedelta(months=1, days=-1)).strftime('%Y-%m-%d') + ' 23:59:59')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Salesperson" name="group_by_salesperson"
+                            context="{'group_by': 'salesperson_id'}"/>
+
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+
+    <!-- Admin Action (Can Access Kanban, Tree, Form) -->
+    <record id="action_sales_commission_admin" model="ir.actions.act_window">
+        <field name="name">Sales Commission Management</field>
+        <field name="res_model">sales.commission</field>
+        <field name="view_id" ref="view_sales_commission_tree_admin"/>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_this_month': 1}</field>
+    </record>
+
+    <!-- Salesperson Action (Can Access Only Kanban, Tree) -->
+    <record id="action_sales_commission_salesperson" model="ir.actions.act_window">
+        <field name="name">Sales Commission</field>
+        <field name="res_model">sales.commission</field>
+        <field name="view_id" ref="view_sales_commission_tree_user"/>
+        <field name="view_mode">kanban</field>
+        <field name="domain">[('salesperson_id', '=', uid)]</field>
+    </record>
+
+</odoo>

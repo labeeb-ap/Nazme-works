@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Action for Asset Management -->
+        <record id="action_assigned_management" model="ir.actions.act_window">
+            <field name="name">Sample Movement</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">assets.assigned</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!-- Only Requested Assets -->
+        <record id="action_assigned_management_request" model="ir.actions.act_window">
+            <field name="name">Sample Requests</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">assets.assigned</field>
+            <field name="domain">[('status', '=', 'request')]</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Only Approved (Checked Out) Assets -->
+        <record id="action_assigned_management_checkout" model="ir.actions.act_window">
+            <field name="name">Sample Approved</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">assets.assigned</field>
+            <field name="domain">[('status', '=', 'checked_out')]</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Form View for Assets Assigned -->
+        <record id="view_form_assets_assigned" model="ir.ui.view">
+            <field name="name">assets.assigned.form</field>
+            <field name="model">assets.assigned</field>
+            <field name="arch" type="xml">
+                <form string="Assets Assigned">
+                    <header>
+                        <field name="status" widget="statusbar"/>
+                        <button name="check_out_mail" string="Approve" type="object" class="btn btn-danger"
+                                attrs="{'invisible':['|',('check_in','=',True),('request_boolian','=',False)]}"
+                                groups="assets_management.assets_management_access_admin"/>
+                        <button name="check_in_mail" string="Return" type="object" class="btn btn-success"
+                                attrs="{'invisible':['|',('check_in','=',False),('check_out','=',True),]}"
+                                groups="assets_management.assets_management_access_admin"/>
+                        <button name="pending" string="Pending" type="object" class="btn btn-primary"
+                                attrs="{'invisible':['|',('check_in','=',False),('check_out','=',False)]}"/>
+                        <button name="request" string="Request" type="object" class="btn btn-primary"
+                                attrs="{'invisible':[('request_boolian','=',True)]}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="seq" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="check_out" invisible="1"/>
+                                <field name="check_in" invisible="1"/>
+                                <field name="name"
+                                       options="{'no_create': False}"
+                                       placeholder="Select Assigned to"/>
+
+                                <!--                                <field name="location" invisible="1"/>-->
+                                <field name="delivery_location" widget="url"
+                                       options="{'no_create': False}"
+                                       placeholder="Enter Location"/>
+                                <field name="location_dest_id"
+                                       options="{'no_create': False}"
+                                       placeholder="Select a Warehouse Location"/>
+                                <field name="delivery_location_normalized" invisible="1"/>
+                                <field name="asset_manager"
+                                       options="{'no_create': False}"
+                                       placeholder="Select an Asset Manager"/>
+                                <field name="user_id" groups="base.group_system"/>
+                                <field name="user_id" readonly="1" groups="!base.group_system"/>
+                            </group>
+                            <group>
+                                <field name="assigned_date"/>
+                                <field name="expected_return_date"
+                                       options="{'no_create': False}"
+                                       placeholder="Select the Expected Return Date"/>
+                                <field name="return_date" readonly="1" invisible="1"/>
+                                <field name="due_payment_reminder" widget="boolean_toggle"/>
+                                <field name="deposit_amount"/>
+                                <field name="request_boolian" widget="boolean_toggle" invisible="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Assigned Products">
+                                <field name="assignment_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="product_id"/>
+                                        <!--                                        <field name="optional_product_ids" widget="many2many_tags"/>-->
+                                        <field name="quantity"/>
+                                        <field name="price"/>
+                                        <field name="condition"/>
+                                        <field name="assigned_date"/>
+                                        <field name="return_date"
+                                               attrs="{'readonly':[('parent.status', '!=', 'checked_out')]}"/>
+                                        <field name="comments"/>
+                                        <field name="total"/>
+                                    </tree>
+                                </field>
+                                <div class="oe_right" style="text-align:right; white-space:nowrap;">
+                                    <strong>Total Amount :</strong>
+                                    <strong>
+                                        <field name="total_amount" readonly="1"/>
+                                    </strong>
+                                </div>
+                            </page>
+                        </notebook>
+                        <group>
+                            <field name="comments" widget="textarea"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_ids" widget="mail_thread"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View for Assets Assigned -->
+        <record model="ir.ui.view" id="view_tree_assigned">
+            <field name="name">assets.assigned.tree</field>
+            <field name="model">assets.assigned</field>
+            <field name="arch" type="xml">
+                <tree string="Assets Assigned"
+                      decoration-danger="return_color == 'today'">
+                    <field name="return_color" invisible="1"/>
+                    <field name="name"/>
+                    <field name="assigned_date"/>
+                    <!--                    <field name="location"/>-->
+                    <field name="expected_return_date"
+                           decoration-danger="return_color == 'past'"
+                           decoration-warning="return_color == 'today'"
+                           decoration-success="return_color == 'upcoming'"
+                           widget="badge"/>
+                    <field name="user_id"/>
+                    <field name="deposit_amount"/>
+                    <field name="status"
+                           decoration-warning="status == 'pending'"
+                           decoration-success="status == 'checked_in'"
+                           decoration-danger="status == 'checked_out'"
+                           widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_assets_assigned_model_search" model="ir.ui.view">
+            <field name="name">assets.assigned.search</field>
+            <field name="model">assets.assigned</field>
+            <field name="arch" type="xml">
+                <search>
+                    <!-- Filters for specific fields -->
+                    <filter string="Return Today" name="today"
+                            domain="[('expected_return_date', '&gt;', (context_today() - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Pending" name="filter_pending" domain="[('status', '=', 'pending')]"/>
+                    <filter string="Checked Out" name="filter_checked_out" domain="[('status', '=', 'checked_out')]"/>
+                    <filter string="Checked In" name="filter_checked_in" domain="[('status', '=', 'checked_in')]"/>
+                    <!--                     Group by options -->
+                    <group expand="1" string="Group By">
+                        <filter string="Responsible person" name="group_by_asset_manager"
+                                context="{'group_by': 'asset_manager'}"/>
+                        <filter string="States" name="group_by_status" context="{'group_by': 'status'}"/>
+                        <filter string="Locations" name="group_by_locations"
+                                context="{'group_by': 'delivery_location_normalized'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

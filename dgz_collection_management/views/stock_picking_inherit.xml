@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_picking_internal_search_inherit_origin" model="ir.ui.view">
+        <field name="name">stock.picking.internal.search.inherit.origin</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <filter name="activities_exception" position="after">
+                <filter string="Deliveries" name="sale_origin" domain="[('origin', 'ilike', 'S0')]"/>
+                <!-- Add filter for 'Purchase' -->
+                <filter string="Receipts" name="purchase_origin"
+                        domain="[('origin', 'ilike', 'P0')]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_deliver_form_custom" model="ir.ui.view">
+        <field name="name">view.delivery.custom</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='state']" position="attributes">-->
+            <!--                <attribute name="widget">statusbar</attribute>-->
+            <!--                <attribute name="statusbar_visible">draft,waiting,confirmed,assigned,acknowledgement,qc_approved,qc_rejected,done,in_to_production,send_to_operation</attribute>-->
+            <!--                <attribute name="readonly">0</attribute>-->
+            <!--                <attribute name="options">{'clickable': 1}</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//div[@name='button_box']" position="after">
+                <field name="warning_note"
+                       readonly="1"
+                       nolabel="1"
+                       style="color:red; font-weight:bold;"
+                       attrs="{'invisible': [('warning_note','=',False)]}"/>
+            </xpath>
+            <xpath expr="//button[@name='action_picking_move_tree']" position='before'>
+                <!--                <button name="action_open_sale_order"-->
+                <!--                        class="oe_stat_button"-->
+                <!--                        icon="fa-shopping-cart"-->
+                <!--                        type="object">Sale Order-->
+                <!--                </button>-->
+                <button name="action_print_sale_order_origin"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-print"
+                        attrs="{'invisible': [ ('name', 'ilike', '/IN/')]}">
+                <div class="o_field_widget o_stat_info">
+                    <span class="o_stat_text">Order</span>
+                    <span class="o_stat_text">Print</span>
+                </div>
+            </button>
+
+            <button name="action_print_sale_order_ref"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-print"
+                    attrs="{'invisible': [('name', 'ilike', '/OUT/')]}">
+                <div class="o_field_widget o_stat_info">
+                    <span class="o_stat_text">Order</span>
+                    <span class="o_stat_text">Print</span>
+                </div>
+            </button>
+        </xpath>
+        <xpath expr="//notebook/page[@name='extra']" position="before">
+            <page string="Signature" name="signature">
+                <group>
+                    <group>
+                        <field name="signature" widget="signature"/>
+                    </group>
+                </group>
+            </page>
+        </xpath>
+        <xpath expr="//notebook/page[@name='extra']" position="before">
+            <page name="checklist" string="Checklist">
+                <field name="qc_checklist_ids">
+                    <tree editable="bottom" create="false">
+                        <field name="name" readonly="1"/>
+                        <field name="is_done"/>
+                        <field name="qc_id" invisible="1"/>
+                    </tree>
+
+                </field>
+
+            </page>
+        </xpath>
+        <!--            <xpath expr="//form/sheet" position="inside">-->
+        <!--&lt;!&ndash;                <div class="oe_form_field oe_avatar" style="position: absolute; top: 60px; right: 10px;">&ndash;&gt;-->
+        <!--&lt;!&ndash;                </div>&ndash;&gt;-->
+
+        <!--            </xpath>-->
+        <xpath expr="//button[@name='action_confirm']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//button[@name='button_scrap']" position="attributes">
+            <attribute name="invisible">0</attribute>
+            <attribute name="attrs">{'invisible': ['|', '&amp;', ('origin', 'ilike', 'Return of /IN/'),
+                ('state', '=', 'done'), '|', '&amp;', '!', ('origin', 'ilike', 'Return of /IN/'), '|',
+                ('state', '!=', 'qc_approved'), ('state', 'in', ['in_to_production','send_to_operation',
+                'done']),
+                '&amp;', ('name', 'ilike', '/IN'), ('origin', 'ilike', 'P0')
+                ]}
+            </attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_set_quantities_to_reservation']" position="attributes">
+            <attribute name="invisible">0</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_open_label_type']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_toggle_is_locked']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <!--            <xpath expr="//button[@name='287']" position="attributes">-->
+        <!--                <attribute name="invisible">1</attribute>-->
+        <!--            </xpath>-->
+        <xpath expr="//field[@name='picking_type_id']" position="attributes">
+            <attribute name="invisible">0</attribute>
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_cancel']" position="after">
+            <!--                <button name="before_production_delivery_action" type="object" string="Before Production Delivery" class="oe_highlight"/>-->
+            <!-- Button for default case (before_production_delivery is NOT 'delivery_want') -->
+            <button name="art_create_action" id="art_create_action_1" type="object" string="In To Production"
+                    class="oe_highlight"
+                    attrs="{'invisible': ['|', '|','|','|',
+                          ('state', '!=', 'done'),('is_direct_delivery', '=', 'operation'),
+                          ('name', 'ilike', '/OUT/'),
+                          ('is_art_done', '=', True),('origin', 'ilike', '/OUT/'),]}"/>
+            <button name="into_operation_action" id="into_operation_action_1" type="object" string="In To Operation"
+                    class="oe_highlight"
+                    attrs="{'invisible': ['|', '|','|','|',
+                          ('state', '!=', 'done'),('is_direct_delivery', '=', 'production'),
+                          ('name', 'ilike', '/OUT/'),
+                          ('is_art_done', '=', True),('origin', 'ilike', '/OUT/'),]}"/>
+            <button name="send_to_operation" id="send_to_operation" type="object" string="Send To Operation"
+                    class="oe_highlight"
+                    attrs="{'invisible': ['|','|',('origin', 'ilike', 'P0'),('origin', 'ilike', 'Return of'),('state', '!=', 'qc_approved'),]}"/>
+        </xpath>
+        <xpath expr="//button[@name='action_view_reception_report']" position="attributes">
+            <attribute name="invisible">0</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_picking_move_tree']" position="attributes">
+            <attribute name="invisible">0</attribute>
+        </xpath>
+        <xpath expr="//header" position="inside">
+            <button type="object" name="new_purchase" string="Repurchase"
+                    attrs="{'invisible':['|',('origin','ilike','P0'),('origin','ilike','S0')]}"/>
+        </xpath>
+        <xpath expr="//button[@name='button_validate']" position="before">
+            <!--                <button name="button_validate" type="object" string="Validate" invisible="1"/>-->
+            <button name="acknowledment_qc" type="object" string="Acknowledgement"
+                    attrs="{'invisible': ['|','|',('state', 'in', ['done','acknowledgement','qc_approved','qc_rejected','in_to_production','send_to_operation']),('origin','ilike','Return of'),('is_true','=',True)]}"/>
+            <button name="qc_approved" data-hotkey="v"
+                    string="Qc Approved" type="object" context="{'validate_analytic': True}"
+                    attrs="{'invisible': ['|','|',('state', 'in', ['qc_approved','done','in_to_production','send_to_operation']),('is_true','!=',True),('has_packed_items','=',False)]}"/>
+            <!--                <button name="qc_rejected" data-hotkey="v"-->
+            <!--                        string="Qc Rejected" type="object" context="{'validate_analytic': True}"-->
+            <!--                        attrs="{'invisible': ['|','|',('state', 'in', ['qc_rejected','done','in_to_production','send_to_operation']),('is_true','!=',True),('has_packed_items','=',False)]}"/>-->
+            <button name="qc_rejected" data-hotkey="v"
+                    string="Qc Rejected" type="object" context="{'validate_analytic': True}"
+                    attrs="{'invisible': ['|','|','|',('state', 'in', ['qc_rejected','done','in_to_production','send_to_operation']),('is_true','!=',True),('has_packed_items','=',False),('origin', 'ilike', 'Return of')]}"/>
+
+        </xpath>
+        <xpath expr="//button[@name='button_validate']" position="attributes">
+            <xpath expr="//button[@name='button_validate']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', '&amp;', ('origin', 'ilike', 'Return of /IN/'),
+                    ('state', '=', 'done'), '|', '&amp;', '!', ('origin', 'ilike', 'Return of /IN/'), '|',
+                    ('state', '!=', 'qc_approved'), ('state', 'in', ['in_to_production','send_to_operation',
+                    'done']),
+                    '&amp;', ('name', 'ilike', '/OUT'), ('origin', 'ilike', 'S0')
+                    ]}
+                </attribute>
+            </xpath>
+
+        </xpath>
+        <!--            <xpath expr="//button[@name='370']" position="attributes">-->
+        <!--                <attribute name="attrs">-->
+        <!--                    {'invisible': ['|', ('state', '!=', 'done'), ('origin', 'ilike', 'Return of')]}-->
+        <!--                </attribute>-->
+        <!--            </xpath>-->
+        <xpath expr="//button[@name='button_validate'][2]" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+
+        <xpath expr="//field[@name='scheduled_date']" position="attributes">
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='origin']" position="attributes">
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='date_deadline']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='location_id'][1]" position="attributes">
+            <attribute name="invisible">0</attribute>
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='location_id'][2]" position="attributes">
+            <attribute name="invisible">0</attribute>
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='location_dest_id'][1]" position="attributes">
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='location_dest_id'][2]" position="attributes">
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='partner_id']" position="attributes">
+            <attribute name="readonly">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='partner_id']" position="after">
+            <field name="delivery_location" invisible="1"/>
+            <field name="client_id" invisible="1" readonly="1"/>
+            <field name="attachment_picking_ids" widget="many2many_binary" invisible="1"/>
+            <field name="is_purchase_hand_over" invisible="1"/>
+            <field name="is_art_done" invisible="1" readonly="1"/>
+            <field name="delivery_date" string="Order Delivery Date" invisible="0" readonly="1"/>
+            <field name="has_packed_items" invisible="1"/>
+            <field name="is_true" invisible="1"/>
+            <field name="is_acknowledgement" invisible="1"/>
+            <field name="box_count_empty" invisible="1"/>
+            <field name="from_sale_order" invisible="1"/>
+            <field name="invoice_id" invisible="1"/>
+            <field name="is_scrap" invisible="1"/>
+            <field name="is_return" invisible="1"/>
+
+        </xpath>
+        <xpath expr="//field[@name='origin']" position="after">
+            <field name="picking_payment_term" string="Payment Term"
+                   attrs="{'invisible':[('picking_payment_term','=',False)]}"/>
+            <field name="del_ref" string="Delivery Reference"
+                   readonly="1" attrs="{'invisible': [('del_ref', '=', False)]}"/>
+            <field name="is_direct_delivery" string="Direct Delivery"
+                   attrs="{
+           'invisible': [
+               '|','|',
+               ('state', 'not in', ['done','in_to_production','send_to_operation']),
+               ('name', 'ilike', '/OUT/'),
+               ('origin', 'ilike', '/OUT/')
+           ],
+           'readonly': [
+               ('state', 'in', ['in_to_production','send_to_operation'])
+           ]
+       }"/>
+            <field name="Art_print_origin" readonly="1" attrs="{'invisible': [('Art_print_origin', '=', False)]}"/>
+            <field name="art_attachment_ids" readonly="1" widget="many2many_binary"
+                   attrs="{'invisible': [('art_attachment_ids', '=', [])]}"/>
+            <field name="attachment_picking_ids" readonly="1" widget="many2many_binary"
+                   attrs="{'invisible': [('attachment_picking_ids', '=', [])]}"/>
+            <field name="attachment_url" readonly="1" widget="url"
+                   attrs="{'invisible': [('attachment_url', '=', False)]}"/>
+            <field name="image_168"
+                   attrs="{
+               'required': ['|', ('state', '=', 'acknowledgement'),
+                                '&amp;', ('state', '=', 'acknowledgement'), ('has_packed_items', '=', True)],
+               'invisible': [('is_true', '=', False)]
+           }"/>
+
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree" position="attributes">
+            <attribute name="create">false</attribute>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree" position="attributes">
+            <attribute name="delete">false</attribute>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//field[@name='product_uom_qty']"
+               position="attributes">
+            <attribute name="string">Quantity</attribute>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//field[@name='product_uom_qty']"
+               position="after">
+            <field name="box_count" readonly="0" attrs="{'column_invisible': [('parent.is_true', '!=', True)]}"/>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//field[@name='box_count']"
+               position="after">
+            <field name="packed"
+                   attrs="{'column_invisible': ['|',('parent.box_count_empty', '!=', True),('parent.is_true', '!=', True)]}"/>
+            <field name="ordered_qty" readonly="1"/>
+            <field name="returned_quantity" readonly="1"
+                   attrs="{'column_invisible': [('parent.is_return', '!=', True)]}"/>
+            <field name="scrapped_quantity" readonly="1"
+                   attrs="{'column_invisible': [('parent.is_scrap', '!=', True)]}"/>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//field[@name='product_packaging_id']"
+               position="attributes">
+            <attribute name="optional">hide</attribute>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//button[@name='action_product_forecast_report']"
+               position="attributes">
+            <attribute name="optional">hide</attribute>
+        </xpath>
+        <xpath expr="//page[@name='detailed_operations']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//page[@name='detailed_operations']/button[@name='action_put_in_pack']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//page[@name='operations']/button[@name='action_put_in_pack']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//page[@name='extra']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//button[@name='do_print_picking']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//button[@name='do_unreserve']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_clear_quantities_to_zero']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//field[@name='forecast_availability']"
+               position="attributes">
+            <attribute name="optional">hide</attribute>
+        </xpath>
+        <xpath expr="//field[@name='move_ids_without_package']/tree//field[@name='product_uom']"
+               position="attributes">
+            <attribute name="optional">hide</attribute>
+        </xpath>
+    </field>
+</record>
+
+<record id="action_before_qc_checking_records" model="ir.actions.act_window">
+<field name="name">Before Qc</field>
+<field name="res_model">stock.picking</field>
+<field name="view_mode">tree,form</field>
+<field name="domain">[('is_purchase_hand_over', '=', True),('name',
+    'ilike','/IN'),('origin','ilike','P0'),('state', 'not in',
+    ['in_to_production','send_to_operation','cancel'])]
+</field>
+<field name="context">{'create': False}</field>
+</record>
+
+<record id="action_after_qc_checking_records" model="ir.actions.act_window">
+<field name="name">After Qc</field>
+<field name="res_model">stock.picking</field>
+<field name="view_mode">tree,form</field>
+<field name="domain">[('is_purchase_hand_over', '=', True),('name',
+    'ilike','/OUT'),('origin','ilike','S0'),('state', 'not in', ['send_to_operation','cancel'])]
+</field>
+<field name="context">{'create': False}</field>
+</record>
+<record id="action_after_qc_checking_records_all" model="ir.actions.act_window">
+<field name="name">All Qc</field>
+<field name="res_model">stock.picking</field>
+<field name="view_mode">tree,form</field>
+<field name="domain">
+    ["|",
+    "|",
+    "&amp;",
+    ('is_purchase_hand_over', '=', True),
+    ('name', 'ilike','/IN'),
+    "&amp;",
+    ('is_purchase_hand_over', '=', True),
+    ('name', 'ilike','/OUT'),
+    ('origin','ilike','Return')
+    ]
+</field>
+<field name="context">{'create': False}</field>
+</record>
+
+<record id="action_after_qc_checking_records_all_collection" model="ir.actions.act_window">
+<field name="name">All Qc</field>
+<field name="res_model">stock.picking</field>
+<field name="view_mode">tree,form</field>
+<field name="domain">
+    ["|",
+    "|",
+    "&amp;",
+    ('is_purchase_hand_over', '=', True),
+    ('name', 'ilike','/IN'),
+    "&amp;",
+    ('is_purchase_hand_over', '=', True),
+    ('name', 'ilike','/OUT'),
+    ('origin','ilike','Return')
+    ]
+</field>
+<field name="context">
+    {
+    'create': False,
+    'edit': False,
+    'delete': False,
+    'show_buttons': False,
+    'readonly_by_action': True
+    }
+</field>
+</record>
+
+<record id="action_return_qc_checking_records" model="ir.actions.act_window">
+<field name="name">Qc Return</field>
+<field name="res_model">stock.picking</field>
+<field name="view_mode">tree,form</field>
+<field name="domain">[('origin','ilike','Return')]</field>
+<field name="context">{'create': False}</field>
+</record>
+
+<record id="view_stock_move_tree_inherited" model="ir.ui.view">
+<field name="name">stock.move.tree.inherit</field>
+<field name="model">stock.picking</field>
+<field name="inherit_id" ref="stock.vpicktree"/>
+<field name="arch" type="xml">
+    <xpath expr="//field[@name='location_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+    </xpath>
+    <xpath expr="//field[@name='location_dest_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+    </xpath>
+    <xpath expr="//field[@name='company_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+    </xpath>
+    <!--            <xpath expr="//field[@name='batch_id']" position="attributes">-->
+    <!--                <attribute name="optional">hide</attribute>-->
+    <!--            </xpath>-->
+    <xpath expr="//field[@name='scheduled_date']" position="attributes">
+        <attribute name="optional">hide</attribute>
+    </xpath>
+    <xpath expr="//field[@name='origin']" position="after">
+        <field name="delivery_date"/>
+    </xpath>
+
+
+</field>
+</record>
+
+        <!--    <record id="view_stock_move_tree_inherited" model="ir.ui.view">-->
+        <!--    <field name="name">stock.move.tree.inherit</field>-->
+        <!--    <field name="model">stock.move</field>-->
+        <!--    <field name="inherit_id" ref="stock.view_move_tree" />-->
+        <!--    <field name="arch" type="xml">-->
+        <!--        <xpath expr="//tree" position="inside">-->
+        <!--            <field name="packed"/>-->
+        <!--&lt;!&ndash;            <field name="box"/>&ndash;&gt;-->
+        <!--        </xpath>-->
+        <!--    </field>-->
+        <!--</record>-->
+
+        </odoo>

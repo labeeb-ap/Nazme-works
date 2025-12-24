@@ -1,0 +1,299 @@
+<odoo>
+    <!-- Custom Layout Template -->
+
+    <template id="delivery_layout">
+        <div class="header" style="width: 100%; height: 20px; margin-top: 8px;">
+            <table style="width:100%; border:white;border-bottom:1px solid #303030;">
+                <tr>
+                    <td style="width:30%; vertical-align:top; text-align:left;">
+
+                        <t t-if="res_company.logo">
+                            <img style="width:170px; height:auto; object-fit:contain;"
+                                 t-attf-src="data:image/*;base64,{{ res_company.logo }}"/>
+                        </t>
+                    </td>
+
+
+                    <td style="width:70%; vertical-align:top; text-align:right;">
+
+                        <div style="font-size:14px; line-height:20px; color:#303030;
+                             padding:10px;">
+
+                            <t t-esc="res_company.name"/>
+                            <br/>
+                            <t t-esc="res_company.street"/>
+                            <br/>
+
+                            <t t-if="res_company.street2">
+                                <t t-esc="res_company.street2"/>
+                                <br/>
+                            </t>
+
+                            <t t-esc="res_company.city"/>
+                            <t t-esc="res_company.state_id.name"/>
+                            <t t-esc="res_company.zip"/>
+                            <br/>
+
+                            <t t-esc="res_company.country_id.name"/>
+                        </div>
+
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+        <div class="article o_report_layout_standard">
+            <t t-out="0"/>
+        </div>
+
+        <hr style="color: black; width: 1px;"/>
+        <div class="footer" style="width: 100%; height: 20px; margin-top: 8px;">
+            <div class="text-center" style="border-top: 1px solid black;">
+                <div style="width:100%; font-size:14px; color:#555;text-align:center;padding-top:10px;">
+                    <div>
+                        <span style="margin:0 20px;">
+                            <img src="/dgz_nazme/static/src/img/phone.png"
+                                 style=" width: 3%; height: auto;"/>
+                            <t t-esc="res_company.phone or ''"/>
+                        </span>
+                        <span style="margin:0 20px;">
+                            <img src="/dgz_nazme/static/src/img/mail.png"
+                                 style=" width: 3%; height: auto;"/>
+                            <t t-esc="res_company.email or ''"/>
+                        </span>
+                        <span style="margin:0 15px;">
+                            <img src="/dgz_nazme/static/src/img/website_logo.png"
+                                 style=" width: 3%; height: auto;"/>
+                            <t t-esc="res_company.website or ''"/>
+                        </span>
+                        <span style="float:right; margin-right:25px;">
+
+                            <span class="page"/>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </template>
+
+    <template id="report_delivery_note_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="dgz_nazme.delivery_layout">
+                    <div class="page"
+                         style="position: relative; padding-bottom: 0px; box-sizing: border-box; margin-top: 40px;">
+                        <h4 style="text-align:center; font-weight:bold; margin-bottom:20px;margin-top:-30px;color:#000035;">
+                            DELIVERY NOTE
+                        </h4>
+                    </div>
+
+
+                    <!-- &lt;!&ndash; CUSTOMER ADDRESS (70%) &ndash;&gt;-->
+                    <div class="row" style="margin-top: 20px; margin-bottom: 20px;">
+                        <div class="col-6" style="width:33.3%;color:#303030;">
+                            <strong>Customer Address:</strong>
+                            <div style="line-height: 1.5;">
+
+                                <t t-esc="doc.customer.name"/>
+                                <br/>
+
+                                <t t-if="doc.customer.street">
+                                    <t t-esc="doc.customer.street"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.street2">
+                                    <t t-esc="doc.customer.street2"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.city">
+                                    <t t-esc="doc.customer.city"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.state_id">
+                                    <t t-esc="doc.customer.state_id.name"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.zip">
+                                    <t t-esc="doc.customer.zip"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.country_id">
+                                    <t t-esc="doc.customer.country_id.name"/>
+                                    <br/>
+                                </t>
+
+                                <t t-if="doc.customer.vat">
+                                    VAT:
+                                    <t t-esc="doc.customer.vat"/>
+                                </t>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-6" style="width:33.3%;color:#303030;">
+                        </div>
+
+
+                        <div class="col-6" style="width:33.3%;color:#303030;">
+                            <strong>Delivery Address:</strong>
+                            <div style="line-height: 1.5;">
+
+                                <t t-esc="doc.customer.name"/>
+                                <br/>
+
+                                <t t-if="doc.customer.street">
+                                    <t t-esc="doc.customer.street"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.street2">
+                                    <t t-esc="doc.customer.street2"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.city">
+                                    <t t-esc="doc.customer.city"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.state_id">
+                                    <t t-esc="doc.customer.state_id.name"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.zip">
+                                    <t t-esc="doc.customer.zip"/>
+                                    <br/>
+                                </t>
+                                <t t-if="doc.customer.country_id">
+                                    <t t-esc="doc.customer.country_id.name"/>
+                                    <br/>
+                                </t>
+
+                                <t t-if="doc.customer.vat">
+                                    VAT:
+                                    <t t-esc="doc.customer.vat"/>
+                                </t>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col-12">
+                            <h2 style="color:#a67c00;">
+
+                                <span t-esc="doc.name"/>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!--                    &lt;!&ndash; Shipping Date & Order No Header &ndash;&gt;-->
+                    <div style="margin-bottom: 10px; font-size: 14px;color:#303030;">
+
+                        <div style="display: inline-block; width: 30%;">
+                            <strong>Order No:</strong>
+                            <span t-esc="doc.sale_order_id.name"/>
+                        </div>
+                        <div style="display: inline-block; width: 30%; text-align: right;">
+                            <strong>Delivery Date:</strong>
+                            <t t-if="doc.delivery_date">
+                                <span t-esc="doc.delivery_date.strftime('%Y/%m/%d')"/>
+                            </t>
+                            <t t-else="">
+                                <span>-</span>
+                            </t>
+                        </div>
+
+
+                    </div>
+
+
+                    <table style="width:100%; margin-top:20px; font-size:14px; color:#303030;
+                                           border:1px solid #303030; border-collapse:collapse;">
+
+                        <thead>
+                            <tr>
+                                <th style="width:30%; padding:6px; border:1px solid #303030; text-align:left;color:#000035;">
+                                    Product
+                                </th>
+                                <th style="width:10%; padding:6px; border:1px solid #303030; text-align:center;color:#000035;">
+                                    Delivered Qty
+                                </th>
+                                <th style="width:20%; padding:6px; border:1px solid #303030; text-align:center;color:#000035;">
+                                    Image
+                                </th>
+                                <th style="width:20%; padding:6px; border:1px solid #303030; text-align:center;color:#000035;">
+                                    Box
+                                    Count
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="doc.delivery_lines" t-as="line">
+                                <tr>
+                                    <td style="width:30%; padding:6px; border:1px solid #303030;">
+                                        <t t-esc="line.product_id.name"/>
+                                    </td>
+
+                                    <td style="width:10%; padding:6px; border:1px solid #303030; text-align:center;">
+                                        <t t-esc="line.delivered_qty"/>
+                                    </td>
+                                    <td style="width:20%; padding:6px; border:1px solid #303030; text-align:center;">
+
+                                        <t t-if="line.image_128">
+                                            <img style="width: 60px; height: 60px;"
+                                                 t-attf-src="data:image/*;base64,{{line.image_128}}"/>
+                                        </t>
+                                    </td>
+                                    <td style="width:20%; padding:6px; border:1px solid #303030; text-align:center;">
+                                        <t t-esc="line.box_count"/>
+                                    </td>
+
+                                </tr>
+
+                            </t>
+                        </tbody>
+
+                    </table>
+
+                    <div style="text-align: right; margin-top: 20px;">
+                        <img t-att-src="'/dgz_nazme/static/src/img/nazmee_seal1.jpeg'"
+                             style="width: 230px; height: auto;"/>
+                    </div>
+                    <!--                    </t>-->
+                    <table style="width:30%; float:right; margin-top:15px; border-collapse: collapse;page-break-inside:avoid;">
+
+                        <!-- HEADER ROW -->
+                        <tr>
+                            <th style="
+                                                    text-align:center;
+                                                    padding-bottom:6px;
+                                                    font-size:16px;
+                                                    border-bottom:1px solid #aaa;
+                                                ">
+                                <strong>Signed By :</strong>
+                                <!--                                                    <span t-esc="doc.signed_by"/>-->
+                            </th>
+                        </tr>
+
+                        <!-- SIGNATURE ROW -->
+                        <tr>
+                            <td style="padding-top:10px;">
+
+                                <t t-if="doc.signature">
+                                    <img t-att-src="'data:image/png;base64,%s' % doc.signature.decode()"
+                                         style="width:250px; height:auto; margin-top:5px;"/>
+                                </t>
+
+                            </td>
+                        </tr>
+
+                    </table>
+
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

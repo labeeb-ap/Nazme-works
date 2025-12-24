@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sale_order_access_category_parent" model="ir.module.category">
+        <field name="name">Sale Order Management</field>
+        <field name="sequence" eval="50"/>
+    </record>
+
+    <record id="sale_order_access_category" model="ir.module.category">
+        <field name="name">Sale Order Management</field>
+        <field name="description">Access for Sale Order Features</field>
+        <field name="parent_id" ref="sale_order_access_category_parent"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_sale_order_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="sale_order_access_category"/>
+    </record>
+
+    <record id="group_sale_order_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="sale_order_access_category"/>
+        <field name="implied_ids" eval="[(4, ref('group_sale_order_user'))]"/>
+    </record>
+
+</odoo>

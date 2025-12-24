@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_form_custom" model="ir.ui.view">
+        <field name="name">purchase.order.form.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="collection_agent_id" attrs="{'invisible': [('state', 'not in', ['purchase'])]}" />
+                <field name="collection_location" attrs="{'invisible': [('state', 'not in', ['purchase'])]}"/>
+                <field name="collection_schedule_date" attrs="{'invisible': [('state', 'not in', ['purchase'])]}"/>
+                <field name="check_collection_done" invisible="1"/>
+            </xpath>
+<!--            <xpath expr="//div[@class='oe_button_box']" position="inside">-->
+<!--                <button type="object" name="action_view_collection_details" class="oe_stat_button"-->
+<!--                        icon="fa-truck" string="Collection Details" attrs="{'invisible': [('state', '!=', 'purchase')]}">-->
+<!--                </button>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="view_inherited_purchase_rfq" model="ir.ui.view">
+        <field name="name">purchase.inherited.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_stock.purchase_order_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='incoming_picking_count']" position="attributes">
+<!--                <attribute name="string">QC</attribute>-->
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']" position="attributes">
+                <attribute name="invisible">1</attribute>
+<!--                <attribute name="attrs">{'invisible': [('check_collection_done', '=', False)]}</attribute>-->
+            </xpath>
+            <xpath expr="//button[@name='action_view_picking']" position="attributes">
+                <attribute name="string">QC</attribute>
+                <attribute name="invisible">1</attribute>
+<!--                <attribute name="attrs">{'invisible': [('check_collection_done', '=', False)]}</attribute>-->
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_form_inherit_new_cart" model="ir.ui.view">
+    <field name="name">purchase.order.form.inherit.new.cart</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//notebook" position="inside">
+            <page string="Carton Details">
+                <group>
+                <group string="Carton Details">
+                    <field name="total_cart"/>
+                    <field name="weight"/>
+                    <field name="dimension"/>
+                    <field name="total_weight"/>
+                </group>
+                </group>
+            </page>
+        </xpath>
+    </field>
+</record>
+
+</odoo>

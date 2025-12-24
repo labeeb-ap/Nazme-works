@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="salesperson_dashboard_action_main" model="ir.actions.client">
+        <field name="name">Salesperson Dashboard</field>
+        <field name="tag">salesperson_dashboard</field>
+    </record>
+
+    <menuitem id="menu_add_salesperson_dashboard"
+              name="Sales Dashboard" action="salesperson_dashboard_action_main" sequence="1"
+              groups="salesperson_dashboard.sales_dashboard_user_access"/>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_form_inherit_custom_field" model="ir.ui.view">
+        <field name="name">account.move.form.view.custom.field</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Add the 'custom_field' before the 'name' field in the tree view -->
+            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='name']" position="before">
+                <field name = "image_128" widget="image" class="oe_avatar"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

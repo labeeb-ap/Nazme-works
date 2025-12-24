@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!-- Registration Form -->
+    <template id="registration_template" name="Registration Form">
+        <t t-call="website.layout">
+            <div class="container my-5 py-4">
+                <div class="card shadow-lg border-0 rounded-lg p-4" style="background-color: #5c5c5c; color: white;">
+                    <h1 class="text-center" style="color: #f69235;">Register Your Company</h1>
+                    <p class="text-center text-light">Complete the form below to get started.</p>
+                    <form action="/submit_registration" method="post" class="mt-4">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="fw-bold">Company Name *</label>
+                                <input type="text" name="company_name" required="" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Contact Name *</label>
+                                <input type="text" name="contact_name" required="" class="form-control"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Your Email *</label>
+                                <input type="email" name="email" required="" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Contact Number *</label>
+                                <input type="text" name="contact_number" required="" class="form-control"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Company Address *</label>
+                                <input type="text" name="company_address" required="" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 text-center">
+                            <button type="submit" class="btn" style="background-color: #f69235; color: white; font-weight: bold;">Submit Registration</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Thank You Page -->
+    <template id="thank_you_template" name="Thank You Page">
+        <t t-call="website.layout">
+            <div class="container my-5 text-center">
+                <div class="card shadow-lg border-0 rounded-lg p-4" style="background-color: #5c5c5c; color: white;">
+                    <h1 class="text-success" style="color: #f69235;">Thank You!</h1>
+                    <p class="text-light">Your registration has been successfully submitted.</p>
+                    <a href="/" class="btn" style="background-color: #f69235; color: white; font-weight: bold; padding: 10px 20px;">Go Back to Home</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="inherited_products_item" inherit_id="website_sale.products_item">
+        <xpath expr="//div[@class='product_price']" position="replace">
+            <div class="product_price" itemprop="offers" itemscope="itemscope" itemtype="http://schema.org/Offer">
+                <t t-if="request.env.user.has_group('customwebsite.group_administrator')">
+                    <t t-set="template_price_vals" t-value="get_product_prices(product)"/>
+                    <t t-if="'base_price' in template_price_vals and (template_price_vals['base_price'] &gt; template_price_vals['price_reduce']) and (template_price_vals['price_reduce'] or not website.prevent_zero_price_sale)">
+                        <del t-attf-class="text-muted me-1 h6 mb-0" style="white-space: nowrap;">
+                            <em class="small" t-esc="template_price_vals['base_price']"
+                                t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                        </del>
+                    </t>
+                    <span class="h6 mb-0"
+                          t-if="template_price_vals['price_reduce'] or not website.prevent_zero_price_sale"
+                          t-esc="template_price_vals['price_reduce']"
+                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <span class="h6 mb-0" t-else="" t-field="website.prevent_zero_price_sale_text"/>
+                    <span itemprop="price" style="display:none;" t-esc="template_price_vals['price_reduce']"/>
+                    <span itemprop="priceCurrency" style="display:none;" t-esc="website.currency_id.name"/>
+                </t>
+                <t t-if="request.env.user.has_group('customwebsite.group_user') and not request.env.user.has_group('customwebsite.group_administrator')">
+                    <div class="agency_price">
+                        <span class="h6 mb-0" t-esc="product.agency_price"
+                              t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+branding_item.access_branding_data,access_branding_data,branding_item.model_branding_data,base.group_user,1,1,1,1
+branding_item.access_brand_position_data,access_brand_position_data,branding_item.model_brand_position_data,base.group_user,1,1,1,1

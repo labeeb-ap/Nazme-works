@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+    <templates>
+    <t t-name="SystrayCustomerDeliveryDropdown">
+        <div id="systray_customer_delivery" class="o_MessagingMenu dropdown">
+            <a class="o_CustomerDeliveryMenu_toggler dropdown-toggle o-no-caret" title="Deliveries">
+                <i id="notification_badge_customer_delivery" class="fa fa-box"/>
+            </a>
+            <div id="systray_customer_delivery_notif" class="o_MessagingMenu_dropdownMenu o-dropdown-menu" style="display: none;">
+                <div class="container systray_customer_delivery_notification">
+                    <!-- Content dynamically populated -->
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="SystrayCustomerDeliveryDetails">
+        <div class="container">
+            <t t-if="delivery_data.data.length">
+                <ul>
+                    <t t-foreach="delivery_data.data" t-as="delivery">
+                        <li>
+                            <strong><t t-esc="delivery.name"/></strong> is ready for delivery.
+                        </li>
+                    </t>
+                </ul>
+            </t>
+            <t t-else="">
+                <p>No products ready for delivery.</p>
+            </t>
+        </div>
+    </t>
+</templates>
+
+

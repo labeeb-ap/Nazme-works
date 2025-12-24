@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="target_reminder_mail_template" model="mail.template">
+            <field name="name">Target Reminder</field>
+            <field name="model_id" ref="crm_target.model_crm_target"/>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="subject">Target Reminder</field>
+            <field name="email_cc">Target Reminder</field>
+            <field name="body_html" type="html">
+                <table border="0" cellpadding="0" cellspacing="0"
+                       style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;">
+                    <tr>
+                        <td align="center">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                   style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                                <tbody>
+                                    <!-- HEADER -->
+                                    <tr>
+                                        <td align="center" style="min-width: 590px;">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                                   style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                                <tr>
+                                                    <td valign="middle">
+                                                        <br/>
+                                                        <span style="font-size: 20px; font-weight: bold;">
+                                                            Reminder for <t t-esc="object.name.name"/>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" style="text-align:center;">
+                                                        <hr width="100%"
+                                                            style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <!-- CONTENT -->
+                                    <tr>
+                                        <td align="center" style="min-width: 590px;">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                                   style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                                <tr>
+                                                    <td valign="top" style="font-size: 14px;">
+                                                        <div>
+                                                            <p>Dear <strong><t t-out="object.name.name"/></strong>
+                                                                <br/>
+                                                                <br/>
+                                                                    Welcome to <t t-esc="object.company_id.name"/> Portal!<br/>
+                                                                    I hope this email finds you well. This email regarding your target reminder.
+                                                                    <br/>
+                                                                    <br/>
+                                                            </p>
+
+                                                                <strong>Target:</strong> <t t-esc="object.yearly_target"/> <t t-esc="object.currency_id.name"/><br/>
+                                                                <strong>Won Target:</strong> <t t-esc="object.won_target"/> <t t-esc="object.currency_id.name"/><br/>
+                                                                <strong>Goal Start Date:</strong> <t t-esc="object.goal_startdate"/><br/>
+                                                                <strong>Goal Deadline:</strong> <t t-esc="object.goal_deadline"/><br/>
+                                                                <strong>Achieved:</strong> <t t-esc="object.sales_target_achievement"/><br/>
+                                                                <br/>
+                                                                <br/>
+                                                            <p>
+                                                                 If you have any questions or concerns regarding your target, please don't hesitate to contact
+                                                                us. Thank you for your prompt attention to this matter.
+                                                            </p>
+                                                        </div>
+
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align:center;">
+                                                        <hr width="100%"
+                                                            style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <!-- FOOTER -->
+                                    <tr>
+                                        <td align="center" style="min-width: 590px;">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                                   style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                                <tr>
+                                                    <td valign="middle" align="left">
+                                                        <t t-esc="object.company_id.name"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td valign="middle" align="left" style="opacity: 0.7;">
+                                                        <t t-esc="object.company_id.phone"/> |
+                                                        <a href="#" style="text-decoration:none; color: #454748;"><t t-esc="object.company_id.email"/></a> |
+                                                        <a href="#" style="text-decoration:none; color: #454748;"><t t-esc="object.company_id.website"/></a>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+    </data>
+</odoo>

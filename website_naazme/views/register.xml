@@ -1,0 +1,128 @@
+<odoo>
+
+    <template id="custom_registration_inherit" inherit_id="auth_signup.signup"
+        name="Custom Signup Form">
+        <!-- Remove original content -->
+        <xpath expr="//form" position="replace">
+            <div class="inner-pages">
+                <div class="bread-crumbs">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <ul>
+                                    <li>
+                                        <a href="#">Home</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Login</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="log-page">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <form role="form" method="post" t-if="not message"
+                                    style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                    <input type="hidden" name="csrf_token"
+                                        t-att-value="request.csrf_token()" />
+                                    <div class="login-C">
+                                        <h2>Create your account</h2>
+                                        <div class="log-inC">
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label">First Name <sup>*</sup>
+                                                </label>
+
+                                                <input type="email" placeholder="Name" name="name"
+                                                    t-att-value="name" id="name"
+                                                    class="form-control"
+                                                    required="required"
+                                                    t-att-readonly="'readonly' if only_passwords else None"
+                                                    t-att-autofocus="'autofocus' if login and not only_passwords else None" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label">Last Name <sup>*</sup>
+                                                </label>
+                                                <div class="rltv-div">
+                                                    <input type="email" class="form-control"
+                                                        id="exampleFormControlInput1"
+                                                        placeholder="Enter last name" />
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label"> Email <sup>
+                                                        *</sup>
+                                                </label>
+                                                <input type="text"
+                                                    placeholder="Ex. sample@email.com" name="login"
+                                                    t-att-value="login"
+                                                    id="email" class="form-control"
+                                                    autofocus="autofocus"
+                                                    autocapitalize="off" required="required"
+                                                    t-att-readonly="'readonly' if only_passwords else None" />
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label">Enter Password <sup>*</sup>
+                                                </label>
+                                                <div class="rltv-div">
+                                                    <input type="password" placeholder="Password" name="password"
+                                                       t-att-value="login" id="password" class="form-control"
+                                                       required="required" autocomplete="username"
+                                                       autofocus="autofocus" autocapitalize="off"/>
+                                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="exampleFormControlInput1"
+                                                    class="form-label">Re Enter Password <sup>*</sup>
+                                                </label>
+                                                <div class="rltv-div">
+                                                    <input type="password" placeholder="Password"
+                                                       name="confirm_password"
+                                                       id="confirm_password"
+                                                       class="form-control"
+                                                       required="required" autocomplete="username"
+                                                       autofocus="autofocus" autocapitalize="off"/>
+                                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                                </div>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"
+                                                    value=""
+                                                    id="checkDefault" />
+                                                <label class="form-check-label" for="checkDefault">By
+                                                    continuing, I agree to the <a href="">Terms of
+                                                    Use
+                                                        &amp; Privacy Policy.</a>
+                                                </label>
+                                            </div>
+
+
+                                            <button class="red-btn rg-btn" type="submit">Register</button>
+
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-lg-6 col-12">
+                                <div class="login-img">
+                                    <img src="/website_naazme/static/images/register-img.png" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+
+</odoo>

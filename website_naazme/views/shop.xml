@@ -1,0 +1,92 @@
+<odoo>
+    <template id="custom_shop_template" inherit_id="website_sale.products" name="Custom Shop Page">
+
+        <xpath expr="//aside[@id='products_grid_before']" position="replace">
+            <aside id="products_grid_before" class="col-lg-3">
+                <div class="left-menu">
+
+                    <t t-set="color_attribute"
+                       t-value="filtered_attributes.filtered(lambda a: a.display_type == 'color')"/>
+                    <t t-if="color_attribute">
+                        <div class="mb-3">
+                            <h2 class="accordion-header">
+                                <span class="accordion-button not-collapsed py-2" style="cursor: default;">
+                                    <t t-esc="color_attribute[0].name"/>
+                                </span>
+                            </h2>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <t t-foreach="color_attribute[0].value_ids" t-as="value">
+                                    <a t-attf-href="/shop?attrib={{ color_attribute[0].id }}-{{ value.id }}"
+                                       t-att-title="value.name"
+                                       class="border"
+                                       t-att-style="'background-color: ' + (value.html_color or '') + '; width: 30px; height: 30px; border-radius: 50%; display: inline-block; border: 2px solid #ccc;'">
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                    <div class="accordion" id="accordionExample">
+                        <t t-foreach="filtered_attributes.filtered(lambda a: a.display_type != 'color')" t-as="attribute">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                            t-att-data-bs-target="'#collapse%s' % attribute.id"
+                                            t-att-aria-controls="'collapse%s' % attribute.id"
+                                            data-bs-toggle="collapse" aria-expanded="false">
+                                        <t t-esc="attribute.name"/>
+                                    </button>
+                                </h2>
+
+                                <div t-att-id="'collapse%s' % attribute.id"
+                                     class="accordion-collapse collapse"
+                                     data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        <ul class="list-unstyled">
+                                            <t t-foreach="attribute.value_ids" t-as="value">
+
+                                                <li t-if="attribute.display_type == 'radio'" class="form-check">
+                                                    <input type="radio" class="form-check-input"
+                                                           t-att-name="'attr_%s' % attribute.id"
+                                                           t-att-id="'%s_%s' % (attribute.name, value.id)"
+                                                           onchange="window.location.href=this.dataset.href"
+                                                           t-att-checked="'attrib=%s-%s' % (attribute.id, value.id) in request.httprequest.query_string.decode()"
+                                                           t-att-data-href="'/shop?attrib=%s-%s' % (attribute.id, value.id)"/>
+                                                    <label class="form-check-label"
+                                                           t-att-for="'%s_%s' % (attribute.name, value.id)">
+                                                        <t t-esc="value.name"/>
+                                                    </label>
+                                                </li>
+
+                                                <li t-elif="attribute.display_type == 'select'">
+                                                    <a t-attf-href="/shop?attrib={{ attribute.id }}-{{ value.id }}"
+                                                       class="nav-link px-0 py-1">
+                                                        <t t-esc="value.name"/>
+                                                    </a>
+                                                </li>
+
+                                                <li t-else="" class="form-check">
+                                                    <input type="checkbox" class="form-check-input"
+                                                           t-att-id="'%s_%s' % (attribute.name, value.id)"
+                                                           onchange="window.location.href=this.dataset.href"
+                                                           t-att-checked="'attrib=%s-%s' % (attribute.id, value.id) in request.httprequest.query_string.decode()"
+                                                           t-att-data-href="'/shop?attrib=%s-%s' % (attribute.id, value.id)"/>
+                                                    <label class="form-check-label"
+                                                           t-att-for="'%s_%s' % (attribute.name, value.id)">
+                                                        <t t-esc="value.name"/>
+                                                    </label>
+                                                </li>
+
+                                            </t>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                </div>
+            </aside>
+        </xpath>
+    </template>
+</odoo>

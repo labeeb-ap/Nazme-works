@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_form_custom" model="ir.ui.view">
+        <field name="name">purchase.order.form.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <xpath expr="//button[@name='button_cancel']" position="after">
+                    <button name="action_into_production" string="IN TO PRODUCTION" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('state', 'not in', ['purchase']),('production_need_or_not','!=','not_needed')]}"/>
+                    <button name="action_into_collection" string="IN TO Collection" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('state', 'not in', ['purchase']),('production_need_or_not','!=','needed')]}"/>
+                    <button name="action_into_delivery" string="IN TO DELIVERY" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('state', 'not in', ['purchase']),('production_need_or_not','!=','delivery')]}"/>
+                    <button name="action_into_qc" string="IN TO QC" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('state', 'not in', ['purchase']),('production_need_or_not','!=','after_qc')]}"/>
+                    <button name="action_into_before_qc" string="IN TO BEFORE QC" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('state', 'not in', ['purchase']),('production_need_or_not','!=','before_qc')]}"/>
+                </xpath>
+            </header>
+            <xpath expr="//button[@name='action_create_invoice']" position="attributes">
+                <!-- Update the attrs to include the new invisible condition -->
+                <attribute name="attrs">{'invisible': ['|',('state', 'not in', ('purchase',
+                    'done','production','delivery','qc','collection')), ('invoice_status', 'in', ('no', 'invoiced'))]}
+                </attribute>
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_view_invoice']" position="attributes">
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_cancel']" position="attributes">
+                <attribute name="states">draft,to approve,sent,purchase,production,delivery,qc</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="supplier_copy" widget="many2many_binary" string="Vendor Bill"/>
+                <field name="delivery_date" string="Order Delivery Date" readonly="1"/>
+                <field name="client_id" string="Client" readonly="1" invisible="1"/>
+                <field name="production_need_or_not" placeholder="Select a value"
+                       attrs="{'invisible': [('state', 'not in', ['purchase','production','delivery','qc','collection'])]}"/>
+                <field name="production_vendor_id" placeholder="Select production vendor"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'production']), ('production_need_or_not', '!=', 'not_needed')],
+           'required': [('production_need_or_not', '=', 'not_needed')]
+       }"/>
+
+                <field name="production_schedule_date" placeholder="Enter production schedule date"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'production']), ('production_need_or_not', '!=', 'not_needed')],
+           'required': [('production_need_or_not', '=', 'not_needed')]
+       }"/>
+
+                <field name="production_deadline" placeholder="Enter production deadline date"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'production']), ('production_need_or_not', '!=', 'not_needed')],
+           'required': [('production_need_or_not', '=', 'not_needed')]
+       }"/>
+
+                <field name="delivery_agent_id" placeholder="Select delivery agent"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'delivery']), ('production_need_or_not', '!=', 'delivery')],
+           'required': [('production_need_or_not', '=', 'delivery')]
+       }"/>
+
+                <field name="delivery_schedule_date" placeholder="Enter delivery schedule date"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'delivery']), ('production_need_or_not', '!=', 'delivery')],
+           'required': [('production_need_or_not', '=', 'delivery')]
+       }"/>
+
+                <field name="delivery_deadline" placeholder="Enter delivery deadline"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'delivery']), ('production_need_or_not', '!=', 'delivery')],
+           'required': [('production_need_or_not', '=', 'delivery')]
+       }"/>
+
+                <field name="delivery_location" placeholder="Enter delivery location"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'delivery']), ('production_need_or_not', '!=', 'delivery')],
+           'required': [('production_need_or_not', '=', 'delivery')]
+       }"/>
+                <field name="location_direct_dest_id" placeholder="Enter picking warehouse location"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'delivery']), ('production_need_or_not', '!=', 'delivery')],
+           'required': [('production_need_or_not', '=', 'delivery')]
+       }"/>
+
+                <field name="collection_agent_id" placeholder="Select collection agent"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'collection']), ('production_need_or_not', '!=', 'needed')],
+           'required': [('production_need_or_not', '=', 'needed')]
+       }"/>
+
+                <label for="collection_location_id" string="Collection Location"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'collection']), ('production_need_or_not', '!=', 'needed')]
+       }"/>
+
+                <div class="o_row"
+                     attrs="{
+         'invisible': ['|', ('state', 'not in', ['purchase', 'collection']), ('production_need_or_not', '!=', 'needed')]
+     }">
+                    <field name="collection_location_id" placeholder="Select collection location"
+                           class="oe_inline"
+                           domain="[('partner_id', '=', partner_id)]"
+                           attrs="{
+               'required': [('production_need_or_not', '=', 'needed')]
+           }"/>
+                </div>
+
+                <field name="collection_schedule_date" placeholder="Enter collection schedule date"
+                       attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'collection']), ('production_need_or_not', '!=', 'needed')],
+           'required': [('production_need_or_not', '=', 'needed')]
+       }"/>
+                <field name="location_dest_id" placeholder="Select dropped warehouse location" attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'collection']), ('production_need_or_not', '!=', 'needed')],
+           'required': [('production_need_or_not', '=', 'needed')]
+       }"/>
+                <field name="location_qc_dest_id" placeholder="Select QC warehouse location" attrs="{
+           'invisible': ['|', ('state', 'not in', ['purchase', 'before_qc']), ('production_need_or_not', '!=', 'before_qc')],
+           'required': [('production_need_or_not', '=', 'before_qc')]
+       }"/>
+
+
+                <field name="check_collection_done" invisible="1"/>
+                <field name="total_cart" invisible="1"/>
+                <field name="weight" invisible="1"/>
+                <field name="dimension" invisible="1"/>
+                <field name="total_weight" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+            </xpath>
+            <xpath expr="//field[@name='picking_type_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@class='oe_title']" position="before">
+                <field name="warning_note"
+                       readonly="1"
+                       nolabel="1"
+                       style="color:red; font-weight:bold;"
+                       attrs="{'invisible': [('warning_note','=',False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="before">
+                <field name="vendor_phone"/>
+                <field name="is_admin_purchase" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+           <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="attributes">
+                <attribute name="attrs">
+                    {
+                    'readonly': [
+                    '|',
+                    ('parent.is_admin_purchase', '=', False),
+                    ('parent.state', 'not in', ['draft', 'sent'])
+                    ]
+                    }
+                </attribute>
+            </xpath>
+           <xpath expr="//field[@name='order_line']/tree//field[@name='product_qty']" position="attributes">
+                <attribute name="attrs">
+                    {
+                    'readonly': [
+                    '|',
+                    ('parent.is_admin_purchase', '=', False),
+                    ('parent.state', 'not in', ['draft', 'sent'])
+                    ]
+                    }
+                </attribute>
+            </xpath>
+              <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="attributes">
+                <attribute name="attrs">
+                    {
+                    'readonly': [
+                    '|',
+                    ('parent.is_admin_purchase', '=', False),
+                    ('parent.state', 'not in', ['draft', 'sent','purchase','done','production','delivery','qc','collection','before_qc'])
+                    ]
+                    }
+                </attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='order_line']/tree" position="attributes">
+                <attribute name="create">0</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='order_line']/tree" position="attributes">
+                <attribute name="delete">0</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_qty']" position="after">
+                <field name="ordered_quantity" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="after">
+                <field name="selling_price" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_qty']" position="attributes">
+                <attribute name="string">Purchase Quantity</attribute>
+            </xpath>
+            <xpath expr="//label[@for='receipt_reminder_email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='reminder']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='name']" position="before">
+                <field name="image_128" widget="image" class="oe_avatar"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_packaging_qty']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_packaging_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='effective_date']" position="after">
+                <field name="art_attachment_ids" readonly="1" widget="many2many_binary"
+                       attrs="{'invisible': [('art_attachment_ids', '=', [])]}"/>
+                <field name="art_link" readonly="1" widget="url"
+                       attrs="{'invisible': [('art_link', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+    <!--    <record id="view_purchase_order_form_inherit_hide_uom" model="ir.ui.view">-->
+    <!--    <field name="name">purchase.order.line.form.inherit.hide.uom</field>-->
+    <!--    <field name="model">purchase.order.line</field>-->
+    <!--    <field name="inherit_id" ref="purchase.purchase_order_form"/>-->
+    <!--    <field name="arch" type="xml">-->
+    <!--        <xpath expr="//field[@name='product_uom']" position="attributes">-->
+    <!--            <attribute name="invisible">1</attribute>-->
+    <!--        </xpath>-->
+    <!--    </field>-->
+    <!--</record>-->
+
+
+    <record id="view_inherited_purchase_rfq" model="ir.ui.view">
+        <field name="name">purchase.inherited.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_stock.purchase_order_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='incoming_picking_count']" position="attributes">
+                <!--                <attribute name="string">QC</attribute>-->
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <!--                <attribute name="attrs">{'invisible': [('check_collection_done', '=', False)]}</attribute>-->
+            </xpath>
+            <xpath expr="//button[@name='action_view_picking']" position="attributes">
+                <attribute name="string">QC</attribute>
+                <attribute name="invisible">1</attribute>
+                <!--                <attribute name="attrs">{'invisible': [('check_collection_done', '=', False)]}</attribute>-->
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="purchase_order_line_tree_inherit_hide_uom" model="ir.ui.view">
+        <field name="name">purchase.order.line.tree.inherit.hide.uom</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_uom']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="purchase_order_tree_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.tree.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="order_customer_id"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

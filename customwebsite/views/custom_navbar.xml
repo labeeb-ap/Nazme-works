@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_navbar_extension" inherit_id="website.layout">
+        <xpath expr="//div[@id='top_menu_collapse']" position="inside">
+            <style>
+                #myLink {
+                text-decoration: none; /* Remove underline */
+                }
+                #myLink:hover {
+                text-decoration: none; /* Remove underline on hover */
+                }
+            </style>
+            <a href="/registration" id="myLink" class="nav-link fw-bold" style="color:rgba(0, 0, 0, 0.55);">
+                Registration
+            </a>
+        </xpath>
+    </template>
+</odoo>

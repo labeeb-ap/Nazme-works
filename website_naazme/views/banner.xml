@@ -1,0 +1,44 @@
+<odoo>
+    <record id="view_website_carousel_tree" model="ir.ui.view">
+        <field name="name">website.carousel.banner.tree</field>
+        <field name="model">website.carousel.banner</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="show_on_website"/>
+                <field name="sequence"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_website_carousel_form" model="ir.ui.view">
+        <field name="name">website.carousel.banner.form</field>
+        <field name="model">website.carousel.banner</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="image" widget="image" class="oe_avatar"/>
+                        <field name="description"/>
+                        <field name="url"/>
+                        <field name="sequence"/>
+                        <field name="show_on_website"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+     <record id="action_website_carousel_banner" model="ir.actions.act_window">
+        <field name="name">Carousel Banners</field>
+        <field name="res_model">website.carousel.banner</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item under Website > eCommerce -->
+    <menuitem id="menu_website_carousel_banner"
+              name="Carousel Banners"
+              parent="website_sale.menu_ecommerce"
+              action="action_website_carousel_banner"
+              sequence="50"/>
+</odoo>

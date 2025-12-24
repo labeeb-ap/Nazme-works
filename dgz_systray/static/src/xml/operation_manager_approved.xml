@@ -1,0 +1,57 @@
+<templates>
+   <t t-name="Op_IconSystrayDropdown">
+       <div class="SystrayMenuContainer">
+           <div class="o_MessagingMenu dropdown">
+               <div class="o-dropdown dropdown o_debug_manager o-dropdown--no-caret">
+                   <a class="o_MessagingMenu_toggler dropdown-toggle o-no-caret o-dropdown--narrow" href="#"
+                      title="Systray Dropdown" role="button" aria-haspopup="true" aria-expanded="">
+                       <i id="create_so" class="fa fa-foursquare"/>
+                       <span class="op_systray_badge badge badge-danger" style="display: none;background-color: #28a745;margin-top: -15px;"></span>
+
+                   </a>
+               </div>
+               <div id="op_systray_notif" class="o_MessagingMenu_dropdownMenu o-dropdown-menu dropdown-right">
+                   <div class="container" style="padding-top: 4%;">
+                       <div class="operation_systray_notification"/>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </t>
+
+   <t t-name="operation_SystrayDetails">
+       <div class="container">
+           <t t-if="operation_approved_datas">
+               <t t-foreach="operation_approved_datas" t-as="data">
+                   <div class="operation_systray_item" t-att-data-id="data.id or ''">
+
+                       <div class="raw d-flex">
+                           <div style="flex:1;">
+                               <strong>Sale Order:</strong>
+                               <t t-esc="data.name"/>
+                               <br/>
+                               <strong>Customer:</strong>
+                               <t t-esc="data.customer_name"/>
+                               <br/>
+                               <strong>Shipping Address:</strong>
+                               <t t-esc="data.address"/>
+                               <br/>
+                               <strong>Delivery Date:</strong>
+                               <t t-esc="data.date"/>
+                               <br/>
+                           </div>
+                           <div style="background-color:#f28a02;color:white;height:25px;width:140px;border-radius: 5px;padding:5px;">
+                               <t t-esc="data.state"/>
+                               <br/>
+                           </div>
+                       </div>
+                   </div>
+                   <hr/>
+               </t>
+           </t>
+           <t t-else="">
+               <p>No approved quotes available.</p>
+           </t>
+       </div>
+   </t>
+</templates>

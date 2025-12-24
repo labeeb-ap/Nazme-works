@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_collection_details_model_tree" model="ir.ui.view">
+        <field name="name">collection.details.tree</field>
+        <field name="model">collection.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="seq" string="Name"/>
+                <field name="partner_id"/>
+                <field name="collection_agent"/>
+                <field name="sale_ref" optional="hide"/>
+                <field name="name" string="ref"/>
+                <field name="scheduled_date" optional="hide"/>
+                <field name="date_deadline" optional="hide"/>
+                <field name="delivery_location"/>
+                <field name="delivery_date"/>
+                <field name="state" optional="show" widget="badge" decoration-danger="state == 'cancel'"
+                       decoration-success="state in ('done', 'delivery_done')"
+                       decoration-warning="state == 'acknowledgement'"/>
+                <field name="is_final_delivery" invisible="1"/>
+
+                <!-- Print Button Column -->
+                <button name="print_delivery_note"
+                        type="object"
+                        class="oe_link"
+                        icon="fa-cloud-download"
+                        attrs="{'invisible': [('is_final_delivery', '!=', True)]}"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_collection_details_model_form" model="ir.ui.view">
+        <field name="name">collection.details.form</field>
+        <field name="model">collection.details</field>
+        <field name="arch" type="xml">
+            <form string="My New Model">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,acknowledgement,cancel"/>
+                    <button name="action_print_purchase_order" type="object" string="purchase preview"
+                            class="oe_stat_button" attrs="{'invisible': [('is_purchase', '!=', True)]}"/>
+                    <button name="action_acknowledgement" string="Acknowledgement" type="object" class="oe_stat_button"
+                            attrs="{'invisible': [('state', '!=', 'pending')]}"/>
+                    <button name="done_delivery" string="Collection Done" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|','|',('state', 'not in', ['acknowledgement']),('is_production_delivery','=',True),('is_final_delivery','=',True),('has_packed_items','!=',True)]}"/>
+                    <!--                    <button name="done_delivery" string="Delivery Done" type="object" class="oe_stat_button"-->
+                    <!--                            attrs="{'invisible': ['|', ('state', 'not in', ['acknowledgement']), '&amp;', ('is_production_delivery', '=', False), ('is_final_delivery', '=', False)]}"/>-->
+                    <!--                    <button name="done_delivery" string="Delivery Done" type="object" class="oe_stat_button"-->
+                    <!--                            attrs="{'invisible': ['|',('state', 'not in', ['picking']),('is_production_delivery','=',False)]}"/>-->
+                    <button name="done_delivery" string="Delivery Done" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|','|',('state', 'not in', ['picking']),('is_direct_production','=',False),('is_production_delivery','=',True),('has_packed_items','!=',True)]}"/>
+                    <button name="done_delivery" string="Delivery Done" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|',('state', 'not in', ['picking']),('is_production_delivery','=',False),('is_direct_production','=',True)]}"/>
+                    <button name="done_delivery" string="Delivery Done" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|',('state', 'not in', ['picking']),('is_final_delivery','=',False)]}"/>
+                    <button name="done_delivery" string="Delivery Done" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|','|',('state', 'not in', ['picking']),('is_direct_production','=',False),('is_production_delivery','=',False),('has_packed_items','!=',True)]}"/>
+                    <button name="dropped_warehouse" string="Dropped Ware House" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|', '|',
+                          ('state', 'not in', ['done']),
+                          ('name', 'ilike', '/OUT'),
+                          ('is_production_delivery', '=', True)]}"/>
+                    <button name="dropped_warehouse" string="Dropped Ware House" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|',
+                          ('state', 'not in', ['done']),
+                          ('is_production_delivery', '!=', True)]}"/>
+                    <button name="picking_stock" string="Picking from warehouse" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|','|',('state', 'not in', ['acknowledgement']),('is_final_delivery','=',False),('has_packed_items','!=',True),('is_direct_production','=',True)]}"/>
+                    <button name="picking_stock" string="Picking from warehouse" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|','|',('state', 'not in', ['acknowledgement']),('is_production_delivery','=',False),('has_packed_items','!=',True),('is_direct_production','=',True)]}"/>
+                    <button name="picking_stock" string="Picking from warehouse" type="object" class="oe_stat_button"
+                            attrs="{'invisible': ['|','|','|',('state', 'not in', ['acknowledgement']),('is_direct_production','=',False),('is_production_delivery','=',False),('has_packed_items','!=',True)]}"/>
+                    <button name="hand_over"
+                            string="Qc Hand Over"
+                            type="object"
+                            class="oe_stat_button"
+                            attrs="{'invisible': [
+                                            '|',
+                                                '|',
+                                                    ('is_direct_delivery', '=', 'operation'),
+                                                    ('has_packed_items', '!=', True),
+                                                ('state', '!=', 'dropped_ware_house')
+                                        ]
+                                    }"
+
+                    />
+                    <button name="in_to_operation"
+                            string="Send to Operation"
+                            type="object"
+                            class="oe_stat_button"
+                            attrs="{
+    'invisible': [
+        '|',
+            '|',
+                ('is_direct_delivery', '!=', 'operation'),
+                ('has_packed_items', '!=', True),
+            ('state', '!=', 'dropped_ware_house')
+    ]
+}"
+
+                    />
+
+
+                    <button name="cancel_delivery" string="Cancel" type="object" class="oe_stat_button"
+                            attrs="{'invisible': [('state', '=', 'cancel')]}"/>
+                    <!--                    <button name="send_to_operation" string="Send to operation" type="object"-->
+                    <!--                            class="oe_stat_button"-->
+                    <!--                            attrs="{'invisible': ['|', ('state', '=', 'cancel'), ('is_purchase', '=', False)]}"/>-->
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <!--                        <button name="action_open_sale_order"-->
+                        <!--                                type="object"-->
+                        <!--                                class="oe_stat_button"-->
+                        <!--                                icon="fa-shopping-cart"-->
+                        <!--                                attrs="{'invisible': [('origin', '=', False)]}">-->
+                        <!--                            Sale Order-->
+                        <!--                        </button>-->
+                        <button name="action_print_sale_order"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-print"
+                                attrs="{'invisible': [
+                                '&amp;',
+                                '!', ('origin', 'ilike', 'S'),
+                                '!', ('name', 'ilike', 'S')
+                            ]}"
+                        >
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Order</span>
+                                <span class="o_stat_text">Print</span>
+                            </div>
+                        </button>
+
+
+                    </div>
+                    <field name="warning_note"
+                           readonly="1"
+                           nolabel="1"
+                           style="color:red; font-weight:bold;"
+                           attrs="{'invisible': [('warning_note','=',False)]}"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="seq" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!--                            <field name="seq"/>-->
+                            <field name="partner_id" readonly="1"
+                                   attrs="{'invisible': [
+                             ('partner_id', '=', False)
+                            ]}"/>
+
+                            <field name="client_id" readonly="1" invisible="1"/>
+                            <field name="customer_phone" readonly="1"
+                                   attrs="{'invisible': [('is_production_delivery', '=', True)]}"/>
+                            <field name="production_vendor_id"
+                                   attrs="{'invisible': [('is_production_delivery', '=', False)]}"/>
+                            <field name="vendor_phone"
+                                   attrs="{'invisible': [('is_production_delivery', '=', False)]}"/>
+                            <field name="collection_agent" string="Delivery Agent" readonly="1"
+                                   attrs="{'invisible': [('is_production_delivery', '=', False)]}"/>
+                            <field name="collection_agent" string="Delivery Agent" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'P0'),('is_production_delivery', '=', True)]}"/>
+                            <field name="delivery_date" string="Order Delivery Date" readonly="1" invisible="0"/>
+                            <field name="collection_agent" string="Collection Agent" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'S0'),('is_production_delivery', '=', True)]}"/>
+                            <!--                            <field name="product_image" widget="image"/>-->
+                            <label for="delivery_location" string="Delivery Location"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'P0'),('is_production_delivery', '=', True)]}"/>
+                            <div class="o_row"
+                                 attrs="{'invisible': ['|',('name', 'ilike', 'P0'),('is_production_delivery', '=', True)]}">
+                                <field name="delivery_location" class="oe_inline" widget="url" readonly="1"/>
+                                <!--                                <button name="redirect_to_map"-->
+                                <!--                                        type="object"-->
+                                <!--                                        class="btn btn-primary btn-sm">-->
+                                <!--                                    View on Map-->
+                                <!--                                </button>-->
+                            </div>
+                            <field name="collection_location_id" class="oe_inline" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'S0'),('is_production_delivery', '=', True)]}"/>
+                            <field name="location_dropped_id" class="oe_inline" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'S0'),('is_production_collection', '=', True)]}"/>
+
+                            <!--                            <label for="collection_location_id" string="Collection Location" -->
+                            <!--                                   />-->
+                            <!--                            <div class="o_row"-->
+                            <!--                                 attrs="{'invisible': ['|',('name', 'ilike', 'S0'),('is_production_delivery', '=', True)]}">-->
+                            <!--                                <field name="delivery_location" class="oe_inline" invisible="1"/>-->
+                            <!--                                &lt;!&ndash;                                <button name="redirect_to_map"&ndash;&gt;-->
+                            <!--                                &lt;!&ndash;                                        type="object"&ndash;&gt;-->
+                            <!--                                &lt;!&ndash;                                        class="btn btn-primary btn-sm">&ndash;&gt;-->
+                            <!--                                &lt;!&ndash;                                    View on Map&ndash;&gt;-->
+                            <!--                                &lt;!&ndash;                                </button>&ndash;&gt;-->
+                            <!--                            </div>-->
+                            <field name="delivery_location_id" class="oe_inline" readonly="1" string="Delivery location"
+                                   attrs="{'invisible': [('is_production_delivery', '=', False)]}"/>
+
+                            <!--                            <label for="delivery_location" string="Production Delivery Location"-->
+                            <!--                                   attrs="{'invisible': [('is_production_delivery', '=', False)]}"/>-->
+                            <!--                            <div class="o_row"-->
+                            <!--                                 attrs="{'invisible': [('is_production_delivery', '=', False)]}">-->
+                            <!--                                <field name="delivery_location_id" class="oe_inline"  attrs="{'invisible': [('is_production_delivery', '=', False)]}"/>-->
+                            <!--&lt;!&ndash;                                <button name="redirect_to_map"&ndash;&gt;-->
+                            <!--&lt;!&ndash;                                        type="object"&ndash;&gt;-->
+                            <!--&lt;!&ndash;                                        class="btn btn-primary btn-sm">&ndash;&gt;-->
+                            <!--&lt;!&ndash;                                    View on Map&ndash;&gt;-->
+                            <!--&lt;!&ndash;                                </button>&ndash;&gt;-->
+                            <!--                            </div>-->
+                            <field name="has_packed_items" invisible="1"/>
+                            <field name="collection_image" string="Collection"
+                                   attrs="{'required': [('state', '=', 'acknowledgement'), ('is_production_delivery', '=', False),('is_final_delivery', '=', False),('has_packed_items','=',True)],'invisible': ['|','|','|', ('state', 'not in', ['acknowledgement','done','dropped_ware_house','hand_over']), ('is_final_delivery','=',True),('is_production_delivery','=',True),('has_packed_items','!=',True)]}"/>
+                            <field name="picking_image" string="Picking From Warehouse"
+                                   attrs="{
+           'required': [
+               ('state', '=', 'acknowledgement'),
+               '|',
+               ('is_final_delivery', '=', True),
+               ('is_production_delivery', '=', True)
+           ],
+           'invisible': [
+               '|', '|',
+               ('state', 'not in', ['acknowledgement','picking','delivery_done']),
+               '&amp;',
+               ('is_final_delivery', '=', False),
+               ('is_production_delivery', '=', False),
+               ('has_packed_items', '!=', True),
+           ]
+       }"/>
+
+
+                            <field name="dropped_warehouse_image" string="Dropped Warehouse"
+                                   attrs="{'required': [('state', '=', 'done')],'invisible': [('state', 'not in', ['done','dropped_ware_house','hand_over'])]}"/>
+                            <field name="delivery_image" string="Delivery"
+                                   attrs="{
+         'required': [
+               ('state', '=', 'picking'),
+               '|',
+               ('is_final_delivery', '=', True),
+               ('is_production_delivery', '=', True)
+           ],
+           'invisible': [
+               '|',
+               ('state', 'not in', ['picking', 'delivery_done']),
+               '&amp;',
+               ('is_direct_production', '=', True),
+               ('has_packed_items', '!=', True)
+           ]
+       }"/>
+                            <field name="location_dest_id" attrs="{
+                                      'required': [
+               '&amp;',
+               ('state', '=', 'acknowledgement'),'|','|',
+               ('is_production_delivery', '=', True),
+               ('is_final_delivery', '=', True),
+               ('is_production_collection', '=', True),
+           ],
+                                  'invisible': [
+        '|',
+            ('state', 'not in', ['pending','acknowledgement','picking', 'delivery_done']),
+            '&amp;',
+                ('is_final_delivery', '=', False),
+                ('is_direct_production', '=', False),
+                ('is_production_collection', '=', False),
+                ('is_production_delivery', '=', False)
+    ]
+                               }" readonly="1"/>
+
+                            <!--                             <field name="collection_image" string="Delivery image"-->
+                            <!--                                   attrs="{'required': [('state', '=', 'picking')],'invisible': [('state', 'not in', ['picking'])]}"/>-->
+                        </group>
+                        <group>
+                            <field name="scheduled_date" string="Collection Schedule date" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'S0'),('is_production_delivery', '=', True)]}"/>
+                            <field name="date_deadline" readonly="1" string="Collection Deadline"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'S0'),('is_production_delivery', '=', True)]}"/>
+                            <field name="scheduled_date" string="Delivery Schedule Date" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'P0'),('is_final_delivery','=',True)]}"/>
+
+                            <field name="date_deadline" string="Delivery Deadline" readonly="1"
+                                   attrs="{'invisible': ['|',('name', 'ilike', 'P0'),('is_final_delivery','=',True)]}"/>
+                            <field name="delivery_location_normalized" invisible="1"/>
+                            <field name="customer_contact_name"
+                                   attrs="{'invisible': ['|',('is_final_delivery','=',False),('customer_contact_name','=',False)]}"
+                                   readonly="1"/>
+                            <field name="customer_contact_phone"
+                                   attrs="{'invisible': ['|',('is_final_delivery','=',False),('customer_contact_phone','=',False)]}"
+                                   readonly="1"/>
+                            <field name="customer_email"
+                                   attrs="{'invisible': ['|',('is_final_delivery','=',False),('customer_email','=',False)]}"
+                                   readonly="1"/>
+                            <field name="art_attachment_ids" widget="many2many_binary" readonly="1"
+                                   attrs="{'invisible': [('art_attachment_ids', '=', [])]}"/>
+                            <field name="attachment_url" readonly="1"
+                                   attrs="{'invisible': [('attachment_url', '=', False)]}"/>
+                            <!--                            <field name="courier" readonly="1"-->
+                            <!--                                   attrs="{'invisible': [('courier', '=', False)]}"/>-->
+                            <!--                            <field name="picking_payment_term_id"-->
+                            <!--                                   attrs="{'invisible':[('is_final_delivery','=',False)]}"/>-->
+                            <field name="is_payment_term" invisible="1"/>
+                            <field name="sale_ref" readonly="1" invisible="1"/>
+                            <field name="name" readonly="1" string="Ref" invisible="0"/>
+                            <field name="is_direct_delivery"
+                                   string="Is Direct Delivery"
+                                   attrs="{
+           'invisible': ['|','|',
+                            ('state', 'not in', ['dropped_ware_house', 'hand_over','operation']),
+                            ('has_packed_items', '!=', True),('is_production_collection','=',True)
+                        ],
+           'readonly': [('state', 'in', ['hand_over','operation'])]
+       }"
+                            />
+
+                            <field name="origin" invisible="1"/>
+                            <field name="ref" invisible="1"/>
+                            <field name="is_production_delivery" invisible="1"/>
+                            <field name="is_final_delivery" invisible="1"/>
+                            <field name="is_purchase" invisible="1"/>
+                            <field name="is_true" invisible="1"/>
+                            <field name="box_count_empty" invisible="1"/>
+                            <field name="is_direct_production" invisible="1"/>
+                            <field name="is_production_collection" invisible="1"/>
+                        </group>
+                    </group>
+                    <!--                    <div class="oe_form_field oe_avatar" style="position: absolute; top: 60px; right: 10px;">-->
+                    <!--                        <field name="product_image" nolabel="1" widget="image"  attrs="{'required': [('state', '=', 'acknowledgment')]}"/>-->
+                    <!--                    </div>-->
+                    <notebook>
+                        <page name="products_ordrer" string="Products">
+                            <field name="product_line_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="image_128" readonly="1" widget="image" class="oe_avatar"/>
+                                    <field name="description" readonly="1" invisible="1"/>
+                                    <field name="box_count"
+                                           attrs="{'column_invisible': [('parent.is_true', '!=', True)]}"/>
+                                    <field name="packed"
+                                           attrs="{'column_invisible': ['|',('parent.box_count_empty', '!=', True),('parent.is_true', '!=', True)]}"/>
+                                    <field name="demand_quantity" readonly="1" string="Quantity"/>
+                                    <field name="ordered_quantity"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="checklist" string="Checklist">
+                            <field name="collection_checklist_ids">
+                                <tree editable="bottom" create="false">
+                                    <field name="name" readonly="1"/>
+                                    <field name="is_done"/>
+                                    <field name="collection_id" invisible="1"/>
+                                </tree>
+
+                            </field>
+
+                        </page>
+                        <page string="Signature" name="signature">
+                            <group>
+                                <group string="Carton Details">
+                                    <field name="signed_by"/>
+                                    <field name="sign" widget="signature"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_ids" widget="mail_thread"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_collection_details_model_search" model="ir.ui.view">
+        <field name="name">collection.details.search</field>
+        <field name="model">collection.details</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="state"/>
+                <!-- Filters for specific fields -->
+                <filter string="Today" name="today"
+                        domain="[('scheduled_date', '&gt;', (context_today() - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Pending" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Collection Done" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <filter string="Delivery Done" name="filter_delivery" domain="[('state', '=', 'delivery_done')]"/>
+                <filter string="Cancelled" name="filter_cancelled" domain="[('state', '=', 'cancel')]"/>
+                <!--            <filter string="Overdue" name="filter_overdue" domain="[('scheduled_date', '<', context_today()), ('state', '!=', 'done')]"/>-->
+
+
+                <!-- Group by options -->
+                <group expand="1" string="Group By">
+                    <filter string="Scheduled Date" name="group_by_scheduled_date"
+                            context="{'group_by': 'scheduled_date'}"/>
+                    <filter string="State" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Agent" name="group_by_agent" context="{'group_by': 'collection_agent'}"/>
+                    <filter string="Delivery Location" name="group_by_location"
+                            context="{'group_by': 'delivery_location_normalized'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_collection_details_model" model="ir.actions.act_window">
+        <field name="name">All Collections/Delivery</field>
+        <field name="res_model">collection.details</field>
+        <field name="domain">[]</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+
+    <record id="action_outbound_details_model" model="ir.actions.act_window">
+        <field name="name">Out Bound</field>
+        <field name="res_model">collection.details</field>
+        <field name="domain">[('name', 'ilike', 'S0'), ('state', 'not in', ('into_production',
+            'hand_over','cancel','delivery_done'))]
+        </field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="action_inbound_details_model" model="ir.actions.act_window">
+        <field name="name">In Bound</field>
+        <field name="res_model">collection.details</field>
+        <field name="domain">[('name', 'ilike', 'P0'), ('state', 'not in', ('into_production',
+            'hand_over','cancel','delivery_done'))]
+        </field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <!--    <record id="action_all_collection_details_model" model="ir.actions.act_window">-->
+    <!--        <field name="name">All Collection</field>-->
+    <!--        <field name="res_model">collection.details</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--    </record>-->
+
+
+</odoo>

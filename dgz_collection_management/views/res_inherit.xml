@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_partner_form_inherits" model="ir.ui.view">
+        <field name="name">res.partner.form.inherits</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page name="collection_locations" string="Collection Location">
+                    <field name="collection_location_ids">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="address"/>
+                        </tree>
+
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

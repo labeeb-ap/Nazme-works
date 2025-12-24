@@ -1,0 +1,10 @@
+
+html .o_web_client > .o_action_manager {
+    direction: ltr;
+    -webkit-box-flex: 1;
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    height: 100%;
+    overflow: hidden;
+    overflow-y: auto;
+}

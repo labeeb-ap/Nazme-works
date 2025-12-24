@@ -1,0 +1,54 @@
+<odoo>
+    <data noupdate="1">
+        <record id="asset_overdue_email_templats" model="mail.template">
+            <field name="name">Asset Overdue Notification</field>
+            <field name="model_id" ref="assets_management.model_assets_assigned"/>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ object.asset_manager.login }}</field>
+            <field name="subject">Asset Overdue Notification</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Dear
+                        <t t-esc="object.asset_manager.name"/>
+                        ,
+                    </p>
+                    <p>The asset assigned to,
+                        <t t-esc="object.name.name"/>
+                        is overdue for return. The expected return date was
+                        <t t-esc="object.expected_return_date"/>.
+                    </p>
+                    <p>Please follow up accordingly.</p>
+                    <p>Thanks,</p>
+                    <p>Your Company</p>
+                </div>
+            </field>
+        </record>
+
+
+        <!-- Reminder Notification Email Template -->
+
+        <record id="asset_reminder_email_template" model="mail.template">
+            <field name="name">Asset Return Reminder</field>
+            <field name="model_id" ref="assets_management.model_assets_assigned"/>
+            <field name="email_from">{{ user.email }}</field>
+            <field name="email_to">{{ object.asset_manager.login }}</field>
+            <field name="subject">Asset Return Reminder:</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Dear
+                        <t t-esc="object.asset_manager.name"/>
+                        ,
+                    </p>
+                    <p>This is a reminder that the asset assigned to <t t-esc="object.name.name"/> is due to be returned on
+                        <t t-esc="format_date(object.expected_return_date, date_format='%d-%m-%Y')"/>
+.
+                    </p>
+                    <p>Please follow up accordingly.</p>
+                    <p>Thanks,</p>
+                    <p>Your Company</p>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

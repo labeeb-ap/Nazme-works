@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="home" name="Home">
+        <t t-call="website.layout">
+            <head>
+            </head>
+            <body>
+
+                <div class="sliderC">
+                    <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                        <div class="carousel-inner">
+                            <!-- Banners populated by JavaScript -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                                data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                                data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="featured-products">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12 wow slideInUp">
+                                <h2>
+                                    MADE THE HARD WAY
+                                    <br/>
+                                    <span>FEATURED CATEGORIES</span>
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <t t-foreach="featured_templates" t-as="product">
+                                <!-- Set product_href using product.template's website_url -->
+                                <t t-set="product_href" t-value="product.website_url"/>
+                                <div class="col-lg-3 col-12 wow slideInUp">
+                                    <div class="o_carousel_product_card bg-transparent w-100 card border-0">
+                                        <!-- Unpublished badge -->
+                                        <a t-if="not product.website_published"
+                                           role="button"
+                                           t-att-href="product_href"
+                                           class="btn btn-sm btn-danger"
+                                           title="This product is unpublished.">
+                                            Unpublished
+                                        </a>
+                                        <!-- Product image with link -->
+                                        <a class="o_carousel_product_img_link o_dynamic_product_hovered stretched-link"
+                                           t-att-href="product_href">
+                                            <div class="overflow-hidden rounded">
+                                                <img class="card-img-top o_img_product_square o_img_product_cover h-auto"
+                                                     loading="lazy"
+                                                     t-att-src="'/web/image/product.template/' + str(product.id) + '/image_512' or '/web/static/img/placeholder.png'"
+                                                     t-att-alt="product.display_name"/>
+                                            </div>
+                                        </a>
+                                        <!-- Product details -->
+                                        <div class="o_carousel_product_card_body d-flex flex-wrap flex-column justify-content-between h-100 p-3">
+                                            <h6 class="o_wsale_products_item_title mb-2 card-title">
+                                                <a class="text-primary text-decoration-none"
+                                                   itemprop="name"
+                                                   t-att-href="product_href"
+                                                   t-att-content="product.name"
+                                                   t-esc="product.name"/>
+                                            </h6>
+                                            <div>
+                                                <span>
+                                                    <t t-esc="product.list_price"/>
+                                                    AED
+                                                </span>
+                                            </div>
+                                            <!-- Buy Now button -->
+                                            <a t-att-href="product_href" style="width:34%" class="red-btn mt-2">Buy Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <section class="gray-block ">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-12">
+                                <div class="gr-img">
+                                    <img src="/website_naazme/static/images/gray-img.jpg"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-12">
+                                <div class="gray-right">
+                                    <h2>FREE DELIVERY FOR EACH ORDER</h2>
+                                    <h3>Shop now &amp; enjoy</h3>
+                                    <h4>FREE
+                                        <br/>
+                                        delivery
+                                    </h4>
+                                    <h5>on your favorite product</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="featured-products">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12 wow slideInUp">
+                                <h2>
+                                    MADE THE HARD WAY
+                                    <br/>
+                                    <span>FEATURED PRODUCTS</span>
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <t t-foreach="featured_products" t-as="product">
+                                <!-- Set product_href using product.template's website_url -->
+                                <t t-set="product_href" t-value="product.product_tmpl_id.website_url"/>
+                                <div class="col-lg-3 col-12 wow slideInUp">
+                                    <div class="o_carousel_product_card bg-transparent w-100 card border-0">
+                                        <!-- Unpublished badge -->
+                                        <a t-if="not product.product_tmpl_id.website_published"
+                                           role="button"
+                                           t-att-href="product_href"
+                                           class="btn btn-sm btn-danger"
+                                           title="This product is unpublished.">
+                                            Unpublished
+                                        </a>
+                                        <!-- Product image with link -->
+                                        <a class="o_carousel_product_img_link o_dynamic_product_hovered stretched-link"
+                                           t-att-href="product_href">
+                                            <div class="overflow-hidden rounded">
+                                                <img class="card-img-top o_img_product_square o_img_product_cover h-auto"
+                                                     loading="lazy"
+                                                     t-att-src="'/web/image/product.product/' + str(product.id) + '/image_512' or '/web/static/img/placeholder.png'"
+                                                     t-att-alt="product.display_name"/>
+                                            </div>
+                                        </a>
+                                        <!-- Product details -->
+                                        <div class="o_carousel_product_card_body d-flex flex-wrap flex-column justify-content-between h-100 p-3">
+                                            <h6 class="o_wsale_products_item_title mb-2 card-title">
+                                                <a class="text-primary text-decoration-none"
+                                                   itemprop="name"
+                                                   t-att-href="product_href"
+                                                   t-att-content="product.name"
+                                                   t-esc="product.name"/>
+                                            </h6>
+                                            <div>
+                                                <span>
+                                                    <t t-esc="product.lst_price"/>
+                                                    AED
+                                                </span>
+                                            </div>
+                                            <!-- Buy Now button -->
+                                            <a t-att-href="product_href" style="width:34%" class="red-btn mt-2">Buy Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="home-about">
+                    <div class="container">
+                        <div class="row wow  slideInUp">
+                            <div class="col-lg-6 col-12">
+                                <div class="abt-logo">
+                                    <img src="/website_naazme/static/images/logo.png"/>
+                                </div>
+                                <div class="home-abt-txt">
+                                    <p>
+                                        Since our inception, we have been dedicated to creating high-quality, stylish,
+                                        and
+                                        comfortable dresses for women of all shapes sizes, tastes. Our commitment to
+                                        excellence and passion for fashion has made us one of the most trusted and
+                                        innovative manufacturers in the industry.
+                                    </p>
+                                </div>
+                                <h2>a leading name in the world of
+                                    <br/>
+                                    dress manufacturing.
+                                </h2>
+                            </div>
+                            <div class="col-lg-6 col-12">
+                                <div class="about-right-img">
+                                    <img src="/website_naazme/static/images/about-img.png"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="testimonial">
+                    <div class="container">
+                        <div class="row wow  slideInUp">
+                            <div class="colk-lg-12">
+                                <h2>Blog
+                                    <br/>
+                                    <span>Happy Customers, Stunning Styles</span>
+                                </h2>
+                                <h3>Hear What They Have to Say</h3>
+                                <div id="carouselExampleDark" class="carousel carousel-dark slide">
+                                    <div class="carousel-indicators">
+                                        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0"
+                                                class="active" aria-current="true" aria-label="Slide 1"></button>
+                                        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1"
+                                                aria-label="Slide 2"></button>
+                                        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2"
+                                                aria-label="Slide 3"></button>
+                                    </div>
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item active" data-bs-interval="10000">
+                                            <div class="testibox">
+                                                <div class="testi-txt">
+                                                    <p>Since our inception, we have been dedicated to creating
+                                                        high-quality,
+                                                        stylish, and mfortable dresses for women of all shapes, sizes,
+                                                        tastes.
+                                                        Our commitment to excellence and passion for fashion has made us
+                                                        one of
+                                                        the most trusted and innovative manufacturers in the ndustry.
+                                                    </p>
+                                                </div>
+                                                <div class="testi-bottom">
+                                                    <div class="testi-img">
+                                                        <img src="/website_naazme/static/images/testi-img.png"/>
+                                                    </div>
+                                                    <div class="test-txt">
+                                                        <h4>Jacqueline Wilson
+                                                            <br/>
+                                                            <span>CEO, EN Marketing</span>
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="carousel-item" data-bs-interval="2000">
+                                            <div class="testibox">
+                                                <div class="testi-txt">
+                                                    <p>Since our inception, we have been dedicated to creating
+                                                        high-quality,
+                                                        stylish, and mfortable dresses for women of all shapes, sizes,
+                                                        tastes.
+                                                        Our commitment to excellence and passion for fashion has made us
+                                                        one of
+                                                        the most trusted and innovative manufacturers in the ndustry.
+                                                    </p>
+                                                </div>
+                                                <div class="testi-bottom">
+                                                    <div class="testi-img">
+                                                        <img src="/website_naazme/static/images/testi-img.png"/>
+                                                    </div>
+                                                    <div class="test-txt">
+                                                        <h4>Jacqueline Wilson
+                                                            <br/>
+                                                            <span>CEO, EN Marketing</span>
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="carousel-item">
+                                            <div class="testibox">
+                                                <div class="testi-txt">
+                                                    <p>Since our inception, we have been dedicated to creating
+                                                        high-quality,
+                                                        stylish, and mfortable dresses for women of all shapes, sizes,
+                                                        tastes.
+                                                        Our commitment to excellence and passion for fashion has made us
+                                                        one of
+                                                        the most trusted and innovative manufacturers in the ndustry.
+                                                    </p>
+                                                </div>
+                                                <div class="testi-bottom">
+                                                    <div class="testi-img">
+                                                        <img src="/website_naazme/static/images/testi-img.png"/>
+                                                    </div>
+                                                    <div class="test-txt">
+                                                        <h4>Jacqueline Wilson
+                                                            <br/>
+                                                            <span>CEO, EN Marketing</span>
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="news-sec">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12 wow  slideInUp">
+                                <h2>Exciting Updates
+                                    <br/>
+                                    <span>News &amp; Upcoming Events</span>
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="row wow  slideInUp">
+                            <div id="owl-carousel-news" class="owl-carousel owl-theme">
+                                <div class="item">
+                                    <div class="news-bx">
+                                        <div class="news-img">
+                                            <img src="/website_naazme/static/images/news-img.png"/>
+                                        </div>
+                                        <h3>Virtual Fashion Sho
+                                            <br/>
+                                            Join us for a live stream
+                                        </h3>
+                                        <div class="s-txt">
+                                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting
+                                                industry. Lorem
+                                                Ipsum has been the industry's
+                                            </p>
+                                        </div>
+                                        <a href="#">Read more</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="s_references pt48 pb32 o_colored_level  wow  slideInUp" data-snippet="s_references"
+                         data-name="References" style="background-image: none;">
+                    <div class="container partners" bis_skin_checked="1">
+                        <h2>Our References
+                            <br/>
+                            <span>OUR PARTNERS</span>
+                        </h2>
+                        <div class="row" bis_skin_checked="1">
+                            <div class="col-lg-2 pt16 pb16 o_colored_level" bis_skin_checked="1">
+                                <img src="/web/image/website.s_reference_demo_image_1" class="img img-fluid mx-auto"
+                                     alt="" loading="lazy" data-original-id="266"
+                                     data-original-src="/website/static/src/img/snippets_demo/s_references_1.png"
+                                     data-mimetype="image/png"/>
+                            </div>
+                            <div class="col-lg-2 pt16 pb16 o_colored_level" bis_skin_checked="1">
+                                <img src="/web/image/website.s_reference_demo_image_2" class="img img-fluid mx-auto"
+                                     alt="" loading="lazy" data-original-id="267"
+                                     data-original-src="/website/static/src/img/snippets_demo/s_references_2.png"
+                                     data-mimetype="image/png"/>
+                            </div>
+                            <div class="col-lg-2 pt16 pb16 o_colored_level" bis_skin_checked="1">
+                                <img src="/web/image/website.s_reference_demo_image_3" class="img img-fluid mx-auto"
+                                     alt="" loading="lazy" data-original-id="268"
+                                     data-original-src="/website/static/src/img/snippets_demo/s_references_3.png"
+                                     data-mimetype="image/png"/>
+                            </div>
+                            <div class="col-lg-2 pt16 pb16 o_colored_level" bis_skin_checked="1">
+                                <img src="/web/image/website.s_reference_demo_image_4" class="img img-fluid mx-auto"
+                                     alt="" loading="lazy" data-original-id="269"
+                                     data-original-src="/website/static/src/img/snippets_demo/s_references_4.png"
+                                     data-mimetype="image/png"/>
+                            </div>
+                            <div class="col-lg-2 pt16 pb16 o_colored_level" bis_skin_checked="1">
+                                <img src="/web/image/website.s_reference_demo_image_5" class="img img-fluid mx-auto"
+                                     alt="" loading="lazy" data-original-id="270"
+                                     data-original-src="/website/static/src/img/snippets_demo/s_references_5.png"
+                                     data-mimetype="image/png"/>
+                            </div>
+                            <div class="col-lg-2 pt16 pb16 o_colored_level" bis_skin_checked="1">
+                                <img src="/web/image/website.s_reference_default_image_6"
+                                     class="img img-fluid mx-auto" alt="" loading="lazy" data-original-id="271"
+                                     data-original-src="/website/static/src/img/snippets_demo/s_references_6.png"
+                                     data-mimetype="image/png"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="news-letter-sec wow  slideInUp">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-12">
+                                <h2>Subscribe to our
+                                    <br/>
+                                    <span>newsletter</span>
+                                </h2>
+                            </div>
+                            <div class="col-lg-6 col-12">
+                                <h3>Our Monthly Newsletter: Your Go-To Guide for Fashion Industry Trends</h3>
+                                <div class="ns-ltr-txt">
+                                    <p>Our monthly newsletter is designed to be the most actionable and inspiring
+                                        resource in
+                                        the fashion world. It combines examples of innovative fashion trends, industry
+                                        insights,
+                                        and the latest news to keep you ahead of the curve.
+                                    </p>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-6 col-12">
+                                        <input type="text" placeholder="Name"/>
+                                    </div>
+                                    <div class="col-lg-6 col-12">
+                                        <div class="ns-txt-bx">
+                                            <input type="text" placeholder="E mail"/>
+                                            <button>
+                                                <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </body>
+        </t>
+    </template>
+    <record id="home_page" model="website.page">
+        <field name="name">Homepage</field>
+        <field name="url">/</field>
+        <field name="view_id" ref="website_naazme.home"/>
+        <field name="is_published">True</field>
+        <field name="track">True</field>
+        <field name="website_id" eval="False"/> <!-- Optional: Makes it the default homepage -->
+        <field name="is_homepage">True</field> <!-- Explicitly set as homepage -->
+    </record>
+</odoo>

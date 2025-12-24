@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="Big5" ?>
+<odoo>
+
+    <record id="action_fast_delivery_action" model="ir.actions.act_window">
+        <field name="name">Fast Delivery</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_approved', '=', True)]</field>
+        <field name="context">{"search_default_Done": 1, "group_by": "date_order", "create": False}</field>
+    </record>
+    <record id="action_operation_orders" model="ir.actions.act_window">
+        <field name="name">Operation Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'date_order',"create": False}</field>
+        <field name="domain">[('state', 'not in', ('draft',
+            'sent','saleconfirm','cancel','sale_ex_approved')),('delivery_status_product', '!=','Delivery Done')]
+        </field>
+    </record>
+    <record id="action_complete_orders" model="ir.actions.act_window">
+        <field name="name">Complete Delivery</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[('state', '=', 'delivery_completed'), ('is_order_complete', '=', False)]</field>
+    </record>
+
+    <record id="action_courier_agents" model="ir.actions.act_window">
+        <field name="name">Courier Agents</field>
+        <field name="res_model">courier.agent</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="sale_order_menu_fast_delivery"
+              name="Fast Delivery"
+              parent="sale.sale_order_menu"
+              action="action_fast_delivery_action"
+              sequence="40"
+              groups="dgz_nazme.group_operation_manager"/>
+
+
+    <!--#NEW MENU FOR OPERATION MANAGER (OPERATIONS)-->
+    <menuitem id="sale_order_menu_Operations"
+              name="Operations"
+              active="True"
+              sequence="25"
+              groups="dgz_nazme.group_operation_manager">
+        <menuitem id="menu_sale_Orders"
+                  name="Operations"
+                  action="sale.action_orders"
+                  groups="dgz_nazme.group_operation_manager"
+                  sequence="10"/>
+        <menuitem id="sale_order_menu_fast_delivery"
+                  name="Fast Delivery"
+                  action="action_fast_delivery_action"
+                  sequence="40"
+                  groups="dgz_nazme.group_operation_manager"/>
+        <menuitem id="menu_courier_agents"
+                  name="Courier Agents"
+                  action="action_courier_agents"
+                  sequence="30"
+                  groups="dgz_nazme.group_operation_manager"/>
+        <menuitem
+                id="menu_complete_orders"
+                name="Delivery Completed"
+                action="action_complete_orders"
+                sequence="30"
+                groups="dgz_nazme.group_operation_manager"/>
+
+    </menuitem>
+
+    <record id="purchase.purchase_rfq" model="ir.actions.act_window">
+        <field name="name">Request For Quotation</field>
+        <field name="domain">[('state', 'in', ('draft', 'purchase'))]</field>
+    </record>
+
+    <record id="purchase.menu_purchase_form_action" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="all_orders_purchase" model="ir.actions.act_window">
+        <field name="name">All Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="domain">[]</field>
+    </record>
+
+    <menuitem id="menu_all_orders_purchase"
+              name="All Orders"
+              action="dgz_nazme.all_orders_purchase"
+              parent="purchase.menu_procurement_management"
+              sequence="10"/>
+
+</odoo>

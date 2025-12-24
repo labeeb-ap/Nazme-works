@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+<!--                <button name="action_print_delivery_note"-->
+<!--                        type="object"-->
+<!--                        string="Print Delivery Note"-->
+<!--                        class="btn btn-primary"-->
+<!--                        attrs="{'invisible': ['|',('invoice_origin','=',False),('move_type','=','in_invoice')]}"/>-->
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="source_ref" invisible="0"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_ref" invisible="0"/>
+                <field name="delivery_date" invisible="0"/>
+                <label for="ref" string="Customer PO Number"/>
+                <field name="ref" nolabel="1"/>
+                <field name="supplier_copy" widget="many2many_binary"
+                       attrs="{'invisible': [('move_type','!=','in_invoice')]}"/>
+
+            </xpath>
+            <xpath expr="//group[@name='sale_info_group']//field[@name='ref']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_info_group']//label[@for='ref']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_payment_form_inherit" model="ir.ui.view">
+        <field name="name">account.payment.form.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="sale_ref" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

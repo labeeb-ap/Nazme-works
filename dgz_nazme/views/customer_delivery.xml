@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_customer_delivery_history_form" model="ir.ui.view">
+        <field name="name">customer.delivery.history.form</field>
+        <field name="model">customer.delivery.history</field>
+        <field name="arch" type="xml">
+            <form string="Delivery History">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="customer" readonly="1"/>
+                            <field name="sale_order_id" readonly="1"/>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="delivery_date" invisible="0"/>
+                            <field name="is_courier" invisible="1"/>
+                            <field name="is_direct_customer" invisible="1"/>
+                            <field name="is_direct_courier" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="picked_customer" readonly="1"
+                                   attrs="{'invisible': ['|',('is_courier', '=', True),('is_direct_courier', '=', True)]}"/>
+                            <field name="courier_partner" readonly="1"
+       attrs="{
+           'invisible': ['&amp;',
+               ('is_courier', '=', False),
+               ('is_direct_courier', '=', False)
+           ]
+       }"/>
+
+                            <field name="agent_id" readonly="1"  attrs="{
+           'invisible': ['|',
+               ('is_courier', '=', True),
+               ('is_direct_customer', '=', False)
+           ]
+       }"/>
+                            <field name="picking_id" invisible="1"/>
+                            <field name="signature" widget="signature"
+                                   attrs="{'invisible': ['|',('is_courier', '=', True),('is_direct_courier', '=', True)]}"/>
+                        </group>
+
+
+                    </group>
+
+
+                    <field name="delivery_lines">
+                        <tree editable="bottom" create="false">
+                            <field name="product_id"/>
+                            <field name="image_128" widget="image" readonly="1"/>
+                            <field name="delivered_qty" readonly="1"/>
+                            <field name="box_count"/>
+                        </tree>
+                    </field>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_customer_delivery_history_tree" model="ir.ui.view">
+        <field name="name">customer.delivery.history.tree</field>
+        <field name="model">customer.delivery.history</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="customer"/>
+                <field name="delivery_date"/>
+                <field name="agent_id"/>
+                <field name="picking_id" invisible="1"/>
+                <!-- Print Button Column -->
+                <button name="print_delivery_note"
+                        type="object"
+                        class="oe_link"
+                        icon="fa-print"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_customer_delivery_history" model="ir.actions.act_window">
+        <field name="name">Customer/Courier Delivery History</field>
+        <field name="res_model">customer.delivery.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help">Delivered customer orders history</field>
+    </record>
+    <menuitem id="menu_customer_delivery_history"
+              name="Customer Delivery History"
+              parent="sale.menu_sale_config"
+              action="action_customer_delivery_history"
+              sequence="50"/>
+
+
+</odoo>

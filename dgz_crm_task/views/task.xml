@@ -1,0 +1,24 @@
+<odoo>
+    <record id="crm_lead_view_form_custom" model="ir.ui.view">
+        <field name="name">crm.lead.form.view.custom</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="create_task"
+                        type="object"
+                        string="Create task"
+                        class="btn-primary"
+                        />
+            </xpath>
+            <xpath expr="//button[@name='action_schedule_meeting']" position="before">
+                <button name="open_task_form"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tasks">
+                    <field name="task_count" widget="statinfo" string="Tasks"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

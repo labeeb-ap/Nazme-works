@@ -1,0 +1,782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_custom_htmlcontainer" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="web.html_container">
+                <div class="header">
+                    <div style="border: 1.5px solid #999;
+                        height: 1180px;
+                        width: 102%;
+                        margin-left:-8px;">
+                    </div>
+                </div>
+
+                <div class="footer" style="width:100%; font-size:14px; color:#555;text-align:center;padding-top:10px;">
+                    <div>
+                        <span style="margin:0 20px;">
+                            <img src="/tax_invoice_report/static/src/img/phone.png"
+                                 style=" width: 3%; height: auto;"/>
+                            <t t-esc="doc.company_id.phone or ''"/>
+                        </span>
+                        <span style="margin:0 20px;">
+                            <img src="/tax_invoice_report/static/src/img/mail.png"
+                                 style=" width: 3%; height: auto;"/>
+                            <t t-esc="doc.company_id.email or ''"/>
+                        </span>
+                        <span style="margin:0 15px;">
+                            <img src="/tax_invoice_report/static/src/img/website_logo.png"
+                                 style=" width: 3%; height: auto;"/>
+                            <t t-esc="doc.company_id.website or ''"/>
+                        </span>
+                        <span style="float:right; margin-right:25px;">
+
+                            <span class="page"/>
+                        </span>
+
+                    </div>
+
+                </div>
+                <!--                <div class="footer" style="width:100%; font-size:12px; color:#555;text-align:center;">-->
+                <!--                    <div>-->
+                <!--                        <img src="quotation_pdf_report/static/img/phone.png"-->
+                <!--                             style=" width: 3%; height: auto;"/>-->
+                <!--                        <span>042996481</span>-->
+
+                <!--                        <img src="quotation_pdf_report/static/img/mail.png"-->
+                <!--                             style=" width: 3%; height: auto;"/>-->
+                <!--                        <span>hello@naazme.com</span>-->
+
+                <!--                        <img src="quotation_pdf_report/static/img/website_logo.png"-->
+                <!--                             style=" width: 3%; height: auto;"/>-->
+                <!--                        <span>https://naazme.com</span>-->
+                <!--                    </div>-->
+                <!--                    <div class="text-end">-->
+                <!--                        Page-->
+                <!--                        <span class="page"/>-->
+                <!--                    </div>-->
+
+                <!--                </div>-->
+
+                <!--                <div class=" footer">-->
+                <!--                    <div class="text-end">-->
+                <!--                        <span class="page"/>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+
+                <div class="page">
+                    <meta charset="utf-8"/>
+                    <style>
+                        .page {font-family:
+                        sans-serif !important;
+                        font-size: 13px; !important;
+                        }
+                        .text-end{font-size:14px;}
+                        .summary-section, .total-block, .signature-block {
+                        page-break-inside: avoid !important;
+                        }
+                        tr{ page-break-inside: avoid !important;}
+                        \
+                        .text-muted { color: #a3a3a3;}
+                        .text-right { text-align: end;font-size:14px; }
+                        .pull-left { float: left; }
+                        .border-right-solid { border-right: 1px solid #999; }
+                        \
+                        .header-table {
+                        width: 100%;
+                        border: none;
+                        border-collapse: collapse;
+                        }
+                        .logo-container {
+                        width: 25%;
+                        vertical-align: middle;
+                        }
+                        .logo-img {
+                        max-height: 60px;
+                        width: 100%;
+                        }
+                        .company-details {
+                        width: 35%;
+                        padding: 10px;
+                        margin-left: 10px;
+                        vertical-align: top;
+                        }
+                        .company-name {
+                        font-weight: bold;
+                        font-size: 18px;
+                        }
+                        .company-address {
+                        margin-top: -15px;
+                        font-size: 13px;
+                        }
+                        .quotation-heading-container {
+                        width:450px;
+                        float:right;
+                        text-align: right;
+                        vertical-align: bottom;
+                        }
+                        .quotation-title {
+                        margin: 0;
+                        text-align:right;
+                        font-weight: 400;
+                        font-size: 30px;
+                        }
+
+                        .info-table {
+                        border-collapse: collapse;
+                        width: 100%;
+                        font-size: 13px;
+                        border-top: 1px solid #999;
+                        }
+                        .info-table td {
+                        border: none;
+                        padding: 2px 5px;
+                        line-height: 1.2;
+                        }
+
+                        .bill-ship-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-family: sans-serif;
+                        font-size: 13px;
+                        }
+                        .bill-ship-table th, .bill-ship-table td {
+                        border: 1px solid #999;
+                        padding: 10px 5px;
+                        vertical-align: top;
+                        width:48%;
+                        }
+                        .bill-ship-table th {
+                        background-color: #eee;
+                        font-weight: bold;
+                        text-align: left;
+                        color: #4A4A4A;
+                        padding: 2px 5px;
+                        }
+                        .bill-ship-table td.no-border-left,
+                        .bill-ship-table th.no-border-left { border-left: none; }
+                        .bill-ship-table td.no-border-right,
+                        .bill-ship-table th.no-border-right { border-right: none; }
+                        .bill-ship-table td.no-border-bottom { border-bottom: none; }
+                        .customer-name {
+                        margin: 0;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        }
+                        .customer-address { margin: 0;font-size:14px;color:#202020;}
+
+
+                        .item-table {
+                        font-size: 13px;
+                        width: 100%;
+                        border-collapse: collapse;
+                        border-top: 1px solid #a3a3a3;
+                        border-bottom: 1px solid #a3a3a3;
+                        border-left: none;
+                        border-right: none;
+                        }
+                        .item-table thead tr {
+                        background-color: #f5f6f7;
+                        }
+                        .item-table th, .item-table td {
+                        border: 1px solid #a3a3a3;
+                        padding: 4px;
+                        }
+                        .item-table .section td {
+                        font-weight: bold;
+                        background-color: #f2f2f2;
+                        text-align:left;
+                        }
+                        .item-table .note td {
+                        font-style: italic;
+                        color: #555;
+                        border-bottom: 1px dotted #ccc;
+                        text-align:left;
+                        }
+                        .item-table-col-description { width: 48%; text-align:left;}
+                        .item-table-col-qty,
+                        .item-table-col-rate,
+                        .item-table-col-tax-percent,
+                        .item-table-col-tax,
+                        .item-table-col-amount { width: 10%; text-align: end; }
+
+                        .summary-section {
+                        margin-top: 0px;
+                        padding: 10px;
+                        width: 55%;
+                        }
+                        .total-in-words-heading {
+                        font-size: 14px;
+                        margin-top: 10px;
+                        margin-bottom: 0px;
+                        }
+                        .total-in-words {
+                        margin-top: 0px;
+                        font-size: 15px;
+                        font-weight: 800;
+                        font-style: italic;
+                        }
+                        .notes-heading {
+                        margin-bottom: 15px;
+                        color: #4A4A4A;
+                        }
+                        .terms-conditions {
+                        margin-top: 5px;
+                        font-size: 13px;
+                        line-height: 1.5;
+                        }
+                        .terms-conditions-heading {
+                        margin-top: 0px;
+                        font-weight: 400;
+                        font-size: 15px;
+                        color: black;
+                        }
+                        .terms-conditions-content {
+                        margin-top: -15px;
+                        }
+
+                        .total-block {
+                        width: 40%;
+                        float: right;
+                        text-align: right;
+                        }
+                        .total-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-size: 13px;
+                        margin-bottom: 30px;
+                        text-align:right;
+                        border-left: 1px solid #999;
+                        margin-top: 0px;
+                        }
+                        .total-table td { padding: 4px; }
+                        .total-table td:last-child { text-align: right; }
+                        .total-row {
+                        font-weight: bold;
+                        border-bottom: 1px solid #999;
+                        }
+
+                        .signature-block {
+                        text-align: right;
+                        border-left: 1px solid #999;
+                        border-bottom: 1px solid #999;
+                        }
+                        .signature-name {
+                        margin-top: 30px;
+                        text-align: center;
+                        margin-bottom: -10px;
+                        }
+                        .signature-img {
+                        height: auto;
+                        width: 250px;
+                        margin:10px;
+                        margin-right:30px;
+                        }
+
+                    </style>
+
+                    <table class="header-table">
+                        <tr>
+                            <td class="logo-container">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)"
+                                     alt="Logo" class="logo-img"/>
+                            </td>
+                            <td class="company-details">
+                                <h4 t-if="doc.company_id.name" class="company-name">
+                                    <t t-esc="doc.company_id.name"/>
+                                </h4>
+                                <p class="company-address">
+                                    <t t-if="doc.company_id.street" t-esc="doc.company_id.street"/>
+                                    <br t-if="doc.company_id.street"/>
+                                    <t t-if="doc.company_id.street2" t-esc="doc.company_id.street2"/>
+                                    <br t-if="doc.company_id.street2"/>
+                                    <t t-if="doc.company_id.city" t-esc="doc.company_id.city"/>,
+                                    <t t-if="doc.company_id.state_id" t-esc="doc.company_id.state_id.name"/>,
+                                    <t t-if="doc.company_id.zip" t-esc="doc.company_id.zip"/>,
+                                    <br/>
+                                    <t t-if="doc.company_id.country_id" t-esc="doc.company_id.country_id.name"/>
+                                    <br/>
+                                    <t t-if="doc.company_id.vat">TRN:
+                                        <t t-esc="doc.company_id.vat"/>
+                                    </t>
+                                </p>
+                            </td>
+                            <td class="quotation-heading-container">
+                                <h2 class="quotation-title">
+                                    <t t-if="env.context.get('proforma', False) or is_pro_forma">PROFORMA INVOICE
+                                    </t>
+                                    <t t-elif="doc.state in ['draft', 'sent']">QUOTATION</t>
+                                    <t t-else="">SALES ORDER</t>
+                                </h2>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <t t-if="doc.state in ['draft', 'sent']">
+                        <table class="info-table">
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted" style="width:25%;color:#505050;padding-top: 7px;">
+                                        Estimate#
+                                    </td>
+                                    <td class="border-right-solid"
+                                        style="width:24.8%; border-right:1px solid #999;padding-top: 7px;">
+                                        <strong t-if="doc.name">:
+                                            <span t-field="doc.name"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-muted" style="width:25.2%;color:#505050;padding-top: 7px;">Sales
+                                        Person
+                                    </td>
+                                    <td style="width:25%;padding-top: 7px;">
+                                        <strong t-if="doc.user_id">:
+                                            <span t-field="doc.user_id.name"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted"
+                                        style="color:#505050;padding-top:3px;padding-bottom:5px;">
+                                        Estimate Date
+                                    </td>
+                                    <td class="border-right-solid"
+                                        style="border-right:1px solid #999;padding-top:3px;padding-bottom:5px;">
+                                        <strong t-if="doc.date_order">:
+                                            <span t-field="doc.date_order" t-options='{"format":"dd MMM yyyy"}'/>
+                                        </strong>
+                                    </td>
+                                    <td/>
+                                    <td/>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted" style="color:#505050;">Payment Terms</td>
+                                    <td class="border-right-solid" style="width:24.8%; border-right:1px solid #999;">
+                                        <strong>:
+                                            <span t-esc="doc.payment_term_id.name or ''"/>
+                                        </strong>
+                                    </td>
+                                    <td/>
+                                    <td/>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <table class="info-table">
+                            <tr>
+                                <td class="text-muted" style="color:#505050;padding-top: 5px;">
+                                    Sales Order#
+                                </td>
+                                <td class="border-right-solid"
+                                    style="width:24.8%; border-right:1px solid #999;padding-top: 5px;">
+                                    <strong>:
+                                        <span t-field="doc.name"/>
+                                    </strong>
+                                </td>
+                                <td class="text-muted" style="width:25.2%; color:#505050;padding-top: 5px;">Sales
+                                    Person
+                                </td>
+                                <td style="width: 25%;padding-top: 5px;">
+                                    <strong>:
+                                        <span t-field="doc.user_id.name"/>
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted" style="color:#505050;">
+                                    Order Date
+                                </td>
+                                <td class="border-right-solid" style="width:24.8%; border-right:1px solid #999;">
+                                    <strong>:
+                                        <t t-esc="doc.date_order.strftime('%d %b %Y')"/>
+                                    </strong>
+                                </td>
+                                <td/>
+                                <td/>
+                            </tr>
+                            <tr>
+                                <td class="text-muted" style="color:#505050;">
+                                    Payment Mode
+                                </td>
+                                <td class="border-right-solid" style="width:24.8%; border-right:1px solid #999;">
+                                    <strong>:
+                                        <span t-esc="doc.payment_mode.name or ''"/>
+                                    </strong>
+                                </td>
+                                <td/>
+                                <td/>
+                            </tr>
+                            <tr>
+                                <td class="text-muted" style="color:#505050;">Ref#</td>
+                                <td class="border-right-solid" style="width:24.8%; border-right:1px solid #999;">
+                                    <strong>:
+                                        <span t-esc="doc.client_order_ref or ''"/>
+                                    </strong>
+                                </td>
+                                <td/>
+                                <td/>
+                            </tr>
+                            <tr>
+                                <td class="text-muted" style="color:#505050;">Payment Terms</td>
+                                <td class="border-right-solid" style="width:24.8%; border-right:1px solid #999;">
+                                    <strong>:
+                                        <span t-esc="doc.payment_term_id.name or ''"/>
+                                    </strong>
+                                </td>
+                                <td/>
+                                <td/>
+                            </tr>
+
+                        </table>
+                    </t>
+
+
+                    <table class="bill-ship-table">
+                        <thead>
+                            <tr>
+                                <th class="no-border-left">Bill To</th>
+                                <!--                                <t t-if="doc.state in ['draft', 'sent']">-->
+                                <th class="no-border-right">Ship To</th>
+                                <!--                                </t>-->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="no-border-left no-border-bottom">
+                                    <t t-set="partner" t-value="doc.partner_id"/>
+                                    <p t-if="partner.name" class="customer-name">
+                                        <t t-esc="partner.name or ''"/>
+                                    </p>
+                                    <p class="customer-address">
+
+                                        <t t-if="partner.street">
+                                            <t t-esc="partner.street"/>
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.street2">
+                                            <t t-esc="partner.street2"/>
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.city">
+                                            <t t-esc="partner.city"/>,
+                                        </t>
+                                        <!--                                        <t t-if="partner.state_id">-->
+                                        <!--                                            <t t-esc="partner.state_id.name"/>-->
+                                        <!--                                        </t>-->
+                                        <t t-if="partner.state_id" t-esc="partner.state_id.name + ','"/>
+                                        <t t-if="partner.zip" t-esc="partner.zip"/>
+                                        <!--                                        <t t-if="partner.zip">,-->
+                                        <!--                                            <t t-esc="partner.zip"/>-->
+                                        <!--                                        </t>-->
+                                        <br/>
+                                        <t t-if="partner.country_id">
+                                            <t t-esc="partner.country_id.name"/>
+                                        </t>
+                                    </p>
+                                    <t t-if="partner.vat">
+                                        <p class="customer-address">
+                                            TRN
+                                            <t t-esc="partner.vat"/>
+                                        </p>
+                                    </t>
+                                </td>
+                                <!--                                <t t-if="doc.state in ['draft', 'sent']">-->
+                                <td class="no-border-right no-border-bottom">
+                                    <t t-set="partner" t-value="doc.partner_shipping_id"/>
+                                    <p t-if="partner.name" class="customer-name">
+                                        <t t-esc="partner.name or ''"/>
+                                    </p>
+                                    <p class="customer-address">
+                                        <t t-if="partner.street">
+                                            <t t-esc="partner.street"/>
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.street2">
+                                            <t t-esc="partner.street2"/>
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.city">
+                                            <t t-esc="partner.city"/>,
+                                        </t>
+                                        <t t-if="partner.state_id" t-esc="partner.state_id.name + ','"/>
+                                        <t t-if="partner.zip" t-esc="partner.zip"/>
+                                        <br/>
+                                        <t t-if="partner.country_id">
+                                            <t t-esc="partner.country_id.name"/>
+                                        </t>
+                                    </p>
+                                    <t t-if="partner.vat">
+                                        <p class="customer-address">
+                                            TRN
+                                            <t t-esc="partner.vat"/>
+                                        </p>
+                                    </t>
+                                </td>
+                                <!--                                </t>-->
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                    <table class="item-table">
+                        <thead>
+                            <tr>
+                                <th style="width:4%; border-left: none; text-align:center;">#</th>
+                                <th class="item-table-col-description">Item &amp; Description</th>
+                                <th class="item-table-col-qty">Qty</th>
+                                <th class="item-table-col-rate">Rate</th>
+                                <th class="item-table-col-tax-percent">Tax %</th>
+                                <th class="item-table-col-tax">Tax</th>
+                                <th class="item-table-col-amount" style="border-right: none;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="0"/>
+                            <t t-foreach="doc.order_line" t-as="line">
+                                <tr t-if="line.display_type == 'line_section'" class="section">
+                                    <td colspan="7" style="border-left: none;font-size:14px;color:#303030;">
+                                        <span t-if="line.name" t-field="line.name"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="line.display_type == 'line_note'" class="note">
+                                    <td colspan="7" style="border-left: none;font-size:14px;color:#303030;">
+                                        <span t-if="line.name" t-field="line.name"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="not line.display_type">
+                                    <t t-set="i" t-value="i + 1"/>
+                                    <td style="border-left: none; text-align:center;font-size:14px;color:#303030;">
+                                        <span t-esc="i"/>
+                                    </td>
+                                    <td>
+                                        <table style="width: 100%; border: none;">
+                                            <tr>
+                                                <td style="width: 20%; vertical-align: top; padding: 0; border:none;">
+                                                    <t t-if="line.image_128">
+                                                        <img style="width: 70px; height: 40px;"
+                                                             t-attf-src="data:image/*;base64,{{line.image_128}}"/>
+                                                    </t>
+                                                </td>
+                                                <td style="width:80%; vertical-align:middle; padding:0; border:none; font-size:14px; color:#303030;">
+                                                    <t t-if="line.name">
+                                                        <span t-field="line.product_id.name"/>
+                                                        [<span t-field="line.product_id.default_code"/>]
+
+                                                        <br/>
+                                                        <span t-field="line.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span t-field="line.product_id.name"/>
+                                                        [<span t-field="line.product_id.default_code"/>]
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-if="line.product_uom_qty" t-field="line.product_uom_qty"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-if="line.price_unit" t-field="line.price_unit"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="', '.join(map(lambda x: str(float(x.amount)), line.tax_id)) if line.tax_id else '0'"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-if="line.price_tax" t-field="line.price_tax"/>
+                                    </td>
+                                    <td class="text-right" style=" border-right: none;">
+                                        <span t-if="line.price_subtotal" t-esc="line.price_subtotal"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <t t-if="is_pro_forma or env.context.get('proforma', False)">
+                        <div class="row">
+                            <div class="summary-section pull-left">
+                                <!-- Total Quantity (shown always) -->
+                                <div style="font-weight: bold; font-size: 15px; margin-bottom: 5px;">
+                                    <span>Items in Total</span>
+                                    <span t-set="total_quantity"
+                                          t-value="sum([line.product_uom_qty for line in doc.order_line])"/>
+                                    <span t-esc="total_quantity"
+                                          t-options='{"widget": "float", "precision": 2}'/>
+                                </div>
+
+                                <!-- Total in Words (only for quotation) -->
+                                <t t-if="doc.state in ['draft', 'sent']">
+                                    <p t-if="doc.amount_total" class="total-in-words-heading">Total In Words:</p>
+                                    <p t-if="doc.amount_total" class="total-in-words"
+                                       t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/>
+                                </t>
+                            </div>
+
+                            <div class="total-block">
+                                <table class="total-table">
+                                    <tr t-if="doc.amount_untaxed">
+                                        <td style="color:#202020;">Sub Total</td>
+                                        <td>
+                                            <span t-esc="doc.amount_untaxed"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.amount_tax">
+                                        <td style="color:#202020;">Standard Rate (5%)</td>
+                                        <td>
+                                            <span t-esc="doc.amount_tax"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.amount_total" class="total-row">
+                                        <td>Total</td>
+                                        <td>
+                                            <t t-esc="doc.currency_id.symbol + ' ' + '{:,.2f}'.format(doc.amount_total)"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div style="clear: both;"></div>
+                        <div t-if="is_pro_forma or env.context.get('proforma', False)">
+                            <div style="font-size:16px; padding:5px; page-break-inside:avoid; border: 1.5px solid #a3a3a3;border-left:none;border-right:none;">
+                                <h4>BANK DETAILS</h4>
+                                <table style="width: 100%;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width: 50%; vertical-align: top;">
+                                                <p style="line-height: 1.8;">
+                                                    <strong>Commercial Bank of Dubai</strong>
+                                                    <br/>
+                                                    Account Name: Naazme Gifts Trading LLC.
+                                                    <br/>
+                                                    Bank: Commercial Bank of Dubai
+                                                    <br/>
+                                                    Account No: 1005137367
+                                                    <br/>
+                                                    IBAN: AE490230000001005137367
+                                                    <br/>
+                                                    Swift code: CBDUAEAD
+                                                    <br/>
+                                                </p>
+                                            </td>
+                                            <td style="width: 50%; vertical-align: top;">
+                                                <p style="line-height: 1.8;">
+                                                    <strong>Emirates NBD</strong>
+                                                    <br/>
+                                                    Account Name: Naazme Gifts Trading LLC.
+                                                    <br/>
+                                                    Bank: Emirates NBD
+                                                    <br/>
+                                                    Account No: 6605801019001
+                                                    <br/>
+                                                    IBAN: AE920260006605801019001
+                                                    <br/>
+                                                    Swift code: EBILAEAD
+                                                    <br/>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="summary-section pull-left">
+                                <br/>
+                                <p></p>
+                                <span class="terms-conditions-heading">
+                                    <strong>Terms &amp; Conditions</strong>
+                                </span>
+                                <span class="terms-conditions-content" t-field="doc.note_cleaned_for_report"/>
+                                <!--                                <ul class="terms-conditions-content">-->
+                                <!--                                    <li>Payment Terms :-->
+                                <!--                                        <span t-esc="doc.payment_term_id.name"/>-->
+                                <!--                                    </li>-->
+                                <!--                                </ul>-->
+                            </div>
+                            <div class="total-block">
+                                <div class="signature-block" style="margin-top: -30px;">
+                                    <p class="signature-name">Naazme</p>
+                                    <t t-set="base_url"
+                                       t-value="doc.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+                                    <img t-attf-src="{{base_url}}/quotation_pdf_report/static/img/naazme_seal1.jpeg"
+                                         class="signature-img" alt="Signature"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="row">
+                            <div class="summary-section pull-left">
+                                <!-- Total Quantity (shown always) -->
+                                <div style="font-weight: bold; font-size: 15px; margin-bottom: 5px;">
+                                    <span>Items in Total</span>
+                                    <span t-set="total_quantity"
+                                          t-value="sum([line.product_uom_qty for line in doc.order_line])"/>
+                                    <span t-esc="total_quantity"
+                                          t-options='{"widget": "float", "precision": 2}'/>
+                                </div>
+
+                                <!-- Total in Words (only for quotation) -->
+                                <t t-if="doc.state in ['draft', 'sent']">
+                                    <p t-if="doc.amount_total" class="total-in-words-heading">Total In Words:</p>
+                                    <p t-if="doc.amount_total" class="total-in-words"
+                                       t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/>
+                                </t>
+                                <br/>
+
+
+                                <p></p>
+                                <span class="terms-conditions-heading">
+                                    <strong>Terms &amp; Conditions</strong>
+                                </span>
+                                <span class="terms-conditions-content" t-field="doc.note_cleaned_for_report"/>
+                                <!--                                <ul class="terms-conditions-content">-->
+                                <!--                                    <li>Payment Terms :-->
+                                <!--                                        <span t-esc="doc.payment_term_id.name"/>-->
+                                <!--                                    </li>-->
+                                <!--                                </ul>-->
+                            </div>
+
+                            <div class="total-block">
+                                <table class="total-table">
+                                    <tr t-if="doc.amount_untaxed">
+                                        <td style="color:#202020;">Sub Total</td>
+                                        <td>
+                                            <span t-esc="doc.amount_untaxed"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.amount_tax">
+                                        <td style="color:#202020;">Standard Rate (5%)</td>
+                                        <td>
+                                            <span t-esc="doc.amount_tax"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.amount_total" class="total-row">
+                                        <td>Total</td>
+                                        <td>
+                                            <t t-esc="doc.currency_id.symbol + ' ' + '{:,.2f}'.format(doc.amount_total)"/>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <t t-if="(doc.state in ['draft', 'sent'])">
+
+                                    <div class="signature-block" style="margin-top: -30px;">
+                                        <p class="signature-name">Naazme</p>
+                                        <t t-set="base_url"
+                                           t-value="doc.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+                                        <img t-attf-src="{{base_url}}/quotation_pdf_report/static/img/naazme_seal1.jpeg"
+                                             class="signature-img" alt="Signature"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

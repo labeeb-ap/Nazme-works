@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <span style="width:300px; white-space: nowrap;font-weight:bold;border-bottom:1px solid #495057;">
+                    <strong>Customer Details</strong>
+                </span>
+                <br/>
+                <field name="order_concern_person" placeholder="Enter order concern person"/>
+                <field name="order_email_id" placeholder="Enter order concern person email"/>
+                <field name="order_phone_number" placeholder="Enter order concern person phone"/>
+                <span style="width:300px; white-space: nowrap;font-weight:bold;border-bottom:1px solid #495057;">
+                    <strong>Customer Finance Details</strong>
+                </span>
+                <br/>
+                <field name="finance_concern_person" placeholder="Enter finance concern person"/>
+                <field name="email_id" placeholder="Enter finance concern email"/>
+                <field name="phone_number" placeholder="Enter finance concern phone number"/>
+            </xpath>
+            <!--                <field name="partner_type" widget="radio" options="{'horizontal': true}" invisible="1"/>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='name']" position="after">-->
+            <!--                <group>-->
+            <!--                    <field name="supplier_saved" invisible="1"/>-->
+            <!--                </group>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//sheet/group" position="after">-->
+            <!--                <group>-->
+            <!--                    <group>-->
+            <!--                        <label for="street_invoice" string="Invoice Address"/>-->
+            <!--                        <div class="o_address_format">-->
+            <!--                            <field name="street_invoice" placeholder="Street..." class="o_address_street"/>-->
+            <!--                            <field name="street2_invoice" placeholder="Street 2..." class="o_address_street"/>-->
+            <!--                            <field name="city_invoice" placeholder="City" class="o_address_city"/>-->
+            <!--                            <field name="state_id_invoice" class="o_address_state" placeholder="State"-->
+            <!--                                   options="{'no_open': True, 'no_quick_create': True}"/>-->
+            <!--                            <field name="zip_invoice" placeholder="ZIP" class="o_address_zip"/>-->
+            <!--                            <field name="country_id_invoice" placeholder="Country" class="o_address_country"-->
+            <!--                                   options='{"no_open": True, "no_create": True}'/>-->
+            <!--                        </div>-->
+            <!--                    </group>-->
+            <!--                </group>-->
+            <!--                <group>-->
+            <!--                    <group>-->
+            <!--                        <label for="street_delivery" string="Delivery Address"/>-->
+            <!--                        <div class="o_address_format">-->
+            <!--                            <field name="street_delivery" placeholder="Street..." class="o_address_street"/>-->
+            <!--                            <field name="street2_delivery" placeholder="Street 2..." class="o_address_street"/>-->
+            <!--                            <field name="city_delivery" placeholder="City" class="o_address_city"/>-->
+            <!--                            <field name="state_id_delivery" class="o_address_state" placeholder="State"-->
+            <!--                                   options="{'no_open': True, 'no_quick_create': True}"/>-->
+            <!--                            <field name="zip_delivery" placeholder="ZIP" class="o_address_zip"/>-->
+            <!--                            <field name="country_id_delivery" placeholder="Country" class="o_address_country"-->
+            <!--                                   options='{"no_open": True, "no_create": True}'/>-->
+            <!--                        </div>-->
+            <!--                        <field name="vat" placeholder="e.g. BE0477472701"-->
+            <!--                               attrs="{'readonly': [('parent_id','!=',False)]}"/>-->
+            <!--                    </group>-->
+            <!--                </group>-->
+            <!--            </xpath>-->
+
+            <xpath expr="//sheet/group/group/field[@name='vat']" position="attributes">
+                <attribute name="string">Vat No</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Finance Concern Persons">
+                    <field name="finance_person_ids">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </tree>
+                    </field>
+                </page>
+
+                <page string="Order Concern Persons">
+                    <field name="order_person_ids">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </tree>
+                    </field>
+                </page>
+                <page name="attachment" string="Art Attachments">
+                    <field name="attachments_ids">
+                        <tree editable="bottom">
+                            <field name="partner_id" invisible="1"/>
+                            <field name="name"/>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                            <field name="create_date"/>
+                            <field name="filename"/>
+                            <field name="mimetype"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="base.action_partner_form" model="ir.actions.act_window">
+        <field name="domain">[('is_company', '=', True), ('type', '!=', 'private')]</field>
+    </record>
+    <record id="contacts.action_contacts" model="ir.actions.act_window">
+        <field name="domain">[('is_company', '=', True), ('type', '!=', 'private')]</field>
+    </record>
+    <record id="account.res_partner_action_customer" model="ir.actions.act_window">
+        <field name="domain">[('is_company', '=', True), ('type', '!=', 'private')]</field>
+    </record>
+
+</odoo>

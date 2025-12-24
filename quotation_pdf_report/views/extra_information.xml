@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_order_form_extra_info" model="ir.ui.view">
+        <field name="name">sale.order.form.extra.info</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Extra Information" groups="base.group_system">
+                    <group>
+                        <field name="standard_business_cards"/>
+                        <field name="a4_letterhead"/>
+                        <field name="dl_envelope"/>
+                        <field name="a4_envelope"/>
+                        <field name="a5_flyer"/>
+                        <field name="roll_up"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

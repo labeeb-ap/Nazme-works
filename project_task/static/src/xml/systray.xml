@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="IconSystrayDropdown">
+        <div class="SystrayMenuContainer">
+            <div class="o_MessagingMenu dropdown">
+                <div class="o-dropdown dropdown o_debug_manager o-dropdown--no-caret">
+                    <a class="o_MessagingMenu_toggler dropdown-toggle o-no-caret o-dropdown--narrow" href="#"
+                       title="Project" role="button" aria-haspopup="true" aria-expanded="">
+                        <i id='create_so' class="fa fa-tasks"/>
+<!--                        <t t-if="projectstData and projectstData.count > 0 or tasksByUser and tasksByUser.count > 0">-->
+                            <span class="badge always-visible-badge" style="background-color:#28a745; width:10px; height:10px; display:inline-block; border-radius:20px; position:relative; top:-8px; left:-6px;"></span>
+<!--                        </t>-->
+<!--                            <span class="badge always-visible-badge" style="background-color:green; width:10px; height:10px; display:inline-block; border-radius:20px; position:relative; top:-8px; left:-6px;"></span>-->
+                    </a>
+                </div>
+<!--                <style>-->
+<!--        -->
+<!--    </style>-->
+                <div id="systray_notif" class="o_MessagingMenu_dropdownMenu o-dropdown-menu drop-menu"
+                     style="margin: 0; padding: 0; border-top:1px solid #243742; position:absolute; left:auto; right:0; padding-bottom:10px;">
+                    <div class="button-container">
+                        <button class="o-channel-link o_worksheet active" title="Worksheet" role="button">
+                            <span class="button-text">Projects</span>
+                            <span class="badge" id="notification_badge_project" style="background-color:green;margin-left:5px;"></span>
+                        </button>
+                        <button class="o-channel-link o_ws_task" title="Task" role="button">
+                            <span class="button-text">Task</span>
+                            <span class="badge" id="notification_badge_Task" style="background-color:green;margin-left:5px;"></span>
+                        </button>
+                        <button class="o-channel-link o_sub_task" title="Sub Task" role="button">
+                            <span class="button-text">Sub Task</span>
+                            <span class="badge" id="subtask_badge" style="background-color:red"></span>
+                            <span class="badge" id="notification_badge" style="background-color:green;margin-left:5px;"></span>
+                        </button>
+                    </div>
+
+                    <div class="container" style="width:100%; padding: 0;padding-top:2px">
+                        <div class="systray_notification"
+                             style="max-height: 380px; width:100%; overflow-y: auto;"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+
+    <t t-name="ProjectDetails">
+        <t t-if="projectstData.projects">
+            <t t-if="projectstData.count > 0">
+                <div class="containers">
+                    <div class="task-list">
+                        <t t-foreach="projectstData.projects" t-as="proj">
+                            <div class="task-card">
+                                <div class="task-details projects" t-att-data-project-id="proj.id">
+                                    <div class="task-field">
+                                        <strong style="color:#34bdeb; display: block;font-size:14px">Name:</strong>
+                                        <span style="display: block; margin-top: 5px;font-size:14px">
+                                            <t t-esc="proj.name"/>
+                                        </span>
+                                    </div>
+                                    <div class="task-field">
+                                        <span>
+                                            <strong style="color:#34bdeb; display: block;font-size:14px">Planned Date:
+                                            </strong>
+                                            <span style="display: block; margin-top: 5px;font-size:14px">
+                                                <t t-esc="proj.date_start"/>
+                                                <i class="fa fa-arrow-right" style="margin: 0 5px;"></i>
+                                                <t t-esc="proj.date_end"/>
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="no-ws-found-badge">
+                    <span>No Projects Found</span>
+                </div>
+            </t>
+        </t>
+        <t t-else="">
+            <div class="no-ws-found-badge">
+                <span>No Projects Found</span>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="TasksDetails">
+        <t t-if="tasksByUser.user_tasks">
+            <t t-if="tasksByUser.count > 0">
+                <div class="containers">
+                    <div class="task-list">
+                        <t t-foreach="tasksByUser.user_tasks" t-as="task">
+                            <div class="task-card">
+                                <div class="task-details task-item" t-att-data-task-id="task.id">
+
+                                    <div class="task-field" style="display: flex;">
+                                        <div style="width:75%;">
+                                            <strong style="color:#34bdeb; font-size:14px;">Name:</strong>
+                                            <br/>
+                                            <span style="margin-top: 7px!important; font-size:14px;">
+                                                <t t-esc="task.name"/>
+                                            </span>
+                                        </div>
+                                        <t t-if="task.deadline">
+                                            <div style="width:25%; text-align: left;">
+                                                <span style="font-size:14px;color:red;">
+                                                    <t t-esc="task.deadline"/>
+                                                </span>
+                                            </div>
+                                        </t>
+
+                                    </div>
+                                    <div class="task-field">
+                                        <strong style="color:#34bdeb; display: block;font-size:14px">Assigned By:
+                                        </strong>
+                                        <span style="display: block; margin-top: 5px;font-size:14px">
+                                            <t t-esc="task.assigned_by"/>
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="no-ws-found-badge">
+                    <span>No Task Found</span>
+                </div>
+            </t>
+        </t>
+        <t t-else="">
+            <div class="no-ws-found-badge">
+                <span>No Task Found</span>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="SystraySubTasks">
+        <div class="systray_sub_tasks" style="width:100%">
+            <t t-if="subTasksData.user_sub_tasks">
+                <t t-if="subTasksData.count > 0">
+                    <div class="systray_user_table"></div>
+                    <div class="containers">
+                        <div class="task-list">
+                            <t t-foreach="subTasksData.user_sub_tasks" t-as="sub_task">
+                                <div class="task-card sub-task" t-att-data-sub_id="sub_task.id">
+                                    <div class="task-details">
+                                        <div class="task-field">
+                                            <strong>
+                                                <t t-esc="sub_task.assigned_by"/>
+                                            </strong>
+                                            Assigned task to
+                                            <strong>
+                                                <t t-esc="sub_task.assigned_to"/>
+                                            </strong>
+                                            (
+                                            <strong>
+                                                <t t-esc="sub_task.name"/>
+                                            </strong>
+                                            -
+                                            <strong>
+                                                <t t-esc="sub_task.project_id"/>
+                                            </strong>
+                                            )
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="no-ws-found-badge">
+                        <span>No Sub Task Found</span>
+                    </div>
+                </t>
+
+            </t>
+            <t t-else="">
+                <div class="no-ws-found-badge">
+                    <span>No Sub Task Found</span>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

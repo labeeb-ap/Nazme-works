@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="custom_sale_report_layout" inherit_id="web.external_layout_boxed">
+            <!-- Footer-->
+            <xpath expr="//div[starts-with(@t-attf-class,'footer')]" position="replace">
+                <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                    <div class="text-center" style="border-top: 1px solid black;">
+                        <div
+                                style="width:100%; font-size:14px; color:#555;text-align:center;padding-top:10px;">
+                            <div>
+                                <span style="margin:0 20px;">
+                                    <img src="/dgz_collection_management/static/img/phone.png"
+                                         style=" width: 3%; height: auto;"/>
+                                    <t t-esc="company.phone or ''"/>
+                                </span>
+                                <span style="margin:0 20px;">
+                                    <img src="/dgz_collection_management/static/img/mail.png"
+                                         style=" width: 3%; height: auto;"/>
+                                    <t t-esc="company.email or ''"/>
+                                </span>
+                                <span style="margin:0 15px;">
+                                    <img src="/dgz_collection_management/static/img/website_logo.png"
+                                         style=" width: 3%; height: auto;"/>
+                                    <t t-esc="company.website or ''"/>
+                                </span>
+                                <span style="float:right; margin-right:25px;">
+
+                                    <span class="page"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+        <template id="report_delivery_slip_inherit" inherit_id="stock.report_delivery_document">
+
+            <xpath expr="//div[@class='page']/h2" position="replace">
+                <h4 style="text-align:center; font-weight:bold; margin-bottom:20px;margin-top:-30px;color:#000035;">
+                    DELIVERY NOTE
+                </h4>
+            </xpath>
+
+
+            <xpath expr="//div[@name='div_origin']" position="after">
+                <div t-if="o.invoice_id" class="col-auto" name="div_invoice">
+                    <strong>Invoice no:</strong>
+                    <p t-field="o.invoice_id"/>
+                </div>
+            </xpath>
+            <!-- Replace the whole 'address' block -->
+            <xpath expr="//div[@class='page']/h4" position="after">
+                <div class="row" style="margin-top: 20px; margin-bottom: 20px;" name="div_manual_addresses">
+                    <div class="col-6" name="div_customer_address" style="width:70%;">
+                        <strong>Customer Address:</strong>
+                        <div style="line-height: 1.5;">
+                            <t t-esc="partner.commercial_partner_id.name"/>
+                            <br/>
+                            <t t-if="partner.commercial_partner_id.street">
+                                <t t-esc="partner.commercial_partner_id.street"/>
+                                <br/>
+                            </t>
+                            <t t-if="partner.commercial_partner_id.street2">
+                                <t t-esc="partner.commercial_partner_id.street2"/>
+                                <br/>
+                            </t>
+                            <t t-if="partner.commercial_partner_id.city"><t
+                                    t-esc="partner.commercial_partner_id.city"/>,
+                                <br/>
+                            </t>
+                            <t t-if="partner.commercial_partner_id.state_id">
+                                <t t-esc="partner.commercial_partner_id.state_id.name"/>
+                            </t>
+                            <t t-if="partner.commercial_partner_id.zip">
+                                <t t-esc="partner.commercial_partner_id.zip"/>
+                                <br/>
+                            </t>
+                            <t t-if="partner.commercial_partner_id.country_id">
+                                <t t-esc="partner.commercial_partner_id.country_id.name"/>
+                            </t>
+                            <br/>
+                            <t t-if="partner.commercial_partner_id.country_id">VAT:
+                                <t t-esc="partner.commercial_partner_id.vat"/>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="col-6" name="div_delivery_address" style="width:30%;">
+                        <strong>Delivery Address:</strong>
+                        <div style="line-height: 1.5;">
+                            <t t-esc="o.partner_id.name"/>
+                            <br/>
+                            <t t-if="o.partner_id.street">
+                                <t t-esc="o.partner_id.street"/>
+                                <br/>
+                            </t>
+                            <t t-if="o.partner_id.street2">
+                                <t t-esc="o.partner_id.street2"/>
+                                <br/>
+                            </t>
+                            <t t-if="o.partner_id.city"><t t-esc="o.partner_id.city"/>,
+                                <br/>
+                            </t>
+                            <t t-if="o.partner_id.state_id">
+                                <t t-esc="o.partner_id.state_id.name"/>
+                            </t>
+                            <t t-if="o.partner_id.zip">
+                                <t t-esc="o.partner_id.zip"/>
+                                <br/>
+                            </t>
+                            <t t-if="o.partner_id.country_id">
+                                <t t-esc="o.partner_id.country_id.name"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//t[@t-set='address']" position="replace">
+                <t t-set="address"/>
+            </xpath>
+            <xpath expr="//t[@t-set='information_block']" position="replace">
+                <t t-set="information_block"/>
+            </xpath>
+
+            <xpath expr="//div[@name='div_manual_addresses']" position="after">
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-12">
+                        <h2 style="color:#a67c00;">
+                           DN <t t-esc="o.name.split('/')[-1]"/>
+                        </h2>
+                    </div>
+                </div>
+            </xpath>
+
+
+            <xpath expr="//table[@name='stock_move_line_table']" position="replace">
+                <table class="table table-sm mt48" t-if="o.move_line_ids and o.state=='done'"
+                       name="stock_move_line_table">
+                    <thead>
+                        <tr>
+                            <th name="th_sm_product">
+                                <strong>PRODUCT</strong>
+                            </th>
+                            <th name="th_sm_ordered">
+                                <strong>QUANTITY</strong>
+                            </th>
+                            <th name="th_sm_boxcount">
+                                <strong>BOX COUNT</strong>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.product_uom_qty)"/>
+                        <tr t-foreach="lines" t-as="move" style="page-break-inside:avoid;">
+                            <td>
+                                <div class="row">
+                                    <div class="col-6" style="width:20%;">
+                                        <t t-if="move.product_id.image_128">
+                                            <img style="width: 60px; height: 40px"
+                                                 t-attf-src="data:image/*;base64,{{move.product_id.image_128}}"/>
+                                        </t>
+                                    </div>
+                                    <div class="col-6" style="width:90%;">
+                                        <span t-field="move.product_id"/>
+                                        <p t-if="move.description_picking != move.product_id.name and move.description_picking != move.product_id.display_name">
+                                            <span t-field="move.description_picking"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span t-field="move.product_uom_qty"/>
+                                <span t-field="move.product_uom"/>
+                            </td>
+                            <td>
+                                <span t-field="move.box_count"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <t t-if="o.move_line_ids">
+                    <div style="text-align: right; margin-top: 20px;">
+                        <img t-att-src="'/quotation_pdf_report/static/img/nazmee_seal1.jpeg'"
+                             style="width: 230px; height: auto;"/>
+                    </div>
+                </t>
+            </xpath>
+
+
+            <xpath expr="//table[@name='stock_move_table']" position="replace">
+                <table class="table table-sm" t-if="o.state!='done'" name="stock_move_table">
+                    <thead>
+
+                        <tr>
+                            <th name="th_sm_product">
+                                <strong>PRODUCT</strong>
+                            </th>
+                            <th name="th_sm_ordered">
+                                <strong>QUANTITY</strong>
+                            </th>
+                            <th name="th_sm_boxcount">
+                                <strong>BOX COUNT</strong>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.product_uom_qty)"/>
+                        <tr t-foreach="lines" t-as="move" style="page-break-inside:avoid;">
+                            <td>
+                                <div class="row">
+                                    <div class="col-6" style="width:20%;">
+                                        <t t-if="move.product_id.image_128">
+                                            <img style="width: 60px; height: 40px"
+                                                 t-attf-src="data:image/*;base64,{{move.product_id.image_128}}"/>
+                                        </t>
+                                    </div>
+                                    <div class="col-6" style="width:90%;">
+                                        <span t-field="move.product_id"/>
+                                        <p t-if="move.description_picking != move.product_id.name and move.description_picking != move.product_id.display_name">
+
+                                            <span t-field="move.description_picking"/>
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </td>
+                            <td>
+                                <span t-field="move.product_uom_qty"/>
+                                <span t-field="move.product_uom"/>
+                            </td>
+                            <td>
+                                <span t-field="move.box_count"/>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Seal image placed bottom-right -->
+                <t t-if="o.state != 'done' and o.from_sale_order">
+                    <div style="text-align: right; margin-top: 20px;">
+                        <img t-att-src="'/quotation_pdf_report/static/img/nazmee_seal1.jpeg'"
+                             style="width: 230px; height: auto;"/>
+                    </div>
+                </t>
+
+            </xpath>
+        </template>
+    </data>
+</odoo>

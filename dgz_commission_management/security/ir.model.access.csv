@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales.commission,sales.commission admin,model_sales_commission,group_commission_admin_access,1,1,1,1
+access_sales_commission_salesperson,sales.commission salesperson,model_sales_commission,group_commission_user_access,1,0,0,0

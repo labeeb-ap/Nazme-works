@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- New Module Category -->
+    <record id="sales_dashboard_access_category_parent" model="ir.module.category">
+        <field name="name">Salesperson Dashboard</field>
+        <field name="sequence" eval="100"/>
+    </record>
+
+    <record model="ir.module.category" id="sales_dashboard_access_category">
+        <field name="name">Sales Dashboard</field>
+        <field name="description">Dashboard category</field>
+        <field name="parent_id" ref="sales_dashboard_access_category_parent"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="sales_dashboard_user_access" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="sales_dashboard_access_category"/>
+    </record>
+    <record id="sales_dashboard_admin_access" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="sales_dashboard_access_category"/>
+        <field name="implied_ids" eval="[(4,ref('sales_dashboard_user_access'))]"/>
+    </record>
+
+</odoo>

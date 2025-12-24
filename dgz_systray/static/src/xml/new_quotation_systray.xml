@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="IconSystrayDropdown">
+        <div class="SystrayMenuContainer">
+            <div class="o_MessagingMenu dropdown ">
+                <div class="o-dropdown dropdown o_debug_manager o-dropdown--no-caret">
+                    <a class="o_MessagingMenu_toggler dropdown-toggle o-no-caret o-dropdown--narrow" href="#"
+                       title="Quotation Notification" role="button" aria-haspopup="true" aria-expanded="false">
+                        <i id='create_so' class="fa fa-envelope" aria-label="Systray Dropdown"/>
+                        <span class="o_Menu_counter badge" style="
+                            background-color: #28a745;
+                            color: white;
+                            height: 15px;
+                            padding: 2px 4px;
+                            border: 0;
+                            font-size: 11px;
+                            display: inline-block;
+                            margin-top: -9px;
+                        ">
+                            <strong t-esc="size"/>
+                        </span>
+
+                    </a>
+                </div>
+                <div id="systray_notif" class="o_MessagingMenu_dropdownMenu  o-dropdown-menu"
+                     style="display: none; left: auto; right: 0; width: 300px;">
+                    <div class="container" style="padding-top: 4%;">
+                        <div class="systray_notification"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="SystrayDetails">
+        <style>
+            .box-content {
+            padding: 10px;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            margin-left: -24px;
+            margin-right: -16px;
+            }
+            .delivery-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            }
+            .user-item {
+            padding: 10px;
+            margin-bottom: -40px;
+            border-bottom: 1px solid #ccc;
+            }
+            .delivery-header {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0px;
+            }
+            .delivery-details {
+            font-size: 14px;
+            color: #555;
+            display: flex;
+            gap: 10px;
+            }
+        </style>
+        <div class="box-content" style="display:flex; flex-direction:column;">
+            <ul class="delivery-list">
+                <t t-foreach="datas" t-as="i">
+                    <li class="user-item" t-att-data-id="i.id">
+                        <div class="delivery-header">
+                            <strong>Sale no:</strong>
+                            <t t-esc="i.name"/>
+                            <span class="delivery-state bg-warning" style="margin-left:37%;">
+                                <t t-esc="i.state"/>
+                            </span>
+                        </div>
+                        <div class="delivery-details" style="font-size:12px">
+                            <span class="delivery-date">
+                                <strong>Customer Name:</strong>
+                                <t t-esc="i.partner_id"/>
+                                <br/>
+                            </span>
+                        </div>
+                        <div class="delivery-details" style="font-size:12px">
+                            <span class="delivery-date">
+                                <strong>Expiration Date:</strong>
+                                <t t-esc="i.validity_date"/>
+                                <br/>
+                            </span>
+                        </div>
+
+                    </li>
+                    <br/>
+                    <br/>
+                </t>
+            </ul>
+        </div>
+    </t>
+</templates>

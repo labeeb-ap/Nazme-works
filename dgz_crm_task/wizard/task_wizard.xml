@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_custom_task_wizard_form" model="ir.ui.view">
+        <field name="name">custom.task.wizard.form</field>
+        <field name="model">custom.task.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Task">
+                <group>
+                    <group>
+                        <field name="lead_id"/>
+                        <field name="activity_type_id"/>
+                        <field name="assigned_to"/>
+                        <field name="assigned_by"/>
+                    </group>
+                    <group>
+                        <field name="due_date"/>
+
+<!--                        <field name="state"/>-->
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                        <field name="note"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_create_task" string="Save" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

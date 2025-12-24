@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="view_picking_internal_search_inherit_origin" model="ir.ui.view">
+        <field name="name">stock.picking.internal.search.inherit.origin</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <filter name="activities_exception" position="after">
+                <filter string="Deliveries" name="sale_origin" domain="[('origin', 'ilike', 'S0')]"/>
+                <!-- Add filter for 'Purchase' -->
+                <filter string="Receipts" name="purchase_origin"
+                        domain="[('origin', 'ilike', 'P0')]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_deliver_form_custom" model="ir.ui.view">
+        <field name="name">view.delivery.custom</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='origin']" position="after">-->
+            <!--                <button name="quality_checking_products" type="object" string="Quality Checking"/>-->
+            <!--                <br/>-->
+            <!--                <field name="quality_checking" attrs="{'invisible': [('quality_checking_visible', '=', False)]}"/>-->
+            <!--                <field name="quality_checking_visible" invisible="1"/>-->
+            <!--            </xpath>-->
+
+            <xpath expr="//button[@name='button_validate']" position="before">
+                <button name="art_attachment" data-hotkey="v"
+                        string="Art attach completed"
+                        type="object"
+                        context="{'validate_analytic': True}"
+                        attrs="{'invisible': ['|', ('state', 'in', ['art_attachment', 'qc_approved', 'done']), ('origin', 'ilike', 'P0')]}"/>
+                <button name="qc_approved" data-hotkey="v"
+                        string="Qc Approved" type="object" context="{'validate_analytic': True}"
+                        attrs="{'invisible': [('state', 'in', ['qc_approved','done'])]}"/>
+                <button name="qc_rejected" data-hotkey="v"
+                        string="Qc Rejected" type="object" context="{'validate_analytic': True}"
+                        attrs="{'invisible': [('state', 'in', ['qc_rejected','done'])]}"/>
+            </xpath>
+            <xpath expr="//button[@name='button_validate']" position="attributes">
+                <attribute name="attrs">{'invisible': [('state', '!=', 'qc_approved')]}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="collection_agent_id"/>
+                <field name="delivery_location"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

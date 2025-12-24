@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- New Module Category -->
+    <record id="delivery_module_access_category_parent" model="ir.module.category">
+        <field name="name">Delivery Management</field>
+        <field name="sequence" eval="100"/>
+    </record>
+
+    <record model="ir.module.category" id="delivery_module_access_category">
+        <field name="name">Delivery Management</field>
+        <field name="description">Nazme category</field>
+        <field name="parent_id" ref="delivery_module_access_category_parent"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="nazme_delivery_user_access" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="delivery_module_access_category"/>
+    </record>
+    <record id="nazme_delivery_user_administrator" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="delivery_module_access_category"/>
+        <field name="implied_ids" eval="[(4,ref('nazme_delivery_user_access'))]"/>
+    </record>
+<!--     Record Rule for Sale Orders visible to Operation Manager group-->
+    <record id="Delivery_management_user_rule" model="ir.rule">
+        <field name="name">Nazme Delivery User Rule</field>
+        <field name="model_id" ref="dgz_collection_management.model_collection_details"/>
+        <field name="domain_force">[('collection_agent','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('dgz_collection_management.nazme_delivery_user_access'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    <record id="Delivery_management_admin_rule" model="ir.rule">
+        <field name="name">Nazme Delivery Admin Rule</field>
+        <field name="model_id" ref="dgz_collection_management.model_collection_details"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('dgz_collection_management.nazme_delivery_user_administrator'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!-- New Module Category -->
+    <record id="quality_checking_category_parent" model="ir.module.category">
+        <field name="name">Quality checking</field>
+        <field name="sequence" eval="104"/>
+    </record>
+
+    <record model="ir.module.category" id="quality_checking_category">
+        <field name="name">Quality Checking</field>
+        <field name="description">quality category</field>
+        <field name="parent_id" ref="quality_checking_category_parent"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="quality_checking_user_access" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="quality_checking_category"/>
+    </record>
+    <record id="quality_checking_administrator" model="res.groups">
+        <field name="name">Quality Checking Manager</field>
+        <field name="category_id" ref="quality_checking_category"/>
+        <field name="implied_ids" eval="[(4,ref('quality_checking_user_access'))]"/>
+    </record>
+<!--     New Module Category -->
+    <record id="art_printing_category_parent" model="ir.module.category">
+        <field name="name">Art Management</field>
+        <field name="sequence" eval="104"/>
+    </record>
+
+    <record model="ir.module.category" id="art_attachment_category">
+        <field name="name">Art Management</field>
+        <field name="description">Art category</field>
+        <field name="parent_id" ref="art_printing_category_parent"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="art_printing_user_access" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="art_attachment_category"/>
+    </record>
+    <record id="art_printing_administrator" model="res.groups">
+        <field name="name">Art Printing Manager</field>
+        <field name="category_id" ref="art_attachment_category"/>
+        <field name="implied_ids" eval="[(4,ref('art_printing_user_access'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <data noupdate="0">
+        <record id="mail_template_payment_due_reminder" model="mail.template">
+            <field name="name">Payment Due Reminder</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">Payment Reminder for Invoice</field>
+            <field name="email_from">${object.company_id.email or 'erp@naazme.ae'}</field>
+            <field name="email_to">${object.partner_id.email}</field>
+            <field name="email_cc">Business updates</field>
+            <field name="body_html" type="html">
+
+
+                <div style="font-family: Arial, sans-serif; padding: 20px;">
+                    <p>Dear <t t-out="object.partner_id.name"/>,
+                    </p>
+
+                    <p>
+                        This is a reminder that the payment for your invoice
+                        <strong>
+                            <t t-out="object.name"/>
+                        </strong>
+                        is due today,
+                        <t t-out="object.payment_due_date"/>.
+                    </p>
+                    <div style="margin: 20px 0;">
+                        <div style="display: flex; padding: 8px; border-bottom: 1px solid #ddd;">
+                            <div style="width: 40%; font-weight: bold;">Invoice Number:</div>
+                            <div style="width: 60%;">
+                                <t t-out="object.name or 'N/A'"/>
+                            </div>
+                        </div>
+                        <div style="display: flex; padding: 8px; border-bottom: 1px solid #ddd;">
+                            <div style="width: 40%; font-weight: bold;">Date:</div>
+                            <div style="width: 60%;">
+                                <t t-out="object.invoice_date or 'N/A'"/>
+                            </div>
+                        </div>
+                        <div style="display: flex; padding: 8px; border-bottom: 1px solid #ddd;">
+                            <div style="width: 40%; font-weight: bold;">Amount:</div>
+                            <div style="width: 60%;">
+                                <t t-out="object.amount_residual or 0"/>
+                                <t t-out="object.currency_id.name or 'USD'"/>
+                            </div>
+                        </div>
+                        <div style="display: flex; padding: 8px; border-bottom: 1px solid #ddd;">
+                            <div style="width: 40%; font-weight: bold;">Payment Link:</div>
+                            <div style="width: 60%;">
+                                <a t-att-href="object.url or '#'">Pay Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Please click the link above to make your payment. If you have any questions, feel free to contact
+                        our support team at<t t-out="object.company_id.email or 'support@yourcompany.com'"/>.
+                    </p>
+                    <p>Thank you for your prompt attention to this matter.</p>
+                    <div style="margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px;">
+                        <p style="margin: 0;">Best regards,</p>
+                        <p style="margin: 0;">
+                            <t t-out="object.company_id.name or 'Your Company'"/>
+                        </p>
+                        <p style="margin: 0;">
+                            <t t-out="object.company_id.phone or ''"/>
+                        </p>
+                        <p style="margin: 0;">
+                            <a t-att-href="object.company_id.website or '#'">
+                                <t t-out="object.company_id.website or 'www.yourcompany.com'"/>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

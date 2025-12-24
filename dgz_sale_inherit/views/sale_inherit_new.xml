@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="sale_order_tree_view_inherit" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Not Set" name="done_state"
+                        domain="[('state', 'not in', ('draft', 'sent')),('delivery_status', '!=', 'done')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="date" name="sale_date" context="{'group_by': 'sale_date'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!--        <record id="sale.menu_sale_order" model="ir.ui.menu">-->
+    <!--            <field name="groups_id" eval="[(6, 0, [ref('dgz_nazme.group_operation_manager')])]"/>-->
+    <!--        </record>-->
+
+
+    <record id="action_sale_order_new" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done_state":1 ,'group_by': 'sale_date'}</field>
+    </record>
+
+    <!--    <menuitem id="sale_order_menu_new"-->
+    <!--              name="Orders"-->
+    <!--              parent="sale.sale_order_menu"-->
+    <!--              action="action_sale_order_new"-->
+    <!--              sequence="10"-->
+    <!--              groups="base.group_system,account.group_account_manager"/>-->
+
+    <record id="sale_order_quotation_inherit" model="ir.ui.view">
+        <field name="name">sale.order.quotation.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Quotations" name="search_default_quotation"
+                        domain="[('state', 'in', ['draft', 'sent'])]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Date" name="sale_date" context="{'group_by': 'sale_date'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!--    <record id="action_quotation_menu_admin" model="ir.actions.act_window">-->
+    <!--        <field name="name">quotation menu</field>-->
+    <!--        <field name="res_model">sale.order</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--        <field name="domain">[]</field>-->
+    <!--        <field name="context">{"search_default_Done":1 ,'group_by': 'sale_date'}</field>-->
+    <!--    </record>-->
+
+    <!--    &lt;!&ndash; Menu Item &ndash;&gt;-->
+    <!--    <menuitem id="menu_action_quotation"-->
+    <!--              name="Quotation"-->
+    <!--              parent="sale.sale_order_menu"-->
+    <!--              action="action_quotation_menu_admin"-->
+    <!--              groups="base.group_system"-->
+    <!--              sequence="10"/>-->
+
+    <!--    <record id="sale.action_orders" model="ir.actions.act_window">-->
+    <!--        <field name="domain">[('state', 'not in', ('draft', 'sent',-->
+    <!--            'cancel','saleconfirm','sale_ex_approved','approved','done'))]-->
+    <!--        </field>-->
+    <!--    </record>-->
+    <record id="sale_order_tree_view_inherit" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <group expand="0" string="Group By">
+                    <filter string="date" name="sale_date" context="{'group_by': 'sale_date'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_quotation_tree_view_inherit" model="ir.ui.view">
+        <field name="name">sale.order.quotation.tree.view.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <group expand="0" string="Group By">
+                    <filter string="date" name="sale_date" context="{'group_by': 'sale_date'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale.action_quotations_with_onboarding" model="ir.actions.act_window">
+        <field name="context">{'search_default_search_default_quotation': 1, 'group_by': 'sale_date'}</field>
+        <field name="domain">[('state', 'in', ('draft', 'sent','cancel'))]</field>
+    </record>
+
+    <record id="sale.action_orders" model="ir.actions.act_window">
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[
+            ('state', 'not in', ('draft', 'sent', 'cancel')),
+            ('delivery_status_product', '!=', 'Delivery Done')
+            ]
+        </field>
+
+    </record>
+    <record id="action_all_orders_sale" model="ir.actions.act_window">
+        <field name="name">All Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[('state', 'not in', ('draft', 'sent','complete'))]</field>
+    </record>
+    <!--    <record id="action_complete_orders" model="ir.actions.act_window">-->
+    <!--        <field name="name">Complete Orders</field>-->
+    <!--        <field name="res_model">sale.order</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>-->
+    <!--        <field name="domain">[('delivery_status_product', '=','Delivery Done')]-->
+    <!--        </field>-->
+    <!--    </record> -->
+    <record id="action_complete_orders" model="ir.actions.act_window">
+        <field name="name">Complete Delivery</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[('state', '=', 'delivery_completed'), ('is_order_complete', '=', False)]</field>
+    </record>
+    <record id="action_order_completed" model="ir.actions.act_window">
+        <field name="name">Order Completed</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[('is_order_complete', '=', True),('state', '=', 'complete')]
+        </field>
+    </record>
+    <record id="sale.menu_sale_quotations" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sale.report_sales_team" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sale.res_partner_menu" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="action_accountant_orders" model="ir.actions.act_window">
+        <field name="name">Accountant Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[('state', 'not in', ('draft', 'sent','saleconfirm','cancel'))]</field>
+    </record>
+
+
+    <record id="action_operation_orders" model="ir.actions.act_window">
+        <field name="name">Operation Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"search_default_done":1 ,'group_by': 'sale_date',"create": False}</field>
+        <field name="domain">[('state', 'not in', ('draft',
+            'sent','saleconfirm','cancel','sale_ex_approved')),('delivery_status_product', '!=','Delivery Done')]
+        </field>
+    </record>
+
+
+    <record id="action_fast_delivery_action" model="ir.actions.act_window">
+        <field name="name">Fast Delivery</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_approved', '=', True)]</field>
+        <field name="context">{"search_default_Done": 1, "group_by": "sale_date", "create": False}</field>
+    </record>
+
+    <menuitem
+            id="menu_all_orders_sale"
+            name="All Orders"
+            parent="sale.sale_order_menu"
+            action="action_all_orders_sale"
+            sequence="32"/>
+    <menuitem
+            id="menu_order_completed"
+            name="Order Completed"
+            parent="sale.sale_order_menu"
+            action="action_order_completed"
+            sequence="35"
+            groups="base.group_system"/>
+    <menuitem
+            id="menu_complete_orders"
+            name="Delivery Completed"
+            parent="sale.sale_order_menu"
+            action="action_complete_orders"
+            sequence="30"
+            groups="dgz_nazme.group_operation_manager"/>
+
+    <menuitem id="new_quotation_menu"
+              name="Quotations"
+              action="sale.action_quotations_with_onboarding"
+              sequence="10"
+              groups="dgz_nazme.group_show_special_menu_quotation"/>
+
+    <menuitem id="new_quotation_config_menu"
+              name="Configurations"
+              parent="dgz_sale_inherit.new_quotation_menu"/>
+
+    <menuitem id="new_customers_menu_config"
+              name="Customers"
+              action="account.res_partner_action_customer"
+              sequence="10"
+              parent="dgz_sale_inherit.new_quotation_config_menu"/>
+
+    <menuitem id="new_sales_team_menu_config"
+              name="Sales Teams"
+              action="sales_team.crm_team_action_sales"
+              sequence="9"
+              parent="dgz_sale_inherit.new_quotation_config_menu"/>
+    <!--    <menuitem-->
+    <!--            id="menu_account_orders"-->
+    <!--            name="Accounting"-->
+    <!--            parent="sale.sale_order_menu"-->
+    <!--            action="action_accountant_orders"-->
+    <!--            sequence="32"-->
+    <!--            groups="account.group_account_manager"/>-->
+
+    <!--    <menuitem-->
+    <!--            id="menu_operation_orders"-->
+    <!--            name="Operations"-->
+    <!--            parent="sale.sale_order_menu"-->
+    <!--            action="action_operation_orders"-->
+    <!--            sequence="32"-->
+    <!--            groups="dgz_nazme.group_operation_manager"/>-->
+
+
+    <!--    <menuitem id="operation_order_menu"-->
+    <!--              name="Operation"-->
+    <!--              action="dgz_sale_inherit.action_operation_orders"-->
+    <!--              sequence="10"-->
+    <!--              groups="dgz_nazme.group_operation_manager"/>-->
+
+    <!--    <menuitem id="operation_child_menu"-->
+    <!--              name="Orders"-->
+    <!--              parent="dgz_sale_inherit.operation_order_menu"/>-->
+
+    <!--    <menuitem id="operation_order_config"-->
+    <!--              name="Orders"-->
+    <!--              action="dgz_sale_inherit.action_operation_orders"-->
+    <!--              sequence="1"-->
+    <!--              parent="dgz_sale_inherit.operation_child_menu"/>-->
+    <!--    <menuitem id="new_customers_menu_config"-->
+    <!--              name="Fast Order Approve"-->
+    <!--              action="dgz_sale_inherit.action_fast_delivery_action"-->
+    <!--              sequence="11"-->
+    <!--              parent="dgz_sale_inherit.operation_child_menu"/>-->
+
+
+</odoo>

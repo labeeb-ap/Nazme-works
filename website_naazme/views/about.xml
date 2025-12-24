@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="about-us" name="About US">
+        <t t-call="website.layout">
+            <div class="inner-pages">
+                <div class="inner-banner">
+                    <img src="/website_naazme/static/images/about-banner.jpg"/>
+                    <div class="banner-title">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h1>About the shop
+                                        <br/>
+                                        <span>Our journey</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner-cnt about-page">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+
+                                <div class="page-title">
+                                    <h2>Euroblair
+                                        <br/>
+                                        <span>About Company</span>
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-7 col-12">
+                                <div class="about-txt">
+                                    <p>Since our inception, we have been dedicated to creating high-quality, stylish,
+                                        and comfortable dresses for women of all shapes, sizes, tastes. Our commitment
+                                        to excellence and passion for fashion has made us one of the most trusted and
+                                        innovative manufacturers in the industry.
+                                    </p>
+                                    <h3>a leading name in the world ofdress manufacturing.</h3>
+                                    <p>All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks
+                                        as necessary, making this the first true generator on the Internet. It uses a
+                                        dictionary of over 200 Latin words, combined with a handful of model sentence
+                                        structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem
+                                        Ipsum is therefore always free from repetition, injected humour, or
+                                        non-characteristic words etc.
+                                    </p>
+                                    <p>It is a long established fact that a reader will be distracted by the readable
+                                        content of a page when looking at its layout. The point of using Lorem Ipsum is
+                                        that it has a more-or-less normal distribution of letters, as opposed to using
+                                        'Content here, content here', making it look like readable English. Many desktop
+                                        publishing packages and web page editors now use Lorem Ipsum as their default
+                                        model text, and a search for 'lorem ipsum' will uncover many web sites still in
+                                        their infancy. Various versions have evolved over the years, sometimes by
+                                        accident, sometimes on purpose.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-lg-5 col-12">
+                                <div class="row abt-rt">
+                                    <div class="col-lg-6 col-12">
+                                        <h4>Custom made clothing</h4>
+                                        <div class="abot-image-bx">
+                                            <img src="/website_naazme/static/images/abot-img1.jpg"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-12">
+
+                                        <div class="abot-image-bx">
+                                            <img src="/website_naazme/static/images/about-02.jpg"/>
+                                        </div>
+                                        <div class="abot-image-bx">
+                                            <img src="/website_naazme/static/images/about-03.jpg"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-gr-strip">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-12">
+                                <div class="vs-img">
+                                    <img src="/website_naazme/static/images/vision-img.jpg"/>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 col-12">
+                                <div class="vs-right vs1">
+                                    <h3>Vision</h3>
+
+                                    <div class="vs-txt">
+                                        <p>All the Lorem Ipsum generators on the Internet tend to repeat predefined
+                                            chunks as necessary, making this the first true generator on the Internet.
+                                        </p>
+                                    </div>
+                                </div>
+
+
+                                <div class="vs-right">
+                                    <h3>Mission</h3>
+
+                                    <div class="vs-txt">
+                                        <p>Many desktop publishing packages and web page editors now use Lorem Ipsum as
+                                            their default model text, and a search for 'lorem ipsum' will uncover many
+                                            web sites still in their infancy. Various versions have evolved over the
+                                            years, sometimes by accident, sometimes on purpose.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dlvry">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 co-12">
+                                <h2>Free Delivery for each product</h2>
+
+                                <p>Many desktop publishing packages and web page editors now use Lorem Ipsum as their
+                                    default model text, and a search for 'lorem ipsum' will uncover many web sites still
+                                    in their infancy. Various versions have evolved over the years, sometimes by
+                                    accident, sometimes on purpose.
+                                </p>
+                            </div>
+
+                            <div class="col-lg-6 co-12">
+
+                                <div class="dlvr-rit">
+
+                                    <h3>Shop now &amp; enjoy</h3>
+                                    <h4>FREE
+                                        <br/>
+                                        delivery
+                                    </h4>
+                                    <h5>on your favorite product</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </t>
+    </template>
+</odoo>

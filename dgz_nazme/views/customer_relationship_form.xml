@@ -1,0 +1,55 @@
+<!-- my_module/views/contact_us_template.xml -->
+<odoo>
+<template id="contact_us_template_nazme">
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f9f9f9;">
+        <div style="width: 100%; max-width: 500px; background: #ffffff; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+            <h1 style="text-align: center; margin-bottom: 20px; font-size: 24px; color: #333;">Contact Us</h1>
+            <form id="contact-form" action="/submit-lead" method="post" style="display: flex; flex-direction: column; gap: 15px;">
+                <!-- Step 1 -->
+                <div id="step-1" style="display: block;">
+                    <label for="name" style="font-weight: bold; margin-bottom: 5px; display: block;">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="off"
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;"/>
+                    <button type="button" onclick="showNextStep(2)"
+                        style="margin-top: 15px; padding: 12px; background-color: #007bff; color: #fff; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                        Enter
+                    </button>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step-2" style="display: none;">
+                    <label for="email" style="font-weight: bold; margin-bottom: 5px; display: block;">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="off"
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;"/>
+                    <button type="button" onclick="showNextStep(3)"
+                        style="margin-top: 15px; padding: 12px; background-color: #007bff; color: #fff; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                        Enter
+                    </button>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step-3" style="display: none;">
+                    <label for="phone" style="font-weight: bold; margin-bottom: 5px; display: block;">Phone</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="off"
+                        style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;"/>
+                    <button type="submit"
+                        style="margin-top: 15px; padding: 12px; background-color: #007bff; color: #fff; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                        Submit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showNextStep(step) {
+            // Hide all steps
+            document.querySelectorAll('[id^="step-"]').forEach(div => div.style.display = 'none');
+
+            // Show the next step
+            document.getElementById('step-' + step).style.display = 'block';
+        }
+    </script>
+</template>
+</odoo>
+

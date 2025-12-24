@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="customwebsite.list">
+      <field name="name">customwebsite list</field>
+      <field name="model">customwebsite.customwebsite</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="customwebsite.action_window">
+      <field name="name">customwebsite window</field>
+      <field name="res_model">customwebsite.customwebsite</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="customwebsite.action_server">
+      <field name="name">customwebsite server</field>
+      <field name="model_id" ref="model_customwebsite_customwebsite"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="customwebsite" id="customwebsite.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="customwebsite.menu_1" parent="customwebsite.menu_root"/>
+    <menuitem name="Menu 2" id="customwebsite.menu_2" parent="customwebsite.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="customwebsite.menu_1_list" parent="customwebsite.menu_1"
+              action="customwebsite.action_window"/>
+    <menuitem name="Server to list" id="customwebsite" parent="customwebsite.menu_2"
+              action="customwebsite.action_server"/>
+-->
+  </data>
+</odoo>

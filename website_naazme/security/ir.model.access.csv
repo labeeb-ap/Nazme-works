@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+website_naazme.access_website_carousel_banner,access_website_carousel_banner,website_naazme.model_website_carousel_banner,base.group_user,1,1,1,1

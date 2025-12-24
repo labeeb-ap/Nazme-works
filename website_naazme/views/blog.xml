@@ -1,0 +1,126 @@
+<odoo>
+
+    <template id="blog" name="BLOG">
+        <t t-call="website.layout">
+
+
+            <div class="inner-pages">
+                <div class="inner-banner">
+                    <img src="website_naazme/static/images/blog-banner.jpg"/>
+                    <div class="banner-title">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h1>Blog
+                                        <br/>
+                                        <span>Online Article</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner-cnt about-page">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="page-title">
+                                    <h2>Euroblair
+                                        <br/>
+                                        <span>Blog articles</span>
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="blog-bx">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-12">
+                                            <div class="blog-img">
+                                                <img src="website_naazme/static/images/blog.jpg"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-12">
+                                            <a href="blog-dtl.php">
+                                                <div class="blog-rt">
+                                                    <h2>4 April 2025</h2>
+                                                    <h3>Spotlight on Style
+                                                        Trend Index Report Maps UAE's
+                                                        Latest Fashion Trends
+                                                    </h3>
+                                                    <div class="blog-txt">
+                                                        <p>Since our inception, we have been dedicated to creating high
+                                                            quality, stylish, and comfortable dresses for women of all
+                                                            shapes, sizes, tastes.
+                                                        </p>
+                                                    </div>
+                                                    <ul>
+                                                        <li>
+                                                            <a>#Spotlight</a>
+                                                        </li>
+                                                        <li>
+                                                            <a>#Brand Partners</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-lg-4 col-12">
+                                <a href="/blog-dtl">
+                                    <div class="blog-thumpsC">
+                                        <div class="blg-img">
+                                            <img src="website_naazme/static/images/blog-img.jpg"/>
+                                        </div>
+                                        <div class="blg-tit">
+                                            <h3>05 April 2025</h3>
+                                            <h4>Spotlight on Style: Trend Index Report Maps India' s Latest Fashion
+                                                Trends
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <nav aria-label="Page navigation example">
+                                    <ul class="pagination">
+                                        <li class="page-item">
+                                            <a class="page-link" href="#" aria-label="Previous">
+                                                <span aria-hidden="true">&#171;</span>
+                                            </a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">1</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">2</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">3</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#" aria-label="Next">
+                                                <span aria-hidden="true">&#187;</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </t>
+    </template>
+
+</odoo>

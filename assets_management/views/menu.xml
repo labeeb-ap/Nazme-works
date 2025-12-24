@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_asset_management_root"
+              name="Sample Movement"
+              groups="assets_management.assets_management_access_user"
+              sequence="10"/>
+    <menuitem id="menu_ownership_management"
+              name="Sample Movement"
+              parent="menu_asset_management_root"
+              action="action_assigned_management"
+              sequence="7"/>
+
+    <menuitem id="menu_product_management"
+              name="Products"
+              parent="menu_asset_management_root"
+              action="action_product_management"
+              sequence="8"/>
+
+
+    <!-- Submenu: Asset Requests (Only for Asset Manager/Admin) -->
+    <menuitem id="menu_request_assets"
+              name="Sample Request"
+              parent="menu_asset_management_root"
+              action="action_assigned_management_request"
+              groups="assets_management.assets_management_access_admin"
+              sequence="9"/>
+
+    <!-- Submenu: Asset Approvals (Only for Asset Manager/Admin) -->
+    <menuitem id="menu_asset_approvemanagement"
+              name="Sample Approve"
+              parent="menu_asset_management_root"
+              action="action_assigned_management_checkout"
+              groups="assets_management.assets_management_access_admin"
+              sequence="10"/>
+
+
+</odoo>

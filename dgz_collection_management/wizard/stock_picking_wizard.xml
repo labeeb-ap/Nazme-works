@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_stock_picking_qc_wizard_form" model="ir.ui.view">
+        <field name="name">stock.picking.qc.wizard.form</field>
+        <field name="model">stock.picking.qc.wizard</field>
+        <field name="arch" type="xml">
+            <form string="QC Acknowledgment">
+                <group>
+                    <field name="note" />
+                </group>
+                <footer>
+                    <button name="confirm_qc" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stock_picking_qc_wizard" model="ir.actions.act_window">
+        <field name="name">QC Acknowledgment</field>
+        <field name="res_model">stock.picking.qc.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

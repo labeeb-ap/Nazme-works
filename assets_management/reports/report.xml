@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <report
+            id="action_report_asset_assignment"
+            model="assets.assigned"
+            string="Asset Assignment Report"
+            report_type="qweb-pdf"
+            name="assets_management.report_assets_assignment"
+            file="assets_management.report_assets_assignment"
+            print_report_name="'Asset Assignment - %s' % (object.seq)"
+    />
+
+</odoo>

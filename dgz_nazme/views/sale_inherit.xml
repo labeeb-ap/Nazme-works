@@ -1,0 +1,1011 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_sale_order_form_customise" model="ir.ui.view">
+        <field name="name">sale.order.form.customise</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                <field name="is_readonly" readonly="1" invisible="1"/>
+                <field name="is_approved" readonly="1" invisible="1"/>
+                <field name="vat_no" attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)]}"/>
+                <field name="is_salesman" invisible="1"/>
+                <field name="is_empty" invisible="1"/>
+                <field name="sale_date" invisible="0"/>
+                <field name="attachment_link_boolian" invisible="1"/>
+                <!-- Attachments Field -->
+                <field name="attachment_need_or_not" placeholder="Select value"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)], 'invisible': [('state', 'in', ['draft','sent'])], 'required': [('is_empty', '=', True)]}"/>
+                <!-- 🟢 Note box aligned properly -->
+                <!--                <div class="oe_inline" style="width:100%">-->
+                <!--                    <div class="text-muted small p-2 rounded"-->
+                <!--                         style="background-color:#f8f9fa; border-left:3px solid #0d6efd;"-->
+                <!--                         attrs="{'invisible': ['|',-->
+                <!--                                   ('attachment_need_or_not','!=','need'),-->
+                <!--                                   '|',-->
+                <!--                                   ('attachment_ids','!=',[]),-->
+                <!--                                   ('oversized_attachment_url','!=',False)]}">-->
+                <!--                        <span>📎 Please upload the document (maximum 5 MB).-->
+                <!--                            If the attachment size is greater than 5 MB, please add the attachment URL below.-->
+                <!--                        </span>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+                <!--                <br/>-->
+                <field name="attachment_ids" widget="many2many_binary"
+                       attrs="{
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)],
+           'invisible': ['|', ('state', 'in', ['draft', 'sent']),
+               '|', ('attachment_need_or_not', '=', 'not_need'),
+                    ('attachment_need_or_not', '=', False)],
+           'required': [('attachment_need_or_not', '=', 'need')]
+       }"/>
+
+                <field name="oversized_attachment_url" widget="url"
+                       attrs="{
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)],
+           'invisible': ['|', ('state', 'in', ['draft', 'sent']),
+               '|', ('attachment_need_or_not', '=', 'not_need'),
+                    ('attachment_need_or_not', '=', False)],
+           'required': [('attachment_need_or_not', '=', 'url_need')]
+       }"/>
+                <!-- Hidden Purchase Order Numbers Field -->
+                <field name="purchase_order_numbers" invisible="1"/>
+
+                <!-- Delivery Location Section -->
+                <label for="delivery_location" string="Delivery Location"
+                       attrs="{'invisible': [('state', 'in', ['draft','sent'])]}"/>
+                <div class="o_row" attrs="{'invisible': [('state', 'in', ['draft','sent'])]}">
+                    <field name="delivery_location" widget="url" class="oe_inline" placeholder="Enter delivery location"
+                           attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)],'required': [('is_empty', '=', True)]}"/>
+                    <!--                    <button name="redirect_to_map"-->
+                    <!--                            type="object"-->
+                    <!--                            class="btn btn-primary btn-sm">-->
+                    <!--                        View on Map-->
+                    <!--                    </button>-->
+                </div>
+                <field name="cancel_reason" attrs="{'invisible': [('state', '!=', 'cancel')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='optional_products']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="before">-->
+            <!--                <field name="out_of_stock_products"/>-->
+            <!--            </xpath>-->
+
+        </field>
+    </record>
+    <record id="view_sale_order_form_custom" model="ir.ui.view">
+        <field name="name">sale.order.form.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title']" position="before">
+                <field name="converted_message" style="color:green; font-weight:bold;" nolabel="1"
+                       attrs="{'invisible': [('is_duplicate', '=', False)]}"
+                       readonly="1"/>
+                <field name="warning_note"
+                       readonly="1"
+                       nolabel="1"
+                       style="color:red; font-weight:bold;"
+                       attrs="{'invisible': [('warning_note','=',False)]}"/>
+            </xpath>
+
+            <xpath expr="//form/sheet" position="before">
+                <!-- Place div as the first child of sheet -->
+                <div attrs="{'invisible': [('is_approved', '=', False)]}" class="alert alert-info" position="before">
+                    This fast order must be approved by the relevant personnel. You may continue once all necessary
+                    approvals are completed.
+                </div>
+            </xpath>
+            <header>
+                <style>
+                    input::placeholder {
+                    color: red !important;
+                    }
+                </style>
+
+
+                <button name="action_approve_fast_delivery" string="Approve Fast delivery" type="object"
+                        class="oe_stat_button"
+                        groups="dgz_nazme.group_operation_manager"
+                        attrs="{'invisible': [('is_approved', '=', False)]}"/>
+                <button name="action_cancel" string="Cancel" type="object" class="oe_stat_button"
+                        attrs="{'invisible': [('state', 'not in', ['sale_ex_approved','saleconfirm','approved','operation_approved','delivery_completed'])]}"/>
+                <button name="create_rfq"
+                        string="CREATE RFQ"
+                        type="object"
+                        class="oe_stat_button"
+                        groups="purchase.group_purchase_user"
+                        attrs="{'invisible': ['|','|', ('operation_approval', '!=', 'approved'), ('state', '!=', 'operation_approved'),('rfq_created', '=', True)]}"/>
+
+                <!--                        groups="purchase.group_purchase_user"-->
+                <button name="action_sale_confirmed"
+                        string="Convert Sale Order"
+                        type="object"
+                        class="oe_stat_button"
+                        groups="sales_team.group_sale_salesman"
+                        attrs="{'invisible': ['|', ('is_duplicate', '=', True), ('state', 'not in', ['draft','sent'])]}"/>
+                <button name="send_to_accountant" string="Send to Accountant" type="object" class="oe_stat_button"
+                        groups="sales_team.group_sale_salesman"
+                        attrs="{'invisible': ['|','|',('state', 'not in', ['saleconfirm']),('is_approved', '=', True),('is_salesman','=',False)]}"/>
+                <button name="advance_payment"
+                        string="Advance payment"
+                        type="object"
+                        class="oe_stat_button"
+                        groups="account.group_account_manager"
+                        attrs="{'invisible': ['|',('is_duplicate', '=', True),('state', 'in', ['draft', 'sent'])]}"/>
+                <button name="extra_expenses" string="Extra Expenses" type="object" class="oe_stat_button"
+                        groups="account.group_account_manager"
+                        attrs="{'invisible': [('is_duplicate', '=', True)]}"/>
+<!--                <button name="action_print_delivery_note"-->
+<!--                        string="New Print Delivery Note"-->
+<!--                        type="object"-->
+<!--                        class="oe_highlight"-->
+<!--                        groups="account.group_account_manager"-->
+<!--                        attrs="{'invisible': [('state', 'not in', ['sale','operation_approved','delivery_completed','complete'])]}"/>-->
+                <button name="print_delivery_note"
+                        string="Print Delivery Note"
+                        type="object"
+                        class="oe_highlight"
+                        groups="account.group_account_manager"
+                        attrs="{'invisible': [('state', 'not in', ['sale','operation_approved','delivery_completed','complete'])]}"
+                />
+
+            </header>
+            <xpath expr="//button[@name='action_preview_sale_order']" position="before">
+                <button name="action_view_collections"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        attrs="{'invisible':[('collection_count','=',0)]}">
+                    <field name="collection_count" widget="statinfo" string="Agent Delivery History"/>
+                </button>
+                <button name="action_view_delivery_history"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-user"
+                        attrs="{'invisible':[('delivery_history_count','=',0)]}">
+                    <field name="delivery_history_count" widget="statinfo" string="Customer Delivery History"/>
+                </button>
+<!--                <button name="action_view_direct_customer"-->
+<!--                        type="object"-->
+<!--                        class="oe_stat_button"-->
+<!--                        icon="fa-user"-->
+<!--                        attrs="{'invisible':[('direct_customer_delivery','=',0)]}">-->
+<!--                    <field name="direct_customer_delivery" widget="statinfo" string="Customer Direct"/>-->
+<!--                </button>-->
+<!--                <button name="action_view_direct_courier"-->
+<!--                        type="object"-->
+<!--                        class="oe_stat_button"-->
+<!--                        icon="fa-cubes"-->
+<!--                        attrs="{'invisible':[('direct_courier_delivery','=',0)]}">-->
+<!--                    <field name="direct_courier_delivery" widget="statinfo" string="Customer Direct"/>-->
+<!--                </button>-->
+                <button name="action_view_courier_history"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-cubes"
+                        attrs="{'invisible':[('courier_history_count','=',0)]}">
+                    <field name="courier_history_count" widget="statinfo" string="Courier Delivery History"/>
+                </button>
+            </xpath>
+
+            <!--            <xpath expr="//field[@name='order_line']/tree" position="attributes">-->
+            <!--                <attribute name="decoration-bf">1</attribute>-->
+            <!--            </xpath>-->
+
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="attributes">
+                <attribute name="sum">Total</attribute>
+            </xpath>
+
+
+            <xpath expr="//button[@name='action_preview_sale_order']" position="before">
+                <button name="advance_payment_view" type="object" class="oe_stat_button" icon="fa-money"
+                        attrs="{'invisible': ['|',('record_count', '=', 0),('is_operation_manager', '=', True)]}">
+                    <field name="record_count" widget="statinfo" string="Advance Payment"/>
+                </button>
+                <button name="view_extra_expenses" type="object" class="oe_stat_button" icon="fa-money"
+                        attrs="{'invisible': [('expenses_count', '=', 0)]}">
+                    <field name="expenses_count" widget="statinfo" string="Expenses"/>
+                </button>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice']" position="attributes">
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice']" position="after">
+                <!--                <button id="create_invoice"-->
+                <!--                        name="406"-->
+                <!--                        string="Create Invoice"-->
+                <!--                        type="action"-->
+                <!--                        class="btn-primary"-->
+                <!--                        data-hotkey="q"-->
+                <!--                        attrs="{'invisible': [('state', 'not in', ['operation_approved', 'after_qc_completed', 'delivery_schedule','complete'])]}"-->
+                <!--                        groups="account.group_account_manager"/>-->
+                <!--                <button id="create_invoice_percentage" name="557" string="Create Invoice" type="action"-->
+                <!--                        context="{'default_advance_payment_method': 'percentage'}" data-hotkey="q"-->
+                <!--                        attrs="{'invisible': ['|',('invoice_count', '!=', 0),('state', 'not in', ['operation_approved', 'after_qc_completed', 'delivery_schedule','complete'])]}"-->
+                <!--                        groups="account.group_account_manager"/>-->
+                <!--                <button id="create_invoice" name="557" string="Create Invoice" type="action" class="btn-primary"-->
+                <!--                        data-hotkey="q" attrs="{'invisible': [('invoice_status', '!=', 'to invoice')]}"/>-->
+
+            </xpath>
+
+
+            <xpath expr="//field[@name='validity_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Hide the div containing the button -->
+            <xpath expr="//div[@class='o_row' and @groups='product.group_product_pricelist']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']/div[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']/div[3]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_order' and @nolabel]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!--             Hide the label for pricelist_id -->
+            <xpath expr="//field[@name='pricelist_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//label[@for='pricelist_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+
+            <xpath expr="//button[@name='action_confirm'][1]" position="attributes">
+                <attribute name="attrs">{'invisible': ['|',('state', '!=',
+                    'sale_ex_approved'),('accountant_approval_status','!=','approved')]}
+                </attribute>
+                <attribute name="string">Send to Operations</attribute>
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="string">Send to Operations</attribute>
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_quotation_send'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send' and contains(@states, 'sent')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send' and contains(@states, 'sale')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_quotation_send'][2]" position="attributes">
+                <attribute name="attrs">
+                    {'invisible': ['|', ('is_operation_manager', '=', True), '|', ('state', '!=', 'draft'),
+                    ('invoice_count', '&gt;=', 1)]}
+                </attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_quotation_send'][3]" position="attributes">
+                <attribute name="attrs">
+                    {'invisible': ['|', ('is_operation_manager', '=', True), '|', ('state', '=', 'draft'),
+                    ('invoice_count', '&gt;=', 1)]}
+                </attribute>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']/button[@name='action_view_invoice']" position="attributes">
+                <attribute name="groups">account.group_account_manager</attribute>
+            </xpath>
+
+
+            <field name="payment_term_id" position="after">
+                <field name="seq" readonly="1" string="Quotation Number"
+                       attrs="{'invisible': [('state', 'in', ['draft'])]}"/>
+                <field name="payment_mode" placeholder="Select payment mode"
+                       attrs="{'readonly': ['|', ('is_approved', '=', True), '&amp;', ('is_readonly', '=', True), ('operation', '=', False)],'invisible': [('state', 'in', ['draft','sent'])]}"/>
+                <field name="invoice_number" readonly="1" attrs="{'invisible': [('is_payment_info_set', '=', False)]}"/>
+                <field name="payment_status" readonly="1" attrs="{'invisible': [('is_payment_info_set', '=', False)]}"/>
+                <field name="is_payment_info_set" readonly="1" invisible="1"/>
+                <field name="is_empty" invisible="1"/>
+                <field name="product_status" readonly="1" invisible="1"/>
+                <field name="pricelist_id" placeholder="Enter price list"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)]}"/>
+                <field name="delivery_date" placeholder="Enter Delivery Date......"
+                       attrs="{'readonly': ['|', ('is_approved', '=', True), '&amp;', ('is_readonly', '=', True), ('operation', '=', False)],'invisible': [('state', 'in', ['draft','sent'])],'required': [('is_empty', '=', True)]}"/>
+                <field name="is_salesman" invisible="1"/>
+                <field name="advance_amount"
+                       readonly="1"
+                       attrs="{
+           'invisible': [
+               '|',
+               ('advance_amount', '==', '0'),
+               '|',
+               ('is_salesman', '=', False),
+               ('state', 'in', ['draft', 'sent'])
+           ]
+       }"
+                />
+                <field name="courier_delivery_complete" invisible="1"/>
+                <field name="is_accounting_admin" invisible="1"/>
+                <field name="is_operation_manager" invisible="1"/>
+                <field name="total_hide" invisible="1"/>
+                <field name="invoice_count" readonly="1" invisible="1"/>
+                <field name="is_editable" invisible="1"/>
+                <field name="is_sales_order" invisible="1"/>
+                <field name="delivery_ref" readonly="1" invisible="1"/>
+                <field name="is_readonly" readonly="1" invisible="1"/>
+                <field name="is_operation" readonly="1" invisible="1"/>
+                <field name="operation" readonly="1" invisible="1"/>
+                <field name="is_approved" readonly="1" invisible="1"/>
+                <field name="is_fast_delivery_approved" readonly="1" invisible="1"/>
+                <field name="rfq_created" readonly="1" invisible="1"/>
+                <field name="is_duplicate" readonly="1" invisible="1"/>
+                <field name="show_schedule_delivery" readonly="1" invisible="1"/>
+                <field name="delivery_status_product" readonly="1" invisible="1"/>
+                <field name="partner_invoice_id" widget="res_partner_many2one"
+                       context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                       options="{'always_reload': True}" position="after" invisible="1"/>
+                <field name="partner_shipping_id" widget="res_partner_many2one"
+                       context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                       options="{'always_reload': True}" position="after" invisible="1"/>
+                <field name="order_concern_address" on_change="1"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)],'invisible': [('state', 'in', ['draft','sent'])]}"/>
+                <span style="width:300px; white-space: nowrap;font-weight:bold;border-bottom:1px solid #495057;"
+                      attrs="{'invisible': [('state', 'in', ['draft','sent'])]}">Customer details
+                </span>
+                <br/>
+                <field name="order_concern_person" placeholder="Enter order concern person name"
+                       attrs="{
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)],
+           'invisible': ['|', ('order_concern_address', '=', True), ('state', 'in', ['draft', 'sent'])],
+           'required': [('is_empty', '=', True)]
+       }"/>
+
+                <field name="order_email_id" placeholder="Enter Email"
+                       attrs="{
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)],
+           'invisible': ['|', ('order_concern_address', '=', True), ('state', 'in', ['draft', 'sent'])],
+           'required': [('is_empty', '=', True)]
+       }"
+                       widget="email"/>
+
+                <field name="order_phone_number" placeholder="Enter phone number" widget="phone"
+                       attrs="{
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)],
+           'invisible': ['|', ('order_concern_address', '=', True), ('state', 'in', ['draft', 'sent'])],
+           'required': [('is_empty', '=', True)]
+       }"/>
+                <field name="concern_person_name"
+                       placeholder="Enter concern person name"
+                       options="{'no_create': True}"
+                       attrs="{
+           'invisible': [('order_concern_address', '=', False)],
+           'required': [('order_concern_address', '=', True)],
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)]
+       }"/>
+
+                <field name="concern_person_email"
+                       widget="email"
+                       readonly="1"
+                       attrs="{
+           'invisible': [('order_concern_address', '=', False)],
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)]
+       }"/>
+                <field name="concern_person_phone"
+                       readonly="1"
+                       attrs="{
+           'invisible': [('order_concern_address', '=', False)],
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)]
+       }"/>
+
+
+                <field name="order_finance_address" on_change="1"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)],'invisible': [('state', 'in', ['draft','sent'])]}"/>
+
+                <span style="width:300px; white-space: nowrap;font-weight:bold;border-bottom:1px solid #495057;"
+                      attrs="{'invisible': [('state', 'in', ['draft','sent'])]}">Customer Finance Details
+                </span>
+                <br/>
+                <field name="finance_concern_person" placeholder="Enter finance concern person name"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)],'invisible': ['|', ('order_finance_address', '=', True), ('state', 'in', ['draft', 'sent'])],'required': [('is_empty', '=', True)]}"/>
+                <field name="email_id" placeholder="Enter email"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)],'invisible': ['|', ('order_finance_address', '=', True), ('state', 'in', ['draft', 'sent'])],'required': [('is_empty', '=', True)]}"
+                       widget="email"/>
+                <field name="phone_number" placeholder="Enter phone number" widget="phone"
+                       attrs="{'readonly': ['|',('is_readonly', '=', True),('is_approved', '=', True)],'invisible': ['|', ('order_finance_address', '=', True), ('state', 'in', ['draft', 'sent'])],'required': [('is_empty', '=', True)]}"/>
+
+
+                <field name="concern_person_name_finance"
+                       placeholder="Select finance concern person"
+                       options="{'no_create': True}"
+                       attrs="{
+           'invisible': [('order_finance_address', '=', False)],'required': [('order_finance_address', '=', True)],
+           'readonly': ['|', ('is_readonly', '=', True), ('is_approved', '=', True)]
+       }"/>
+
+                <field name="concern_person_email_finance"
+                       widget="email"
+                       attrs="{
+           'invisible': [('order_finance_address', '=', False)],
+
+       }"/>
+
+                <field name="concern_person_phone_finance"
+                       attrs="{
+           'invisible': [('order_finance_address', '=', False)],
+
+       }"/>
+                <field name="is_commission" placeholder="Select value"
+                       attrs="{
+           'readonly': [('is_accounting_admin', '=', False)],
+           'invisible': [('state', 'in', ['draft','sent','saleconfirm'])],
+           'required': ['&amp;', ('is_accounting_admin','=',True), ('state','not in',['draft','sent','saleconfirm'])]
+       }"/>
+
+                <field name="commission_amount" attrs="{'invisible':[('is_commission','!=','yes')]}"
+                       placeholder="Enter commission amount"/>
+                <field name="accountant_approval_status" placeholder="Select value"
+                       attrs="{'readonly': [('is_accounting_admin', '=', False)], 'invisible': [('state', 'in', ['draft','sent','saleconfirm'])],}"/>
+                <field name="operation_approval" placeholder="Select value"
+                       attrs="{'readonly': [('operation', '=', False)],'invisible': [('state', 'in', ['draft','sent','saleconfirm','sale_ex_approved'])]}"/>
+                <field name="accountant_rejection_reason" placeholder="Enter accountant rejection reason"
+                       attrs="{'readonly': [('is_accounting_admin', '=', False)], 'invisible': [('accountant_approval_status', '!=', 'rejected')]}"/>
+                <field name="accountant_hold_reason" placeholder="Enter accountant hold reason"
+                       attrs="{'readonly': [('is_accounting_admin', '=', False)],'invisible': [('accountant_approval_status', '!=', 'hold')]}"/>
+                <field name="operation_manager_rejection_reason" placeholder="Enter operation manager rejection reason"
+                       attrs="{'readonly': [('operation', '=', False)],'invisible': [('operation_approval', '!=', 'rejected')]}"/>
+                <field name="operation_manager_hold_reason" placeholder="Enter operation manager hold reason"
+                       attrs="{'readonly': [('operation', '=', False)],'invisible': [('operation_approval', '!=', 'hold')]}"/>
+                <field name="delivery_need_or_not" placeholder="Select value"
+                       attrs="{'invisible': [('show_schedule_delivery', '=', False)]}"/>
+                <field name="collection_agent" string="Delivery Agent" placeholder="Select delivery agent"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','delivery_need')],
+           'required': [('delivery_need_or_not','=','delivery_need')]
+       }"/>
+
+                <field name="location_dest_id" string="Picking warehouse location"
+                       placeholder="Select picking warehouse location"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','delivery_need')],
+           'required': [('delivery_need_or_not','=','delivery_need')]
+       }"/>
+
+                <field name="is_direct_delivery" widget="boolean_toggle"
+                       attrs="{'readonly': [('operation', '=', False)],'invisible': ['|',('state', 'in', ['draft','sent','saleconfirm','sale_ex_approved']),('state', 'not in', ['operation_approved','complete','delivery_completed'])]}"/>
+                <field name="delivery_type"
+                       attrs="{
+            'invisible': [('is_direct_delivery', '!=', True)],
+               'readonly': [('operation', '=', False)],
+           'required': ['&amp;', ('is_direct_delivery', '=', True), ('state', '!=', 'delivery_completed')]
+            }"/>
+                <field name="direct_assigned_agent" string="Assigned Agent" placeholder="Select Assigned agent"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','customer')],
+                  'invisible': ['|',('is_direct_delivery','!=',True),
+
+                      ('delivery_type','!=','customer')
+                          ],'required': ['&amp;',('delivery_type', '=', 'customer'),('is_direct_delivery','==',True)]
+                       }"/>
+
+                <field name="location_direct_customer_dest_id" string="Warehouse " placeholder="Select Warehouse"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','customer')],
+                  'invisible': ['|',('is_direct_delivery','!=',True),
+
+                      ('delivery_type','!=','customer')
+                          ],'required': ['&amp;',('delivery_type', '=', 'customer'),('is_direct_delivery','==',True)]
+                       }"/>
+                <field name="picked_direct_customer" string="Customer" placeholder="Select Customer"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','customer')],
+                  'invisible': ['|',('is_direct_delivery','!=',True),
+
+                      ('delivery_type','!=','customer')
+                          ],'required': ['&amp;',('delivery_type', '=', 'customer'),('is_direct_delivery','==',True)]
+                       }"/>
+                <field name="direct_courier_partner_new" string="Courier Partner " placeholder="Type Courier Partner"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','courier')],
+                  'invisible': ['|',('is_direct_delivery','!=',True),
+
+                      ('delivery_type','!=','courier')
+                          ],'required': ['&amp;',('delivery_type', '=', 'courier'),('is_direct_delivery','==',True)]
+                       }"/>
+
+                <field name="location_direct_courier_dest_id" string="Warehouse " placeholder="Select Warehouse"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','courier')],
+                  'invisible': ['|',('is_direct_delivery','!=',True),
+
+                      ('delivery_type','!=','courier')
+                          ],'required': ['&amp;',('delivery_type', '=', 'courier'),('is_direct_delivery','==',True)]
+                       }"/>
+                <field name="courier_ids"
+                       widget="many2many_binary"
+                       attrs="{
+           'invisible': [('delivery_type','!=','courier')]
+       }"/>
+
+                <!-- These two must be shown only when direct delivery is ON AND delivery_type = 'agent'
+                     invisible when (is_direct_delivery != True) OR (delivery_type = 'customer')
+                     Use '|' to create an OR condition in attrs -->
+                <field name="location_dir_dest_id" string="Picking warehouse location"
+                       placeholder="Select picking warehouse location"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','employee')],
+                      'invisible': ['|',('is_direct_delivery','!=',True),
+
+                          ('delivery_type','!=','employee')
+                         ],'required': ['&amp;',('delivery_type', '=', 'employee'),('is_direct_delivery','==',True)]
+                }"/>
+
+                <field name="assigned_agent" string="Delivery Agent" placeholder="Select Assigned Agent"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','customer_delivery'),
+
+           ],
+           'required': [('delivery_need_or_not','=','customer_delivery')]
+       }"/>
+                <field name="location_customer_dest_id" string="Warehouse Location"
+                       placeholder="Select picking warehouse location"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','customer_delivery'),
+
+           ],
+           'required': [('delivery_need_or_not','=','customer_delivery')]
+       }"/>
+                <field name="picked_customer" string="Customer Name"
+                       placeholder="Select picking Customer name"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','customer_delivery'),
+
+           ],
+           'required': [('delivery_need_or_not','=','customer_delivery')]
+       }"/>
+                <field name="courier_partner_new" string="Courier Partner"
+                       placeholder="Select Courier Partner"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','courier'),
+
+           ],
+           'required': [('delivery_need_or_not','=','courier')]
+       }"/>
+                <field name="location_courier_dest_id" string="Warehouse Location"
+                       placeholder="Select picking warehouse location"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','courier'),
+
+           ],
+           'required': [('delivery_need_or_not','=','courier')]
+       }"/>
+                <field name="courier_ids"
+                       widget="many2many_binary"
+                       attrs="{
+           'invisible': [('delivery_need_or_not','!=','courier')]
+       }"/>
+
+
+                <field name="collection_agent_dit" string="Delivery Agent" placeholder="Select delivery agent"
+                       attrs="{
+                       'readonly': [('delivery_type','!=','employee')],
+                  'invisible': ['|',('is_direct_delivery','!=',True),
+
+                      ('delivery_type','!=','employee')
+                          ],'required': ['&amp;',('delivery_type', '=', 'employee'),('is_direct_delivery','==',True)]
+                       }"/>
+                <button name="customer_delivery"
+                        string="Customer Delivery"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': ['|','|',('delivery_need_or_not','!=','customer_delivery'),
+                    ('operation_approval', '!=', 'approved'),
+                    ('state', '!=', 'operation_approved'),
+
+                ]}"/>
+                <button name="courier_delivery"
+                        string="Courier Delivery"
+                        type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': ['|','|',('delivery_need_or_not','!=','courier'),
+                    ('operation_approval', '!=', 'approved'),
+                    ('state', '!=', 'operation_approved'),
+
+                ]}"/>
+                <button name="schedule_delivery" string="Schedule Delivery" type="object" class="btn-primary"
+                        groups="dgz_nazme.group_operation_manager"
+                        attrs="{'invisible':[('delivery_need_or_not','!=','delivery_need')]}"/>
+
+
+                <button name="direct_delivery"
+                        string="Direct Delivery"
+                        type="object"
+                        class="btn-primary"
+                        groups="dgz_nazme.group_operation_manager"
+                        attrs="{'invisible': ['|','|','|',('operation_approval', '!=', 'approved'), ('state', '!=', 'operation_approved'),('delivery_type','!=','employee'),('is_direct_delivery','!=',True)]}"/>
+                <button name="direct_customer"
+                        string="Direct Customer Delivery"
+                        type="object"
+                        class="btn-primary"
+                        groups="dgz_nazme.group_operation_manager"
+                        attrs="{'invisible': ['|','|','|',('operation_approval', '!=', 'approved'), ('state', '!=', 'operation_approved'),('delivery_type','!=','customer'),('is_direct_delivery','!=',True)]}"/>
+                <button name="direct_courier"
+                        string="Direct Courier Delivery"
+                        type="object"
+                        class="btn-primary"
+                        groups="dgz_nazme.group_operation_manager"
+                        attrs="{'invisible': ['|','|','|',('operation_approval', '!=', 'approved'), ('state', '!=', 'operation_approved'),('delivery_type','!=','courier'),('is_direct_delivery','!=',True)]}"/>
+            </field>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="placeholder">Select / create customer...</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                <attribute name="placeholder">Enter Payment term...</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='pricelist_id']" position="attributes">-->
+            <!--                <attribute name="placeholder">Enter Payment term...</attribute>-->
+            <!--            </xpath>-->
+            <!--            <field name="pricelist_id" position="attributes">-->
+            <!--                <attribute name="placeholder">Enter Payment term...</attribute>-->
+            <!--            </field>-->
+            <!--            <xpath expr="//group/group[2]/div[3]/field[@name='pricelist_id']" position="attributes">-->
+            <!--                <attribute name="placeholder">Enter Payment term...</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//group/group[2]/div[3]/field[@name='pricelist_id']" position="after">-->
+            <!--                <field name="pricelist_id"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_phone" readonly="0"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[2]/group[@name='sale_shipping']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='other_information']/group[2]/group[@name='sale_reporting']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position="attributes">
+                <attribute name="style">width:400px</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_template_id']" position="attributes">
+                <attribute name="style">width:600px</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='name']" position="attributes">
+                <attribute name="style">width:200px</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="style">width:100px</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="attributes">
+                <attribute name="style">width:100px</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ['sale', 'operation_approved',
+                    'after_qc_completed', 'delivery_completed', 'complete', 'done'])]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='tax_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ['sale', 'operation_approved',
+                    'after_qc_completed', 'delivery_completed', 'complete', 'done'])]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ['sale', 'operation_approved',
+                    'after_qc_completed', 'delivery_completed', 'complete', 'done'])]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ['sale', 'operation_approved',
+                    'after_qc_completed', 'delivery_completed', 'complete', 'done'])]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_template_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ['sale', 'operation_approved',
+                    'after_qc_completed', 'delivery_completed', 'complete', 'done'])]}
+                </attribute>
+            </xpath>
+
+            <!--            <xpath expr="//field[@name='partner_invoice_id']" position="after">-->
+            <!--                <label for="street_invoice" string="Invoice Address"/>-->
+            <!--                <div class="o_address_format">-->
+            <!--                    <field name="street_invoice" placeholder="Street..." class="o_address_street"/>-->
+            <!--                    <field name="street2_invoice" placeholder="Street 2..." class="o_address_street"/>-->
+            <!--                    <field name="city_invoice" placeholder="City" class="o_address_city"/>-->
+            <!--                    <field name="state_id_invoice" class="o_address_state" placeholder="State"-->
+            <!--                           options="{'no_open': True, 'no_quick_create': True}"/>-->
+            <!--                    <field name="zip_invoice" placeholder="ZIP" class="o_address_zip"/>-->
+            <!--                    <field name="country_id_invoice" placeholder="Country" class="o_address_country"-->
+            <!--                           options='{"no_open": True, "no_create": True}'/>-->
+            <!--                </div>-->
+            <!--                <label for="street_delivery" string="Delivery Address"/>-->
+            <!--                <div class="o_address_format">-->
+            <!--                    <field name="street_delivery" placeholder="Street..." class="o_address_street"/>-->
+            <!--                    <field name="street2_delivery" placeholder="Street 2..." class="o_address_street"/>-->
+            <!--                    <field name="city_delivery" placeholder="City" class="o_address_city"/>-->
+            <!--                    <field name="state_id_delivery" class="o_address_state" placeholder="State"-->
+            <!--                           options="{'no_open': True, 'no_quick_create': True}"/>-->
+            <!--                    <field name="zip_delivery" placeholder="ZIP" class="o_address_zip"/>-->
+            <!--                    <field name="country_id_delivery" placeholder="Country" class="o_address_country"-->
+            <!--                           options='{"no_open": True, "no_create": True}'/>-->
+            <!--                </div>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+
+            <!--            <xpath expr="//form/div[@class='oe_chatter']" position="before">-->
+            <!--                <div>-->
+            <!--                    <button type="button" class="btn btn-primary o_chatter_expand"-->
+            <!--                            onclick="toggleChatter(true)">-->
+            <!--                        <i class="fa fa-angle-double-down"></i>-->
+            <!--                        Expand-->
+            <!--                    </button>-->
+            <!--                    <button type="button" class="btn btn-danger o_chatter_collapse"-->
+            <!--                            onclick="toggleChatter(false)">-->
+            <!--                        <i class="fa fa-angle-double-up"></i>-->
+            <!--                        Collapse-->
+            <!--                    </button>-->
+            <!--                </div>-->
+            <!--            </xpath>-->
+            <xpath expr="//form/div[@class='oe_chatter']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+
+
+            <xpath expr="//page[@name='customer_signature']" position="after">
+                <page name="final_attachments" string="Final Attachments"
+                      attrs="{'invisible':[('delivery_status_product', '!=', 'Delivery Done')]}">
+                    <group>
+                        <group>
+                            <field name="is_order_complete" invisible="1"/>
+                            <field name="preproduction_video" widget="url"/>
+                            <field name="final_art_link" widget="url"/>
+                            <!--                            <field name="final_art_attachment_ids" widget="url"/>-->
+                            <button name="order_complete" string="Order Complete" type="object"
+                                    attrs="{'invisible': ['|', ('preproduction_video', '=', False),('final_art_link', '=', False),]}"/>
+                        </group>
+                    </group>
+                </page>
+                <page name="project_cost" string="Project Cost" groups="account.group_account_manager">
+                    <group>
+                        <group string="Calculate Project Cost">
+                            <field name="purchase_total"/>
+                            <field name="invoice_amount"/>
+                            <field name="extra_expenses_amount"/>
+                            <field name="net_profit"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="after">
+                <field name="purchase_vendor_id" optional="show"
+                       attrs="{'column_invisible': [('parent.om_boolean', '!=', True)]}"/>
+                <field name="production_vendor_id" optional="show"
+                       attrs="{'column_invisible': [('parent.om_boolean', '!=', True)]}"/>
+                <field name="new_state" invisible="1"/>
+                <field name="product_state" optional="show"
+                       attrs="{'column_invisible': [('parent.state', 'in', ['draft', 'sent'])]}" widget="badge"
+                       decoration-success="product_state == 'Delivery done'"/>
+                <field name="delivered_qty" readonly="1" optional="hide"/>
+                <field name="sample_delivery" optional="hide" invisible="1"/>
+                <field name="sample_delivery_methode" string="Sample Delivery Methode" optional="hide" invisible="1"/>
+                <field name="box_count" string="Box" optional="hide" invisible="1"/>
+                <field name="customer_boolean" string="Customer" optional="hide" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='qty_delivered']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='qty_invoiced']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_packaging_qty']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_packaging_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom']" position="after">
+                <field name="hide_prices" optional="hide" readonly="0"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="attributes">
+                <attribute name="attrs">{'invisible': 0}</attribute>
+                <attribute name="attrs">{'readonly': [('state', 'in', ['sale', 'operation_approved',
+                    'after_qc_completed', 'delivery_completed', 'complete', 'done'])]}
+                </attribute>
+            </xpath>
+            <xpath expr="//group[contains(@class, 'oe_subtotal_footer oe_right')]" position="attributes">
+                <attribute name="attrs">{'invisible': [('total_hide', '=', False)]}</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="attributes">-->
+            <!--                <attribute name="attrs">{'readonly': [('parent.is_accounting_admin', '=', False)]}</attribute>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+
+
+    <record id="view_sale_order_stock_form_custom" model="ir.ui.view">
+        <field name="name">sale.order.form.stock.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_delivery']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="inherit_sale_view_order_tree_website" model="ir.ui.view">
+        <field name="name">inherit.sale.view.order.tree.website</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="website_sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='website_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_tree_custom" model="ir.ui.view">
+        <field name="name">sale.order.tree.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="string">NO</attribute>
+            </field>
+            <field name="activity_ids" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="company_id" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="state" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="name" position="after">
+                <field name="delivery_status_product" optional="show"/>
+                <field name="delivery_date" optional="show"/>
+            </field>
+
+            <xpath expr="//tree/field[@name='amount_total']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='user_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_untaxed']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+
+            <xpath expr="//tree" position="inside">
+                <field name="advance_amount" optional="show"/>
+                <field name="accountant_approval_status" optional="hide"/>
+            </xpath>
+            <xpath expr="//tree" position="inside">
+                <field name="operation_approval" optional="hide"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='invoice_status']" position="after">
+                <field name="payed_amount" optional="show"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='invoice_status']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="inherit_sale_view_order_tree" model="ir.ui.view">
+        <field name="name">inherit.sale.view.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='name']" position="before">
+                <button name="action_show_order_lines" type="object" string="+" class="oe_highlight" invisible="1"/>
+            </xpath>
+            <field name="name" position="attributes">
+                <attribute name="string">NO</attribute>
+            </field>
+            <field name="activity_ids" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="company_id" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="state" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="name" position="after">
+                <field name="delivery_status_product" widget="badge"
+                       decoration-success="delivery_status_product == 'Delivery Done'"
+                       decoration-warning="delivery_status_product == 'Delivery Pending'" optional="show"/>
+                <field name="delivery_date" optional="show"/>
+            </field>
+
+
+            <xpath expr="//tree/field[@name='amount_total']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='user_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_untaxed']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+
+            <xpath expr="//tree" position="inside">
+                <field name="advance_amount" optional="show"/>
+                <field name="accountant_approval_status" widget="badge"
+                       decoration-success="accountant_approval_status == 'approved'"
+                       decoration-warning="accountant_approval_status == 'hold'"
+                       decoration-danger="accountant_approval_status == 'rejected'" optional="show"/>
+            </xpath>
+            <xpath expr="//tree" position="inside">
+                <field name="operation_approval" widget="badge"
+                       decoration-success="operation_approval == 'approved'"
+                       decoration-warning="operation_approval == 'hold'"
+                       decoration-danger="operation_approval == 'rejected'" optional="show"/>
+            </xpath>
+            <xpath expr="//tree" position="inside">
+                <field name="accountant_rejection_reason" optional="hide"/>
+            </xpath>
+            <xpath expr="//tree" position="inside">
+                <field name="operation_manager_rejection_reason" optional="hide"/>
+            </xpath>
+
+            <xpath expr="//tree/field[@name='invoice_status']" position="after">
+                <field name="payed_amount" optional="show"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='invoice_status']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+
+        </field>
+    </record>
+    <record model="ir.ui.menu" id="sale.menu_sale_quotations">
+        <field name="groups_id" eval="[(6,0,[ref('group_show_special_menu_quotation')])]"/>
+    </record>
+
+    <record id="sale__order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.inherit.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom'][2]" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

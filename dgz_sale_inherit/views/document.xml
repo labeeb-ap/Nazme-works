@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_documents" model="ir.actions.act_window">
+        <field name="name">Custom Sale Orders</field>
+        <field name="res_model">sale.order.custom</field>
+        <field name="view_mode">tree,form</field>
+<!--        <field name="view_id" ref="view_sale_order_custom_tree"/>-->
+        <field name="target">current</field>
+    </record>
+
+   <record id="view_sale_order_custom_tree" model="ir.ui.view">
+    <field name="name">sale.order.custom.tree</field>
+    <field name="model">sale.order.custom</field>
+    <field name="arch" type="xml">
+        <tree create="0">
+            <field name="sale_order_number" string="Sale Order Number"/>
+            <field name="customer_name" string="Customer Name"/>
+        </tree>
+    </field>
+</record>
+
+<record id="view_sale_order_custom_form" model="ir.ui.view">
+    <field name="name">sale.order.custom.form</field>
+    <field name="model">sale.order.custom</field>
+    <field name="arch" type="xml">
+        <form create="0">
+            <sheet>
+                <group>
+                    <field name="sale_order_number" string="Sale Order Number"/>
+                    <field name="customer_name" string="Customer Name"/>
+                </group>
+
+                <group string="Attachments">
+                    <group>
+                    <field name="collection_attachment" attrs="{'invisible': [('collection_attachment', '=', False)]}"/>
+                    <field name="dropped_warehouse_attachment" attrs="{'invisible': [('dropped_warehouse_attachment', '=', False)]}"/>
+                    </group>
+                   <group>
+                       <field name="delivery_picking_warehouse" attrs="{'invisible': [('delivery_picking_warehouse', '=', False)]}"/>
+                    <field name="deliver_image" attrs="{'invisible': [('deliver_image', '=', False)]}"/>
+                   </group>
+                </group>
+
+                 <group string="Production Attachments">
+                     <group>
+                    <field name="production_collection_attachment"  attrs="{'invisible': [('production_collection_attachment', '=', False)]}"/>
+                    <field name="production_dropped_warehouse_attachment"  attrs="{'invisible': [('production_dropped_warehouse_attachment', '=', False)]}"/>
+                         </group>
+                     <group>
+                    <field name="production_delivery_picking_warehouse" attrs="{'invisible': [('production_delivery_picking_warehouse', '=', False)]}"/>
+                    <field name="production_deliver_image" attrs="{'invisible': [('production_deliver_image', '=', False)]}"/>
+                    <field name="final_art_attachment" attrs="{'invisible': [('final_art_attachment', '=', False)]}"/>
+                    <field name="pre_production_video" attrs="{'invisible': [('pre_production_video', '=', False)]}"/>
+                     </group>
+                </group>
+
+                <group string="QC Images" col="2">
+                    <field name="before_qc_image" attrs="{'invisible': [('before_qc_image', '=', False)]}" />
+                    <field name="after_qc_image" attrs="{'invisible': [('after_qc_image', '=', False)]}"/>
+                </group>
+<!--                 <group string="Final Attachment" col="2">-->
+<!--                  <field name="pre_production_video" widget="many2many_binary" attrs="{'invisible': [('pre_production_video', '=', [])]}" />-->
+<!--                  <field name="final_art_attachment" widget="many2many_binary" attrs="{'invisible': [('final_art_attachment', '=', [])]}"/>-->
+<!--                </group>-->
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+       <menuitem
+        id="menu_documents"
+        name="Documents"
+        parent="sale.menu_sale_config"
+        action="action_documents"
+         groups="dgz_nazme.group_operation_manager"
+    />
+
+</odoo>

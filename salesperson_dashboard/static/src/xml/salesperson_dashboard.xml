@@ -1,0 +1,490 @@
+<templates>
+    <t t-name="SalespersonDashboard" owl="1">
+        <t t-set="chartJs" t-value="'https://cdn.jsdelivr.net/npm/chart.js'"/>
+        <t t-set="bootstrapIcons"
+           t-value="'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'"/>
+        <script t-att-src="chartJs"></script>
+        <link rel="stylesheet" t-att-href="bootstrapIcons"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+        <style>
+            .salesperson-dashboard {
+            background-color: #f1f5f9;
+            padding: 20px 0;
+            border-radius: 10px;
+            min-height: 100vh;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            margin: 0;
+            }
+            .container-fluid {
+            padding-left: 0;
+            padding-right: 0;
+            width: 100%;
+            max-width: 100%;
+            }
+            .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 300px;
+            margin: 10px auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            }
+            .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            }
+            .card-body {
+            padding: 20px;
+            text-align: center;
+            color: black;
+            }
+            .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            }
+            .card-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            }
+            .btn {
+            transition: background-color 0.2s, transform 0.2s;
+            border-radius: 5px;
+            border: 1px solid #ffffff;
+            color: black;
+            }
+            .btn:hover {
+            color: black;
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.2);
+            }
+            .table {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            border: 1px solid #ffffff;
+            }
+            .table th {
+            background-color: #e9ecef;
+            color: #343a40;
+            border: 1px solid #ffffff;
+            }
+            .table td {
+            border: 1px solid #ffffff;
+            color: #343a40;
+            }
+            .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #f8f9fa;
+            }
+            .table-hover tbody tr:hover {
+            background-color: #e9ecef;
+            cursor: pointer;
+            }
+            .product-details-table {
+            background-color: #e6f3ff !important;
+            border: 1px solid #ffffff !important;
+            margin: 10px 0;
+            width: 100%;
+            }
+            .table-container {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            width: 100%;
+            border: 1px solid #ffffff;
+            }
+            .chart-container {
+            max-width: 800px;
+            height: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ffffff;
+            }
+            .month-filter {
+            max-width: 200px;
+            margin: 0 15px;
+            }
+            .month-filter .form-select {
+            font-size: 0.9rem;
+            padding: 8px;
+            border: 1px solid #ffffff;
+            border-radius: 6px;
+            color: black;
+            background-color: #6c757d;
+            transition: background-color 0.2s;
+            }
+            .month-filter .form-select:hover {
+            background-color: #6c757d;
+            }
+            .month-filter .form-label {
+            font-size: 0.9rem;
+            color: #343a40;
+            font-weight: 500;
+            }
+            h1, h2 {
+            color: #343a40;
+            font-weight: 600;
+            }
+            .bi-eye {
+            color: black;
+            }
+            .form-select, .form-label {
+            color: #343a40;
+            }
+            .alert {
+            border-radius: 5px;
+            width: 100%;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            background-color: #dc3545;
+            }
+            .commission-achieved {
+            color: #28a745;
+            font-weight: bold;
+            }
+            .commission-not-achieved {
+            color: #ff8c00;
+            font-weight: bold;
+            }
+            .blink-animation {
+            animation: blink 1.5s infinite;
+            }
+
+            @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+            }
+        </style>
+
+        <div class="salesperson-dashboard">
+            <div class="container-fluid">
+                <!-- Month Filter -->
+                <div class="row mb-4">
+                    <div class="col-md-12 d-flex justify-content-end">
+                        <div class="month-filter">
+                            <select id="monthFilter" class="form-select" t-on-change="onFilterChange">
+                                <t t-foreach="getMonths()" t-as="month" t-key="month.value">
+                                    <option t-att-value="month.value"
+                                            t-att-selected="month.value === state.monthFilter ? true : undefined">
+                                        <t t-esc="month.label"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Row: Graph and Commission -->
+                <div class="row mb-5">
+                    <!-- Graph Section -->
+                    <div class="col-md-6" style="padding-left:30px;">
+                        <h2 class="mb-3 text-center">Monthly Sales Graph</h2>
+                        <div class="chart-container">
+                            <canvas id="salesChart" height="100"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Commission Section -->
+                    <div class="col-md-6">
+                        <h2 class="mb-3 text-center">Commission Details</h2>
+                        <t t-if="state.commissions.length === 0 and !state.error">
+                            <div class="alert alert-info text-center">
+                                No commission records found for this month.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="d-flex flex-column gap-3">
+                                <t t-foreach="state.commissions" t-as="commission" t-key="commission.id">
+                                    <!-- Dynamic card background based on achievement -->
+                                    <div t-attf-class="card shadow-sm #{commission.achieved_percentage >= 100 ? 'bg-success text-white' : 'bg-light'}">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-2">
+                                                Period:
+                                                <t t-esc="commission.start_date"/>
+                                                to
+                                                <t t-esc="commission.end_date"/>
+                                            </h5>
+                                            <p class="mb-1">
+                                                <strong>Target Amount:</strong>
+                                                <t t-esc="commission.target_amount"/>
+                                            </p>
+                                            <p class="mb-1">
+                                                <strong>Achieved Percentage:</strong>
+                                                <t t-esc="commission.achieved_percentage.toFixed(2)"/>%
+                                            </p>
+                                            <p class="mb-1">
+                                                <strong>Achieved Amount:</strong>
+                                                <t t-esc="commission.achieved_amount"/>
+                                            </p>
+                                            <p class="mb-1">
+                                                <strong>Remaining Days:</strong>
+                                                <t t-esc="commission.remaining_days"/>
+                                            </p>
+                                            <t t-if="commission.achieved_percentage >= 100">
+                                                <div class="alert alert-success d-flex bg-success align-items-center gap-2 mt-2 mb-0 shadow-sm border-0 animate__animated animate__fadeInDown"
+                                                     role="alert">
+                                                    <i class="fa fa-check-circle fs-4"></i>
+                                                    <div>
+                                                        🎉 Congratulations! You’ve achieved your target and earned a
+                                                        commission of
+                                                        <strong>
+                                                            <t t-esc="commission.commission_amount"/>
+                                                        </strong>
+                                                        .
+                                                    </div>
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="alert alert-warning d-flex align-items-center gap-2 mt-2 mb-0 shadow-sm border-0 animate__animated animate__pulse animate__infinite"
+                                                     role="alert">
+                                                    <i class="fa fa-exclamation-triangle fs-4"></i>
+                                                    <div>
+                                                        🚀 You're
+                                                        <strong>
+                                                            <t t-esc="commission.balance_amount"/>
+                                                        </strong>
+                                                        away from reaching your target.
+                                                        Upon achieving it, you'll be eligible for a commission.
+                                                        <!--                                                        <strong>-->
+                                                        <!--                                                            <t t-esc="commission.target_commission"/>-->
+                                                        <!--                                                        </strong>-->
+                                                        .
+                                                    </div>
+                                                </div>
+                                            </t>
+
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Error -->
+                <t t-if="state.error">
+                    <div class="alert alert-danger mt-4" role="alert" t-esc="state.error"/>
+                </t>
+
+
+                <!-- Quotations and Orders -->
+                <div class="row">
+                    <!-- Quotations -->
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 style="padding:20px;">Quotations
+                                <span t-esc="state.totalQuotations"/>
+                            </h2>
+                            <button class="btn btn-sm btn-outline-primary" t-on-click="onViewAllQuotations">
+                                <t t-if="state.showAllQuotations">Show Less</t>
+                                <t t-else="">Show All</t>
+                            </button>
+                        </div>
+                        <t t-if="state.quotations.length === 0 and !state.error">
+                            <p style="padding-left:20px;">No draft quotations found.</p>
+                        </t>
+                        <t t-else="">
+                            <div class="table-container">
+                                <div class="table-responsive mb-5">
+                                    <table class="table table-bordered table-hover table-striped align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Customer</th>
+                                                <t t-if="!state.hasOperationManagerGroup">
+                                                    <th>Value Without Tax</th>
+                                                </t>
+                                                <th>Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.quotations" t-as="quote" t-key="quote.id">
+                                                <tr t-att-data-id="quote.id" t-on-click="onQuotationClick"
+                                                    style="cursor: pointer;">
+                                                    <td>
+                                                        <strong t-esc="quote.name"/>
+                                                    </td>
+                                                    <td t-esc="quote.partner_id[1]"/>
+                                                    <t t-if="!state.hasOperationManagerGroup">
+                                                        <td t-esc="quote.amount_untaxed"/>
+                                                    </t>
+                                                    <td>
+                                                        <i class="bi bi-eye" t-att-data-id="quote.id"
+                                                           t-on-click.stop="showOrderLines"
+                                                           style="cursor: pointer;"></i>
+                                                    </td>
+                                                </tr>
+                                                <t t-if="state.expandedRow === quote.id">
+                                                    <tr>
+                                                        <td t-att-colspan="state.isAdmin || !state.hasOperationManagerGroup ? 4 : 3">
+                                                            <t t-if="state.orderLines.length === 0">
+                                                                <p>No product details found for this quotation.</p>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <div class="table-container">
+                                                                    <div class="table-responsive">
+                                                                        <table class="table table-bordered align-middle product-details-table">
+                                                                            <thead class="table-light">
+                                                                                <tr>
+                                                                                    <th>Product</th>
+                                                                                    <th>Quantity</th>
+                                                                                    <th>Product State</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <t t-foreach="state.orderLines"
+                                                                                   t-as="line" t-key="line.id">
+                                                                                    <tr>
+                                                                                        <td t-esc="line.product_id[1]"/>
+                                                                                        <td t-esc="line.product_uom_qty"/>
+                                                                                        <td t-esc="line.product_state"/>
+                                                                                    </tr>
+                                                                                </t>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </tbody>
+                                        <t t-if="state.isAdmin || !state.hasOperationManagerGroup">
+                                            <tfoot>
+                                                <tr style="background-color: #e9ecef;">
+                                                    <td colspan="2" class="text-end fw-bold">Total:</td>
+                                                    <td class="fw-bold" t-esc="getTableSum(state.quotations)"/>
+                                                    <td></td>
+                                                </tr>
+                                            </tfoot>
+                                        </t>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Orders -->
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 style="padding:20px">Confirmed Sales Orders
+                                <span t-esc="state.totalOrders"/>
+                            </h2>
+                            <button class="btn btn-sm btn-outline-success" t-on-click="onViewAllOrders">
+                                <t t-if="state.showAllOrders">Show Less</t>
+                                <t t-else="">Show All</t>
+                            </button>
+                        </div>
+                        <t t-if="state.orders.length === 0 and !state.error">
+                            <p style="padding-left:20px;">No confirmed sales orders found.</p>
+                        </t>
+                        <t t-else="">
+                            <div class="table-container">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Customer</th>
+                                                <t t-if="state.isAdmin || !state.hasOperationManagerGroup">
+                                                    <th>Value Without Tax</th>
+                                                </t>
+                                                <th>Order Status</th>
+                                                <th>Payment Status</th>
+                                                <th>Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.orders" t-as="order" t-key="order.id">
+                                                <tr t-att-data-id="order.id" t-on-click="onOrderClick"
+                                                    style="cursor: pointer;">
+                                                    <td>
+                                                        <strong t-esc="order.name"/>
+                                                    </td>
+                                                    <td t-esc="order.partner_id[1]"/>
+                                                    <t t-if="state.isAdmin || !state.hasOperationManagerGroup">
+                                                        <td t-esc="order.amount_untaxed"/>
+                                                    </t>
+                                                    <td t-esc="getStateDisplay(order.state)"/>
+                                                    <td>
+                                                        <t t-set="statusData"
+                                                           t-value="getInvoiceStatusDisplay(order.payment_status)"/>
+                                                        <span t-att-style="statusData.color ?
+        'background-color: ' + statusData.color + '; color: white; padding: 2px 6px; border-radius: 4px; font-weight: 500;'
+        : 'color: black; font-weight: 500;'">
+                                                            <t t-esc="statusData.label"/>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <i class="bi bi-eye" t-att-data-id="order.id"
+                                                           t-on-click.stop="showOrderLines"
+                                                           style="cursor: pointer;"></i>
+                                                    </td>
+                                                </tr>
+                                                <t t-if="state.expandedRow === order.id">
+                                                    <tr>
+                                                        <td t-att-colspan="state.isAdmin || !state.hasOperationManagerGroup ? 6 : 5">
+                                                            <t t-if="state.orderLines.length === 0">
+                                                                <p>No product details found for this order.</p>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <div class="table-container">
+                                                                    <div class="table-responsive">
+                                                                        <table class="table table-bordered align-middle product-details-table">
+                                                                            <thead class="table-light">
+                                                                                <tr>
+                                                                                    <th>Product</th>
+                                                                                    <th>Quantity</th>
+                                                                                    <th>Product State</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <t t-foreach="state.orderLines"
+                                                                                   t-as="line" t-key="line.id">
+                                                                                    <tr>
+                                                                                        <td t-esc="line.product_id[1]"/>
+                                                                                        <td t-esc="line.product_uom_qty"/>
+                                                                                        <td t-esc="line.product_state"/>
+                                                                                    </tr>
+                                                                                </t>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </t>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </tbody>
+                                        <t t-if="state.isAdmin || !state.hasOperationManagerGroup">
+                                            <tfoot>
+                                                <tr style="background-color: #e9ecef;">
+                                                    <td colspan="2" class="text-end fw-bold">Total:</td>
+                                                    <td class="fw-bold" t-esc="getTableSum(state.orders)"/>
+                                                    <td colspan="3"></td>
+                                                </tr>
+                                            </tfoot>
+                                        </t>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

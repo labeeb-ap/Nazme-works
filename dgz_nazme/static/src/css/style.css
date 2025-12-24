@@ -1,0 +1,23 @@
+#notification_badge_delivery{
+ background-color: #28a745;
+ color: white;
+ height: 15px;
+ padding: 2px 4px;
+ border: 0;
+ font-size: 11px;
+ display: inline-block;
+ margin-top: -9px;
+ }
+
+#systray_delivery_notif{
+    padding:0px;
+    width:400px;
+    left:auto;
+    right:0;
+}
+#systray_notif_accountant_approval{
+    padding:0px;
+    width:400px;
+    left:auto;
+    right:0;
+}

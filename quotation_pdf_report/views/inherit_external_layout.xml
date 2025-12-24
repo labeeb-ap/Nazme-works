@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="custom_standard_external_layout"
+              inherit_id="web.external_layout_boxed">
+<!--        <xpath expr="div/div[3]" position="replace">-->
+
+<!--        </xpath>-->
+<!--        &lt;!&ndash;           <div style="margin-top: 10px;">&ndash;&gt;-->
+<!--        &lt;!&ndash;               <span>&ndash;&gt;-->
+<!--        &lt;!&ndash;                   TRN 1003093745650003&ndash;&gt;-->
+<!--        &lt;!&ndash;               </span>&ndash;&gt;-->
+<!--        &lt;!&ndash;           </div>&ndash;&gt;-->
+<!--        &lt;!&ndash;       </xpath>&ndash;&gt;-->
+<!--               <xpath expr="//div/div" position="replace">-->
+<!--                               <div class="row">-->
+<!--                        <div class="col-3 mb4">-->
+<!--                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 150px;width:350px;" alt="Logo"/>-->
+<!--                        </div>-->
+<!--                                   <div class="col-9 text-end" style="margin-top:12px;" t-field="company.report_header" name="moto">-->
+<!--                                       <span>Naazme Gifts Trading LLC</span><br/>-->
+<!--                                       <span>Office Number 708, Saheel 1 Tower</span><br/>-->
+<!--                                       <span>Al Nadha , Near Stadium metro</span><br/>-->
+<!--                                       <span>Dubai 96286</span><br/>-->
+<!--                                       <span>United Arab Emirates</span><br/>-->
+<!--                                       <span t-field="company.partner_id.vat"/><br/>-->
+<!--                                   </div>-->
+<!--                    </div>-->
+
+<!--               </xpath>-->
+<!--        &lt;!&ndash;report header&ndash;&gt;-->
+<!--        <xpath expr="//div[@t-attf-class='footer o_standard_footer o_company_#{company.id}_layout']" position="before">-->
+
+<!--    </xpath>-->
+
+        <xpath expr="//div[@t-attf-class='footer o_boxed_footer o_company_#{company.id}_layout']" position="replace">
+            <div t-attf-class="footer o_boxed_footer o_company_#{company.id}_layout">
+                <div class="text-center">
+                                        <h6 style="color:black;">
+                        <span style="display: flex; align-items: center;">
+                            <t t-if="company.partner_id.phone">
+                                Tel:
+                                <t t-esc="company.partner_id.phone" style="margin-right: 10px;"/>
+                                <span style="margin: 0 5px;">|</span>
+                            </t>
+                            <t t-if="company.partner_id.email">
+                                Mail:
+                                <t t-esc="company.partner_id.email" style="color: blue; margin-right: 10px;"/>
+                                <span style="margin: 0 5px;">|</span>
+                            </t>
+                            <t t-if="company.partner_id.website">
+                                Web:
+                                <a>
+                                    <t t-esc="company.partner_id.website"/>
+                                </a>
+                                <span style="margin: 0 5px;">|</span>
+                            </t>
+                            <t t-if="company.partner_id.vat">
+                                Trn:
+                                <t t-esc="company.partner_id.vat"/>
+                            </t>
+                        </span>
+                    </h6>
+
+                    <!--                    <div t-field="company.report_footer"/>-->
+                    <div t-if="report_type == 'pdf'">
+                        Page:
+                        <span class="page"/>
+                        /
+                        <span class="topage"/>
+                    </div>
+                    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                        <span t-field="o.name"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+
+<!--        <xpath expr="//div[@t-attf-class='footer o_boxed_footer o_company_#{company.id}_layout']" position="replace">-->
+<!--            <div t-attf-class="footer o_boxed_footer o_company_#{company.id}_layout">-->
+<!--                <div class="text-center" style="border-top: 1px solid black;">-->
+<!--                    <h6 style="color:black;">-->
+<!--                        <span style="display: flex; align-items: center;">-->
+<!--                            <t t-if="company.partner_id.phone">-->
+<!--                                Tel:-->
+<!--                                <t t-esc="company.partner_id.phone" style="margin-right: 10px;"/>-->
+<!--                                <span style="margin: 0 5px;">|</span>-->
+<!--                            </t>-->
+<!--                            <t t-if="company.partner_id.email">-->
+<!--                                Mail:-->
+<!--                                <t t-esc="company.partner_id.email" style="color: blue; margin-right: 10px;"/>-->
+<!--                                <span style="margin: 0 5px;">|</span>-->
+<!--                            </t>-->
+<!--                            <t t-if="company.partner_id.website">-->
+<!--                                Web:-->
+<!--                                <a>-->
+<!--                                    <t t-esc="company.partner_id.website"/>-->
+<!--                                </a>-->
+<!--                                <span style="margin: 0 5px;">|</span>-->
+<!--                            </t>-->
+<!--                            <t t-if="company.partner_id.vat">-->
+<!--                                Trn:-->
+<!--                                <t t-esc="company.partner_id.vat"/>-->
+<!--                            </t>-->
+<!--                        </span>-->
+<!--                    </h6>-->
+<!--                    Page:-->
+<!--                    <span class="page"/>/-->
+<!--                    <span class="topage"/>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </xpath>-->
+
+    </template>
+</odoo>

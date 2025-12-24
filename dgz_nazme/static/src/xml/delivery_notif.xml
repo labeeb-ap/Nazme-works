@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+    <templates>
+        <!-- Dropdown Icon in Systray -->
+        <t t-name="SystrayDeliveryDropdown">
+            <div id="systray_delivery" class="o_MessagingMenu dropdown">
+                <a class="o_MessagingMenu_toggler dropdown-toggle o-no-caret" title="Deliveries">
+                    <i id="create_so" class="fa fa-truck"/>
+                    <span class="badge" id="notification_badge_delivery"/>
+                </a>
+                <div id="systray_delivery_notif" class="o_MessagingMenu_dropdownMenu o-dropdown-menu" style="display: none;">
+                    <div class="container systray_delivery_notification">
+                        <!-- The content will be dynamically populated via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </t>
+
+        <!-- Dropdown Details Content -->
+<t t-name="SystrayDeliveryDetails">
+    <style>
+.delivery-container {
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    margin-left: -24px;
+    margin-right: -16px;
+}
+
+.delivery-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.delivery-record {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #ccc;
+}
+
+.delivery-header {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.delivery-details {
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    gap: 10px;
+}
+
+
+.delivery-state {
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Conditional styling for states */
+.delivery-state.done {
+    background-color: #d4edda; /* Light green for "done" */
+    color: #155724;
+}
+
+.delivery-state.pending {
+    background-color: #fff3cd; /* Light yellow for "pending" */
+    color: #856404;
+}
+
+.no-deliveries {
+    color: #888;
+    text-align: center;
+    font-size: 14px;
+    padding: 10px;
+}
+
+
+    </style>
+<div class="delivery-container">
+    <t t-if="pickings_data.data.length">
+        <ul class="delivery-list">
+            <t t-foreach="pickings_data.data" t-as="picking">
+                <li class="delivery-record" t-att-data-id="picking.id">
+                    <div class="delivery-header">
+                        <strong class="delivery-name">
+                            <t t-esc="picking.name"/>
+                        </strong>
+                        <span class="delivery-state bg-warning" style="margin-left:37%;">
+                            <t t-esc="picking.state"/>
+                        </span>
+                    </div>
+                    <div class="delivery-details" style="font-size:12px">
+                        <span class="delivery-date">
+                            <strong>Scheduled</strong>: <t t-esc="picking.scheduled_date"/>
+                        </span>
+                    </div>
+                    <div class="delivery-details" style="font-size:12px">
+                        <span class="delivery-date">
+                            <strong>Deadline</strong>: <t t-esc="picking.date_deadline"/>
+                        </span>
+                    </div>
+                    <div class="delivery-address" style="font-size:12px">
+                        <span class="address-label"><strong>Delivery Address:</strong></span>
+                        <span class="address-content">
+                            <t t-esc="picking.partner_id"/>
+                        </span>
+                    </div>
+                </li>
+            </t>
+        </ul>
+    </t>
+    <t t-else="">
+        <p class="no-deliveries">No deliveries assigned to you.</p>
+    </t>
+</div>
+</t>
+    </templates>
+

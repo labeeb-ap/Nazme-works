@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Admin Menu (Inside CRM > Configuration) -->
+    <menuitem id="menu_sales_commission_admin"
+              name="Manage Commissions"
+              parent="crm.crm_menu_config"
+              action="action_sales_commission_admin"
+              groups="dgz_commission_management.group_commission_admin_access"
+              sequence="10"/>
+
+
+    <!-- Salesperson Menu (Inside CRM > Sales) -->
+    <menuitem id="menu_sales_commission_salesperson"
+              name="My Commissions"
+              parent="crm.crm_menu_sales"
+              action="action_sales_commission_salesperson"
+              sequence="30"/>
+    </odoo>

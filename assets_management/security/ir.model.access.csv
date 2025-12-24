@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_asset_category,access_asset_category,model_asset_category,,1,1,1,1
+access_assets_assigned,access_assets_assigned,model_assets_assigned,,1,1,1,1
+access_asset_location,access_asset_location,model_asset_location,,1,1,1,1
+access_asset_config,access_asset_config,model_asset_config,,1,1,1,1
+access_asset_assignment_line,access_asset_assignment_line,model_asset_assignment_line,,1,1,1,1

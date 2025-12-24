@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_stock_scrap_form_inherit" model="ir.ui.view">
+        <field name="name">stock.scrap.form.inherit</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button"
+                        name="action_create_purchase_order"
+                        string="Create PO"
+                        type="object"
+                        icon="fa-shopping-cart"
+                        attrs="{'invisible': [('product_id', '=', False)]}"/>
+            </xpath>
+        </field>
+
+        </record>
+
+</odoo>

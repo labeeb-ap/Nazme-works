@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- New Module Category -->
+    <record id="operation_access_management_parent" model="ir.module.category">
+        <field name="name">operation Management</field>
+        <field name="sequence" eval="100"/>
+    </record>
+
+    <record model="ir.module.category" id="operation_access_management">
+        <field name="name">operation Management</field>
+        <field name="description">Nazme category</field>
+        <field name="parent_id" ref="operation_access_management_parent"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="nazme_user_access" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="operation_access_management"/>
+    </record>
+    <record id="group_operation_manager" model="res.groups">
+        <field name="name">Operation Manager</field>
+        <field name="category_id" ref="operation_access_management"/>
+        <field name="implied_ids" eval="[(4,ref('nazme_user_access'))]"/>
+    </record>
+    <!-- Record Rule for Sale Orders visible to Operation Manager group -->
+    <record id="operation_manager_sale_order_rule" model="ir.rule">
+        <field name="name">Operation Manager Sale Order Rule</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <!-- Correct domain to filter states 'approved' and 'sale' -->
+        <field name="domain_force">[('state', 'in', ['approved', 'sale'])]</field>
+        <field name="groups" eval="[(4, ref('group_operation_manager'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+
+    <record id="quotation_access_management_parent" model="ir.module.category">
+        <field name="name">Quotation</field>
+        <field name="sequence" eval="100"/>
+    </record>
+    <record model="ir.module.category" id="quotation_access_management_child">
+        <field name="name">Quotation</field>
+        <field name="description">Nazme category</field>
+        <field name="parent_id" ref="quotation_access_management_parent"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="group_show_special_menu_quotation_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="quotation_access_management_child"/>
+    </record>
+    <record id="group_show_special_menu_quotation" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="quotation_access_management_child"/>
+        <field name="implied_ids" eval="[(4,ref('group_show_special_menu_quotation_user'))]"/>
+    </record>
+
+
+    <!--    <record id="res_partner_salesperson_rule" model="ir.rule">-->
+    <!--        <field name="name">Salesperson: See Own Contacts</field>-->
+    <!--        <field name="model_id" ref="base.model_res_partner"/>-->
+    <!--        <field name="domain_force">-->
+    <!--            [('user_id', '=', user.id),-->
+    <!--            ('create_uid', '=', user.id),-->
+    <!--            ('user_id', '=', False),-->
+    <!--            ('create_uid', '=', False),-->
+    <!--            ('parent_id.user_id', '=', user.id),-->
+    <!--            ('parent_id.user_id', '=', False),-->
+    <!--            ('parent_id.create_uid', '=', user.id)]-->
+    <!--        </field>-->
+    <!--        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>-->
+    <!--    </record>-->
+
+<!--    <record id="contact_rule_personal_contact" model="ir.rule">-->
+<!--        <field name="name">Own contacts</field>-->
+<!--        <field ref="model_res_partner" name="model_id"/>-->
+<!--        <field name="domain_force">['|',('user_id','=',user.id),('user_id','=',False)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>-->
+<!--    </record>-->
+<!--    <record id="contact_rule_all_sales_person_contact" model="ir.rule">-->
+<!--        <field name="name">All contacts</field>-->
+<!--        <field ref="model_res_partner" name="model_id"/>-->
+<!--        <field name="domain_force">[(1,'=',1)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>-->
+<!--    </record>-->
+<!--    <record id="contact_rule_admin_contact" model="ir.rule">-->
+<!--        <field name="name">All contacts</field>-->
+<!--        <field ref="model_res_partner" name="model_id"/>-->
+<!--        <field name="domain_force">[(1,'=',1)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('sales_team.group_sale_manager'))]"/>-->
+<!--    </record>-->
+
+
+</odoo>

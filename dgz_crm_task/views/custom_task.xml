@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View for custom.task -->
+    <record id="custom_task_view_form" model="ir.ui.view">
+        <field name="name">custom.task.form</field>
+        <field name="model">custom.task</field>
+        <field name="arch" type="xml">
+            <form string="Create Task">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="activity_type_id" widget="selection" required="1"/>
+                            <field name="name"  required="1"/>
+                            <field name="assigned_to" required="1"/>
+                            <field name="reassigned_to" attrs="{'invisible': [('is_assigned_user', '=', False)]}"/>
+                            <field name="assigned_by" readonly="1"/>
+                            <field name="is_assigned_user" readonly="1" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="due_date" required="1"/>
+                            <field name="lead_id" invisible="1"/>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" string="Note"  type="html" options="{'collaborative': true, 'resizable': false}"
+                               placeholder="Checklist..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View for custom.task -->
+    <record id="custom_task_view_kanban" model="ir.ui.view">
+        <field name="name">custom.task.kanban</field>
+        <field name="model">custom.task</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_dashboard">
+                <field name="state"/>
+                <field name="activity_type_id"/>
+                <field name="assigned_to"/>
+                <field name="due_date"/>
+                <field name="lead_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click p-3 shadow-sm rounded bg-white border"
+                             style="font-size:14px;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge" style="color: black;">
+                                    Task:
+                                    <field name="activity_type_id"/>
+                                </span>
+                                <span class="badge" style="background-color: #f8f9fa; color: #6c757d;">
+                                    Due Date:
+                                    <field name="due_date"/>
+                                </span>
+                            </div>
+                            <div class="text-muted small mb-1">
+                                <i class="fa fa-user"></i>
+                                Assigned To:
+                                <field name="assigned_to"/>
+                            </div>
+                            <div class="text-muted small mb-1">
+                                <i class="fa fa-link"></i>
+                                Lead:
+                                <field name="lead_id"/>
+                            </div>
+                            <div class="mt-2 text-right">
+                                <t t-if="record.state.raw_value == 'done'">
+                                    <span class="badge" style="background-color: #28a745; color: white;">
+                                        <t t-esc="record.state.value"/>
+                                    </span>
+                                </t>
+                                <t t-elif="record.state.raw_value == 'progress'">
+                                    <span class="badge" style="background-color: #ffc107; color: #212529;">
+                                        <t t-esc="record.state.value"/>
+                                    </span>
+                                </t>
+                                <t t-elif="record.state.raw_value == 'cancel'">
+                                    <span class="badge" style="background-color: #dc3545; color: white;">
+                                        <t t-esc="record.state.value"/>
+                                    </span>
+                                </t>
+                                <t t-elif="record.state.raw_value == 'new'">
+                                    <span class="badge" style="background-color: #17a2b8; color: white;">
+                                        <t t-esc="record.state.value"/>
+                                    </span>
+                                </t>
+                                <t t-else="">
+                                    <span class="badge" style="background-color: #6c757d; color: white;">
+                                        <t t-esc="record.state.value"/>
+                                    </span>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree View for custom.task -->
+    <record id="custom_task_view_tree" model="ir.ui.view">
+        <field name="name">custom.task.tree</field>
+        <field name="model">custom.task</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="activity_type_id"/>
+                <field name="assigned_to"/>
+                <field name="assigned_by"/>
+                <field name="due_date"/>
+                <field name="lead_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View for custom.task -->
+    <record id="custom_task_view_search" model="ir.ui.view">
+        <field name="name">custom.task.search</field>
+        <field name="model">custom.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="activity_type_id"/>
+                <field name="assigned_to"/>
+                <field name="due_date"/>
+                <field name="lead_id"/>
+                <field name="state"/>
+
+                <filter string="None" name="none" domain="[('state', '=', 'none')]"/>
+                <filter string="New" name="new" domain="[('state', '=', 'new')]"/>
+                <filter string="On Progress" name="progress" domain="[('state', '=', 'progress')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Cancel" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Assigned To" name="group_by_assigned_to" context="{'group_by': 'assigned_to'}"/>
+                    <filter string="Opportunity" name="group_by_lead" context="{'group_by': 'lead_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for custom.task -->
+    <record id="action_custom_task" model="ir.actions.act_window">
+        <field name="name">Tasks</field>
+        <field name="res_model">custom.task</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="custom_task_view_search"/>
+        <field name="context">{'search_default_my_tasks': 1}</field>
+    </record>
+
+    <!-- Action for custom.task.wizard -->
+    <record id="action_custom_assigned_person" model="ir.actions.act_window">
+        <field name="name">My Assigned Tasks</field>
+        <field name="res_model">custom.task</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- Top-level Menu and Submenu -->
+    <menuitem id="menu_custom_task_root" name="Tasks" sequence="10"/>
+    <menuitem id="menu_custom_task" name="Tasks" parent="menu_custom_task_root" action="action_custom_task"
+              sequence="10"/>
+    <menuitem id="menu_assigned_person" name="My Assigned Tasks" parent="menu_custom_task_root"
+              action="action_custom_assigned_person" sequence="20"/>
+</odoo>

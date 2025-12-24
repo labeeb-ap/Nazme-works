@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form View -->
+    <record id="view_customer_wizard_form" model="ir.ui.view">
+        <field name="name">customer.wizard.form</field>
+        <field name="model">customer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Customer Delivery">
+                <group>
+                    <group>
+                        <field name="customer" readonly="1"/>
+                        <field name="sale_order_no" readonly="1"/>
+                        <field name="picked_customer_name" readonly="0"  attrs="{
+           'invisible': ['|',
+               ('is_courier', '=', True),
+               ('is_direct_courier', '=', True)
+           ]
+       }"/>
+                        <field name="delivery_date" readonly="0"/>
+                        <field name="is_courier" readonly="0" invisible="1"/>
+                        <field name="is_direct_courier" readonly="0" invisible="1"/>
+                        <field name="is_direct_customer" readonly="0" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="assigned_agent"
+                               readonly="1"
+                              attrs="{
+           'invisible': ['|',
+               ('is_courier', '=', True),
+               ('is_direct_courier', '=', True)
+           ]
+       }"/>
+
+                         <field name="courier_partner" readonly="1"
+       attrs="{
+           'invisible': ['&amp;',
+               ('is_courier', '=', False),
+               ('is_direct_courier', '=', False)
+           ]
+       }"/>
+                        <field name="signature_delivery" widget="signature" attrs="{'invisible': ['|',('is_courier', '=', True),('is_direct_courier', '=', True)]}"/>
+                    </group>
+
+
+                </group>
+
+                <separator string="Product Details"/>
+
+                <field name="product_line_ids">
+                    <tree editable="bottom" create="false">
+                        <field name="product_id" readonly="1"/>
+                        <field name="image_128" widget="image" readonly="1"/>
+                        <field name="required_qty" readonly="1"/>
+                        <field name="delivering_qty" />
+                        <field name="delivered_qty" readonly="1"/>
+                        <!--                        <field name="box_count" invisible="1"/>-->
+                        <field name="product_status" readonly="1"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button name="action_confirm_delivery"
+                            string="Confirm Delivery"
+                            type="object"
+                            class="btn-primary"/>
+
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action (Optional if you open via button) -->
+    <record id="action_customer_wizard" model="ir.actions.act_window">
+        <field name="name">Customer Delivery Wizard</field>
+        <field name="res_model">customer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_customer_wizard_form"/>
+    </record>
+
+</odoo>

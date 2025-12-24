@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_asset_location_management" model="ir.actions.act_window">
+            <field name="name">Assigning Location</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">asset.location</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+        <record model="ir.ui.view" id="view_tree_asset_location">
+            <field name="name">asset.location.tree</field>
+            <field name="model">asset.location</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

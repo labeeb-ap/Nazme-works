@@ -1,0 +1,25 @@
+<odoo>
+    <data>
+        <template id="configure_optional_products_inherit" inherit_id="sale_product_configurator.configure_optional_products">
+            <xpath expr="//table/thead/tr/th[2]" position="after">
+                <th class="text-center td-qty"><span class='label'>Onhand Quantity</span></th>
+            </xpath>
+            <xpath expr="//table/tbody/tr/td[2]" position="after">
+                <td>
+                    <strong style="text-align:center;">
+                        <div class="onhand_quantity"/>
+                    </strong>
+                </td>
+            </xpath>
+        </template>
+        <template id="optional_product_items_inherit" inherit_id="sale_product_configurator.optional_product_items">
+            <xpath expr="//td[@class='td-product_name']" position="after">
+                <td>
+                    <strong style="text-align: center;">
+                        <div class="onhand_quantity"/>
+                    </strong>
+                </td>
+            </xpath>
+        </template>
+    </data>
+</odoo>

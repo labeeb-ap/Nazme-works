@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_sale_form_inherit" model="ir.ui.view">
+        <field name="name">sale_product_inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="om_boolean" invisible="1"/>
+            </xpath>
+
+
+            <!--            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="before">-->
+            <!--                <field name="branding_id"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='order_line']/tree//field[@name='tax_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom']" position="attributes">
+                <attribute name="optional">hide</attribute>
+
+            </xpath>
+
+            <!--            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="before">-->
+            <!--                <field name="branding_amount" invisible="1"/>-->
+            <!--            </xpath>-->
+
+            <!--            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="before">-->
+            <!--                <field name="brand_position_id"/>-->
+            <!--            </xpath>-->
+
+            <!--            <xpath expr="//field[@name='order_line']/tree//field[@name='product_uom_qty']" position="before">-->
+            <!--                <field name="brand_position_amount" invisible="1"/>-->
+            <!--            </xpath>-->
+
+
+            <xpath expr="//field[@name='order_line']/tree//field[@name='price_subtotal']" position="attributes">
+                <attribute name="attrs">{'column_invisible': [('parent.om_boolean', '!=', False)]}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="attributes">
+                <attribute name="attrs">{'column_invisible': [('parent.om_boolean', '!=', False)]}</attribute>
+
+            </xpath>
+
+            <xpath expr="//group[contains(@class, 'oe_subtotal_footer oe_right')]" position="attributes">
+                <attribute name="attrs">{'invisible': [('om_boolean', '!=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//form/group/group/div[@name='ordered_qty']//field[1]"
+                   position="attributes">
+                <attribute name="optional">hide</attribute>
+
+            </xpath>
+            <xpath expr="//field[@name='order_line']//form/group/group/div[@name='ordered_qty']//field[2]"
+                   position="attributes">
+                <attribute name="optional">hide</attribute>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

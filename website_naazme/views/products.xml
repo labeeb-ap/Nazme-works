@@ -1,0 +1,9 @@
+<?xml version="1.0"  encoding="utf-8"?>
+<odoo>
+    <template id="add_wow_class_to_tr" inherit_id="website_sale.products" name="Add WOW class to product grid rows">
+        <xpath expr="//div[@id='products_grid']//tr[@t-foreach='bins']" position="attributes">
+            <attribute name="class">wow slideInUp</attribute>
+        </xpath>
+    </template>
+
+</odoo>

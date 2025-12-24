@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_agency_registration_tree" model="ir.ui.view">
+        <field name="name">Agency Tree View</field>
+        <field name="model">agency.registration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="company_name"/>
+                <field name="email"/>
+                <field name="contact_number"/>
+                <field name="company_address"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_agency_registration_form" model="ir.ui.view">
+        <field name="name">agency.registration.form</field>
+        <field name="model">agency.registration</field>
+        <field name="arch" type="xml">
+            <form string="agency Registration">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_name"/>
+                        <field name="email"/>
+                        <field name="contact_number"/>
+                        <field name="company_address"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_agency_registration_create_user" model="ir.actions.server">
+        <field name="name">Create User</field>
+        <field name="model_id" ref="model_agency_registration"/>
+        <field name="binding_model_id" ref="model_agency_registration"/>
+        <field name="binding_view_types">form</field>
+        <field name="groups_id" eval="[(4, ref('base.group_erp_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_create_user()
+        </field>
+    </record>
+
+    <record id="action_agency_registration" model="ir.actions.act_window">
+        <field name="name">Agency Registration</field>
+        <field name="res_model">agency.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="menu_agency_registration"
+              name="Agency"
+              action="action_agency_registration"
+              groups="naazme_access.nazme_agency_user_administrator"
+              sequence="20"/>
+
+
+</odoo>

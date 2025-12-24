@@ -1,0 +1,256 @@
+<odoo>
+    <template id="report_assets_assignment">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!--                    <style>-->
+                    <!--                        .page {-->
+                    <!--                        font-family: Arial, sans-serif;-->
+                    <!--                        color: #2A4066;-->
+                    <!--                        padding: 10px;-->
+                    <!--                        width: 210mm;-->
+                    <!--                        margin: 0 auto;-->
+                    <!--                        }-->
+                    <!--                        @font-face {-->
+                    <!--                        font-family: 'Montserrat';-->
+                    <!--                        src: url('/assets_management/static/src/fonts/Montserrat-Regular.ttf') format('truetype');-->
+                    <!--                        font-weight: 400;-->
+                    <!--                        }-->
+                    <!--                        @font-face {-->
+                    <!--                        font-family: 'Montserrat';-->
+                    <!--                        src: url('/assets_management/static/src/fonts/Montserrat-Bold.ttf') format('truetype');-->
+                    <!--                        font-weight: 700;-->
+                    <!--                        }-->
+                    <!--                        .address-block {-->
+                    <!--                        display: flex;-->
+                    <!--                        justify-content: space-between;-->
+                    <!--                        margin-bottom: 30px;-->
+                    <!--                        }-->
+                    <!--                        .address-block p {-->
+                    <!--                        margin: 0;-->
+                    <!--                        font-size: 12px;-->
+                    <!--                        }-->
+                    <!--                        .asset-num {-->
+                    <!--                        color: #F4A261;-->
+                    <!--                        font-size: 20px;-->
+                    <!--                        text-align: left;-->
+                    <!--                        padding: 5px 0;-->
+                    <!--                        font-weight:bold;-->
+                    <!--                        margin-bottom: 20px;-->
+                    <!--                        font-family: 'Montserrat', sans-serif;-->
+                    <!--                        }-->
+                    <!--                        .details-col {-->
+                    <!--                        width: 48%;-->
+                    <!--                        font-size: 12px;-->
+                    <!--                        }-->
+                    <!--                        .details-col p {-->
+                    <!--                        margin: 0;-->
+                    <!--                        }-->
+                    <!--                        .details-col p strong {-->
+                    <!--                        display: inline-block;-->
+                    <!--                        width: 120px;-->
+                    <!--                        text-align: right;-->
+                    <!--                        margin-right: 5px;-->
+                    <!--                        }-->
+                    <!--                        h4 {-->
+                    <!--                        color: #2A4066;-->
+                    <!--                        font-size: 20px;-->
+                    <!--                        margin: 5px 0;-->
+                    <!--                        font-family: 'Montserrat', sans-serif;-->
+                    <!--                        text-decoration: underline;-->
+                    <!--                        font-weight: 700;-->
+                    <!--                        display: inline-block;-->
+                    <!--                        padding-bottom: 2px;-->
+                    <!--                        }-->
+                    <!--                        .table {-->
+                    <!--                        border-collapse: collapse;-->
+                    <!--                        width: 100%;-->
+                    <!--                        background-color: #FFFFFF;-->
+                    <!--                        margin-top: 5px;-->
+                    <!--                        }-->
+                    <!--                        .table th, .table td {-->
+                    <!--                        border: 1px solid #E5E7EB;-->
+                    <!--                        padding: 12px;-->
+                    <!--                        text-align: left;-->
+                    <!--                        vertical-align:middle;-->
+                    <!--                        }-->
+                    <!--                        .table th {-->
+                    <!--                        background-color: #F4A261;-->
+                    <!--                        color: #FFFFFF;-->
+                    <!--                        font-weight: bold;-->
+                    <!--                        vertical-align:middle;-->
+                    <!--                        }-->
+                    <!--                        .table td {-->
+                    <!--                        vertical-align: middle;-->
+                    <!--                        }-->
+                    <!--                        br {-->
+                    <!--                        display: block;-->
+                    <!--                        margin: 10px 0;-->
+                    <!--                        }-->
+                    <!--                    </style>-->
+
+                    <div class="address-block">
+                        <div>
+                            <t t-if="docs.name">
+                                <p>
+                                    <t t-if="docs.name.name">
+                                        <t t-esc="docs.name.name"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="docs.name.street">
+                                        <t t-esc="docs.name.street"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="docs.name.street2">
+                                        <t t-esc="docs.name.street2"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="docs.name.city">
+                                        <t t-esc="docs.name.city"/>
+                                        <t t-if="docs.name.state_id">,
+                                            <t t-esc="docs.name.state_id.name"/>
+                                        </t>
+                                        <br/>
+                                    </t>
+                                    <t t-if="docs.name.zip">
+                                        <t t-esc="docs.name.zip"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="docs.name.country_id">
+                                        <t t-esc="docs.name.country_id.name"/>
+                                    </t>
+                                </p>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!--                    <t t-if="docs.seq">-->
+                    <!--                        <div class="asset-num">-->
+                    <!--                            <t t-esc="docs.seq"/>-->
+                    <!--                        </div>-->
+                    <!--                    </t>-->
+
+                    <div class="oe_structure"/>
+
+                    <h2 class="mt-4">
+                        <span>Assets #</span>
+                        <span t-field="docs.seq"/>
+                    </h2>
+
+                    <div class="row mt-4 mb-4" id="salaesperson">
+                        <div t-if="docs.user_id" class="col-auto col-3 mw-100 mb-2"
+                             name="salaesperson">
+                            <strong>Salesperson:</strong>
+                            <p class="m-0" t-field="docs.user_id.name"/>
+                        </div>
+                        <div t-if="docs.assigned_date" class="col-auto col-3 mw-100 mb-2" name="assigneddate">
+                            <strong >Assigned Date:</strong>
+                            <p class="m-0" t-field="docs.assigned_date" t-options='{"widget": "date"}'/>
+                        </div>
+                        <div t-if="docs.expected_return_date"
+                             class="col-auto col-3 mw-100 mb-2"
+                             name="expectedreturn_date">
+                            <strong>Expected Return:</strong>
+                            <p class="m-0" t-field="docs.expected_return_date"/>
+                        </div>
+                        <div t-if="docs.asset_manager" class="col-auto col-3 mw-100 mb-2">
+                            <strong>Asset Manager:</strong>
+                            <p class="m-0" t-field="docs.asset_manager.name"/>
+                        </div>
+                    </div>
+
+
+<!--                    <div style="font-size: 13px; margin-bottom: 10px;">-->
+
+<!--                        &lt;!&ndash; Label Row &ndash;&gt;-->
+<!--                        <div style="width: 100%; margin-bottom: 2px;">-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.user_id">-->
+<!--                                <strong>Salesperson</strong>-->
+<!--                            </div>-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.assigned_date">-->
+<!--                                <strong>Assigned Date</strong>-->
+<!--                            </div>-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.expected_return_date">-->
+<!--                                <strong>Expected Return</strong>-->
+<!--                            </div>-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.asset_manager">-->
+<!--                                <strong>Asset Manager</strong>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        &lt;!&ndash; Value Row &ndash;&gt;-->
+<!--                        <div style="width: 100%;">-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.user_id">-->
+<!--                                <t t-esc="docs.user_id.name"/>-->
+<!--                            </div>-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.assigned_date">-->
+<!--                                <t t-esc="docs.assigned_date"/>-->
+<!--                            </div>-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.expected_return_date">-->
+<!--                                <t t-esc="docs.expected_return_date"/>-->
+<!--                            </div>-->
+<!--                            <div style="display: inline-block; width: 24%;" t-if="docs.asset_manager">-->
+<!--                                <t t-esc="docs.asset_manager.name"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                    </div>-->
+                    <br/>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Condition</th>
+                                <th>Assigned Date</th>
+                                <th>Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs.assignment_line_ids" t-as="line">
+                                <tr>
+                                    <td style="vertical-align: middle;">
+                                        <t t-esc="line.product_id.display_name"/>
+                                    </td>
+                                    <td style="vertical-align: middle;">
+                                        <t t-esc="line.quantity"/>
+                                    </td>
+                                    <td style="vertical-align: middle;">
+                                        <t t-esc="line.condition"/>
+                                    </td>
+                                    <td style="vertical-align: middle;">
+                                        <t t-esc="line.assigned_date"/>
+                                    </td>
+                                    <td style="vertical-align: middle;">
+                                        <t t-esc="line.comments"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <br/>
+                    <t t-if="docs.comments">
+                        <div style="margin-top: 10px; font-size: 13px; line-height: 1.5;">
+                            <p style="margin: 0 0 4px 0;font-size: 14px;">
+                                <strong>General Comments</strong>
+                            </p>
+                            <div style="
+                                      padding: 6px 10px;
+                                      border-left: 3px solid #999;
+                                      background-color: #f9f9f9;
+                                      white-space: pre-line;
+                                      word-wrap: break-word;
+                                      overflow-wrap: break-word;
+                                      max-width: 100%;
+                                    ">
+                                <t t-esc="docs.comments"/>
+                            </div>
+                        </div>
+                    </t>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

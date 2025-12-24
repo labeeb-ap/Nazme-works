@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Form View for Product Reservations -->
+
+    <record id="view_product_reservation_form" model="ir.ui.view">
+        <field name="name">product.reservation.form</field>
+        <field name="model">product.reservation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_reservation" type="object" class="btn btn-primary" string="Confirm"
+                            attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+                    <button name="set_to_draft" type="object" class="btn btn-primary" string="Set To Draft"  attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <button name="cancel_reservation" type="object" class="btn btn-primary" string="Cancel"
+                            attrs="{'invisible': [('state', '=', 'cancel')]}"/>
+                    <button name="newquotation_from_reserved" type="object" class="btn btn-primary"
+                            string="New Quotation" attrs="{'invisible': [('state', 'not in', ['confirmed'])]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="view_sale_orders" class="oe_stat_button" icon="fa-pencil-square-o"
+                                type="object" help="View sale order">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_text">Quotation</span>
+                            </div>
+                        </button>
+
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="reservation_date"/>
+                            <field name="expiration_date"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Tree View for Product Reservations -->
+    <record id="view_product_reservation_tree" model="ir.ui.view">
+        <field name="name">product.reservation.tree</field>
+        <field name="model">product.reservation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="reservation_date"/>
+                <field name="expiration_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- Action for Product Reservations -->
+    <record id="action_product_reservation" model="ir.actions.act_window">
+        <field name="name">Product Reservations</field>
+        <field name="res_model">product.reservation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Item under Inventory > Products -->
+    <menuitem id="menu_product_reservation" name="Product Reservations"
+              parent="stock.menu_stock_inventory_control"
+              action="action_product_reservation"
+              sequence="5"
+    />
+</odoo>

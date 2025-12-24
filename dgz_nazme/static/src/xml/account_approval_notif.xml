@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="AccountantApprovalSystrayDropdown">
+        <div class="SystrayMenuContainer">
+            <div class="o_MessagingMenu dropdown">
+                <div class="o-dropdown dropdown o_debug_manager o-dropdown--no-caret">
+                    <a class="o_MessagingMenu_toggler dropdown-toggle o-no-caret o-dropdown--narrow" href="#"
+                       title="Systray Dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                        <i id="create_so" class="fa fa-cloud"/>
+                    </a>
+                </div>
+                <div id="systray_notif_accountant_approval" class="o_MessagingMenu_dropdownMenu o-dropdown-menu"
+                     style="display: none;">
+                    <div class="container" style="padding-top: 4%;">
+                        <div class="accountant_systray_notification"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="AccountantApprovalSystrayDetails">
+        <div class="container">
+            <strong>Sale Orders (Done State)</strong>
+            <ul class="done-sale-orders">
+                <t t-foreach="sale_orders" t-as="order">
+                    <li>
+                        <t t-esc="order.name"/>
+                        -
+                        <t t-esc="order.partner_id[1]"/>
+                    </li>
+                </t>
+            </ul>
+        </div>
+    </t>
+</templates>

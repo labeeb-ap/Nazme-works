@@ -1,0 +1,83 @@
+<?xml version="1.0"  encoding="utf-8"?>
+<odoo>
+    <template id="cart_summary_custom" inherit_id="website_sale.short_cart_summary">
+        <xpath expr="//div[@class='card js_cart_summary']" position="replace">
+            <div class="col-12">
+                <div class="chk-ot-C">
+                    <div class="promo">
+                        <t t-call="website_sale.total">
+                            <t t-set="no_rowspan" t-value="1"/>
+                        </t>
+                        <button class="chk-out" t-attf-onclick="window.location.href='{{redirect_url}}'">Check out
+                        </button>
+                    </div>
+                </div>
+                <div class="hlp">
+                    <h4>Need Help</h4>
+                    <ul>
+                        <li>
+                            <a href="#">Shipping</a>
+                        </li>
+                        <li>
+                            <a href="#">Return &amp; Exchange</a>
+                        </li>
+                        <li>
+                            <a href="#">Contact us</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="crd-s">
+                    <h3>accepted payment methods</h3>
+                    <div class="crd-img">
+                        <img src="/website_naazme/static/images/card.jpg"/>
+                    </div>
+                </div>
+            </div>
+            <div></div>
+        </xpath>
+
+
+    </template>
+    <template id="custom_reduction_code" inherit_id="website_sale.total" name="Custom Promo Code">
+        <xpath expr="//div[@id='cart_total']//table/tr[last()]" position="replace">
+        </xpath>
+        <xpath expr="//div[@id='cart_total']//table/tr[1]" position="replace">
+            <tr t-if="not hide_promotions">
+                <td colspan="3" class="text-center text-xl-end border-0">
+                    <t t-set='force_coupon'
+                       t-value="website_sale_order.pricelist_id.code or request.params.get('code_not_available')"/>
+                    <div class="coupon_form">
+                        <t t-call="website_sale.coupon_form"/>
+                    </div>
+                </td>
+            </tr>
+        </xpath>
+    </template>
+    <template id='custom_coupon_form' inherit_id='website_sale.coupon_form' name='Custom Coupon Form'>
+        <xpath expr="//form" position="replace">
+            <form t-att-action="'/shop/pricelist%s' % (redirect and '?r=' + redirect or '')" method="post"
+                  name="coupon_code">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"
+                       t-nocache="The csrf token must always be up to date."/>
+                <h4 style="text-align: left;">Enter Promo Code</h4>
+                <div class="prm-inputC">
+                    <input name="promo" type="text"
+                           t-att-value="website_sale_order.pricelist_id.code or None"/>
+                    <button type="submit">
+                        <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </form>
+        </xpath>
+    </template>
+    <template id="custom_total" inherit_id="website_sale.total">
+        <xpath expr="//table[@class='table mb-0']" position="attributes">
+        <attribute name="style"> --bs-table-bg: #e5e5e5 !important;</attribute>
+        </xpath>
+    </template>
+    <template id="custom_cart_summary" inherit_id="website_sale.cart_summary" name="Custom Cart Summary">
+    <xpath expr="//td[@class='td-img text-center']" position="replace">
+    </xpath>
+</template>
+
+</odoo>

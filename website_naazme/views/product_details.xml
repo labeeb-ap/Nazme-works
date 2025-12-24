@@ -1,0 +1,656 @@
+<?xml version="1.0"  encoding="utf-8"?>
+<odoo>
+    <template id="hide_size_attribute_only" inherit_id="sale.variants" name="Hide Only Size Attribute">
+        <xpath expr="//li[@t-att-data-attribute_name='ptal.attribute_id.name']" position="attributes">
+            <attribute name="t-attf-class">
+                variant_attribute #{'d-none' if ptal.attribute_id.name == 'Size' else ''}
+            </attribute>
+        </xpath>
+    </template>
+
+
+    <template id="product_custom_custom" inherit_id="website_sale.product" customize_show="True" active="True"
+              name="custom dress" priority="21">
+
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="before">
+            <div id="color-container">
+                <div class="prd-dtl-2" style="padding-top: 20px;border-top: 1px solid #c9c9c9;margin-top: 15px;">
+                    <div class="row">
+                        <div class="col-lg-3 col-12" style="display: flex; align-items: center; gap: 8px;">
+                            <select id="product_color_select" name="product_color" class="variation">
+                                <t t-set="color_values"
+                                   t-value="product.product_variant_ids.mapped('product_template_attribute_value_ids').filtered(lambda a: a.attribute_id.name == 'Color')"/>
+                                <t t-foreach="color_values" t-as="color">
+                                    <option t-att-value="color.id"
+                                            t-att-data-html-color="color.html_color or '#000000'">
+                                        <t t-esc="color.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                            <div id="color_swatch"
+                                 style="width: 20px; height: 20px; border-radius: 4px; border: 1px solid #ccc;"></div>
+                        </div>
+
+
+                        <style>
+                            .css_quantity.input-group.d-inline-flex.me-2.mb-2.align-middle.input-group-lg {
+                            display: none !important;
+                            }
+
+                            .remove-color-btn {
+                            background-color: #e74c3c;
+                            color: white;
+                            border: none;
+                            padding: 5px 10px;
+                            border-radius: 4px;
+                            cursor: pointer;
+                            }
+
+                            .remove-color-btn:hover {
+                            background-color: #c0392b;
+                            }
+                            .qty-input {
+                            font-size: 16px;
+                            padding: 0px;
+                            text-align: center;
+                            border: none;
+                            -webkit-appearance: none;
+                            -moz-appearance: textfield;
+                            background: transparent;
+                            }
+                            .qty-input::-webkit-inner-spin-button,
+                            .qty-input::-webkit-outer-spin-button {
+                            -webkit-appearance: none;
+                            margin: 0;
+                            }
+                            .table-C td {
+                            padding: 8px;
+                            vertical-align: middle;
+                            }
+                            .table-C {
+                            font-size: 14px;
+                            }
+                            .p0 {
+                            padding: 0px;
+                            }
+                        </style>
+                        <style>
+                            #stock-row td {
+                            background-color: #fff5f5; /* Mild red for non-zero stock */
+                            color: #d9534f; /* Red text for visibility */
+                            font-weight: 500;
+                            }
+
+                            #stock-row td.zero-stock {
+                            background-color: #f0f0f0; /* Gray for zero stock */
+                            color: #6c757d; /* Muted text */
+                            }
+
+                            #quantity-row td input {
+                            text-align: center;
+                            }
+
+                            #quantity-row td.non-zero-qty {
+                            background-color: #fff5f5; /* Mild red for non-zero quantity */
+                            color: #d9534f; /* Red text for visibility */
+                            }
+
+                            #quantity-row td.zero-qty {
+                            background-color: #f0f0f0; /* Gray for zero quantity */
+                            color: #6c757d; /* Muted text */
+                            }
+
+                            .p0 {
+                            padding: 0 !important;
+                            }
+                        </style>
+
+                        <div class="col-lg-9 col-12">
+                            <div class="table-C">
+                                <table class="table table-bordered" id="size-table" t-att-data-product-id="product.id">
+                                    <thead>
+                                        <tr>
+                                            <th/>
+                                            <th scope="col">XS</th>
+                                            <th scope="col">S</th>
+                                            <th scope="col">M</th>
+                                            <th scope="col">L</th>
+                                            <th scope="col">XL</th>
+                                            <th scope="col">XXL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr id="quantity-row">
+                                            <td style="    font-size: 10px;background-color:#f0f0f0">
+                                                <strong>Enter Qty</strong>
+                                            </td>
+                                            <td class="p0">
+                                                <input type="number" min="0" class="form-control qty-input"
+                                                       data-size="XS" value="0"/>
+                                            </td>
+                                            <td class="p0">
+                                                <input type="number" min="0" class="form-control qty-input"
+                                                       data-size="S" value="0"/>
+                                            </td>
+                                            <td class="p0">
+                                                <input type="number" min="0" class="form-control qty-input"
+                                                       data-size="M" value="0"/>
+                                            </td>
+                                            <td class="p0">
+                                                <input type="number" min="0" class="form-control qty-input"
+                                                       data-size="L" value="0"/>
+                                            </td>
+                                            <td class="p0">
+                                                <input type="number" min="0" class="form-control qty-input"
+                                                       data-size="XL" value="0"/>
+                                            </td>
+                                            <td class="p0">
+                                                <input type="number" min="0" class="form-control qty-input"
+                                                       data-size="XXL" value="0"/>
+                                            </td>
+                                        </tr>
+                                        <tr id="stock-row" style="text-align: center;">
+                                            <td style="    font-size: 10px;background-color:#f0f0f0;color:#80d25f">
+                                                <strong>In Stock</strong>
+                                            </td>
+                                            <td id="stock-XS">0</td>
+                                            <td id="stock-S">0</td>
+                                            <td id="stock-M">0</td>
+                                            <td id="stock-L">0</td>
+                                            <td id="stock-XL">0</td>
+                                            <td id="stock-XXL">0</td>
+                                        </tr>
+                                    </tbody>
+                                    <script>
+                                        const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+                                        function applyColor(cell) {
+                                        const value = parseInt(cell.textContent.trim(), 10);
+                                        if (value > 0) {
+                                        cell.style.color = '#80d25f';
+                                        cell.style.backgroundColor = '#f0f0f0';
+                                        } else {
+                                        cell.style.color = '#d19393'; // red color for zero stock
+                                        cell.style.backgroundColor = '#fff5f5';
+                                        }
+                                        }
+
+                                        window.addEventListener('DOMContentLoaded', () => {
+                                        sizes.forEach(size => {
+                                        const cell = document.getElementById(`stock-${size}`);
+                                        if (cell) {
+                                        applyColor(cell); // initial
+
+                                        const observer = new MutationObserver(() => {
+                                        applyColor(cell); // update on change
+                                        });
+
+                                        observer.observe(cell, { childList: true });
+                                        }
+                                        });
+                                        });
+                                    </script>
+
+
+                                </table>
+                            </div>
+                            <a href="#" class="table-btn">View arrival &amp; price details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="add-btn" id="add-more-color">Add more colors +</a>
+
+            <div class="print-positon">
+                <div class="s_hr text-start pt32 pb32" data-snippet="s_hr" data-name="Separator">
+                    <hr class="w-100 mx-auto" style="border-top-width: 1px; border-top-style: solid;"/>
+                </div>
+                <h3>Add print position</h3>
+                <div class="row">
+                    <!-- FRONT -->
+                    <div class="col-20">
+                        <div class="print-pos-bxx">
+                            <h4>
+                                <b>FRONT</b>
+                                <br/>
+                                <span>270mm x 270mm</span>
+                            </h4>
+                            <div class="print-img">
+                                <img src="/website_naazme/static/images/print-img.jpg"/>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_front" id="front_embroidery"
+                                       value="embroidery-f"/>
+                                <label class="form-check-label" for="front_embroidery">Embroidery
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_front" id="front_screen"
+                                       value="screen_printing-f"/>
+                                <label class="form-check-label" for="front_screen">Screen printing
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_front" id="front_digital"
+                                       value="digital_transfer-f"/>
+                                <label class="form-check-label" for="front_digital">Digital transfer
+                                    <br/>
+                                    <span>Full colour</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- BACK -->
+                    <div class="col-20">
+                        <div class="print-pos-bxx">
+                            <h4>
+                                <b>BACK</b>
+                                <br/>
+                                <span>270mm x 270mm</span>
+                            </h4>
+                            <div class="print-img">
+                                <img src="/website_naazme/static/images/print-img2.jpg"/>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_back" id="back_embroidery"
+                                       value="embroidery-b"/>
+                                <label class="form-check-label" for="back_embroidery">Embroidery
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_back" id="back_screen"
+                                       value="screen_printing-b"/>
+                                <label class="form-check-label" for="back_screen">Screen printing
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_back" id="back_digital"
+                                       value="digital_transfer-b"/>
+                                <label class="form-check-label" for="back_digital">Digital transfer
+                                    <br/>
+                                    <span>Full colour</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CHEST -->
+                    <div class="col-20">
+                        <div class="print-pos-bxx">
+                            <h4>
+                                <b>CHEST</b>
+                                <br/>
+                                <span>270mm x 270mm</span>
+                            </h4>
+                            <div class="print-img">
+                                <img src="/website_naazme/static/images/print-img3.jpg"/>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_chest" id="chest_embroidery"
+                                       value="embroidery-c"/>
+                                <label class="form-check-label" for="chest_embroidery">Embroidery
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_chest" id="chest_screen"
+                                       value="screen_printing-c"/>
+                                <label class="form-check-label" for="chest_screen">Screen printing
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_chest" id="chest_digital"
+                                       value="digital_transfer-c"/>
+                                <label class="form-check-label" for="chest_digital">Digital transfer
+                                    <br/>
+                                    <span>Full colour</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ARM RIGHT -->
+                    <div class="col-20">
+                        <div class="print-pos-bxx">
+                            <h4>
+                                <b>ARM RIGHT</b>
+                                <br/>
+                                <span>270mm x 270mm</span>
+                            </h4>
+                            <div class="print-img">
+                                <img src="/website_naazme/static/images/print-img4.jpg"/>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_arm_right"
+                                       id="arm_right_embroidery" value="embroidery-ar"/>
+                                <label class="form-check-label" for="arm_right_embroidery">Embroidery
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_arm_right"
+                                       id="arm_right_screen" value="screen_printing-ar"/>
+                                <label class="form-check-label" for="arm_right_screen">Screen printing
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_arm_right"
+                                       id="arm_right_digital" value="digital_transfer-ar"/>
+                                <label class="form-check-label" for="arm_right_digital">Digital transfer
+                                    <br/>
+                                    <span>Full colour</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ARM LEFT -->
+                    <div class="col-20">
+                        <div class="print-pos-bxx">
+                            <h4>
+                                <b>ARM LEFT</b>
+                                <br/>
+                                <span>270mm x 270mm</span>
+                            </h4>
+                            <div class="print-img">
+                                <img src="/website_naazme/static/images/print-img5.jpg"/>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_arm_left"
+                                       id="arm_left_embroidery" value="embroidery-al"/>
+                                <label class="form-check-label" for="arm_left_embroidery">Embroidery
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_arm_left" id="arm_left_screen"
+                                       value="screen_printing-al"/>
+                                <label class="form-check-label" for="arm_left_screen">Screen printing
+                                    <br/>
+                                    <span>Max colours: 8</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="print_arm_left" id="arm_left_digital"
+                                       value="digital_transfer-al"/>
+                                <label class="form-check-label" for="arm_left_digital">Digital transfer
+                                    <br/>
+                                    <span>Full colour</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <button type="button" id="addToCartUnbranded" class="rd-bg">
+                            <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                            Add to cart Unbranded
+                        </button>
+                        <button type="button" id="customAddToCart">
+                            <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                            Add to cart Branded
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="replace">
+        </xpath>
+
+        <xpath expr="//div[@id='oe_structure_website_sale_recommended_products']" position="before">
+            <h2>
+                <span style="margin-left:100px;">RELATED PRODUCTS</span>
+            </h2>
+        </xpath>
+        <xpath expr="//div[@id='product_full_description']" position="before">
+
+            <div class="pro-info" bis_skin_checked="1">
+                <div class="container" bis_skin_checked="1">
+                    <div class="row" bis_skin_checked="1">
+                        <div class="col-lg-5 col-12" bis_skin_checked="1">
+                            <h2>
+                                product info
+                            </h2>
+                            <div class="pro-inf-txt" bis_skin_checked="1">
+                                <p>SOL'S PULSE UNISEX POLO, unisex polo shirt, 100% ringspun combed cotton, new fit, rib
+                                    collar, neckband, reinforced button placket, short sleeves, tone-on-tone 2-button
+                                    placket, straight hem, cut and sewn, spare button on inner side seam. For size
+                                    information, please refer to the size chart in the product documentation.
+                                </p>
+                            </div>
+                            <h3>Documentation &amp; certificates</h3>
+                            <ul>
+                                <li>
+                                    <a href="">
+                                        <i class="fa fa-download" aria-hidden="true"></i>
+                                        Download High Res
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="">
+                                        <i class="fa fa-download" aria-hidden="true"></i>
+                                        Download Low Res
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="">
+                                        <i class="fa fa-download" aria-hidden="true"></i>
+                                        Download all images as a zip file
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        Show Print Template
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-7 col-12" bis_skin_checked="1">
+                            <div class="row" bis_skin_checked="1">
+                                <div class="col-lg-6 col-12" bis_skin_checked="1">
+                                    <h2>Details</h2>
+                                    <h3>Dimensions</h3>
+                                    <ul>
+                                        <li>
+                                            <label>Dimensions</label>
+                                            <span>60X40X32 CM</span>
+                                        </li>
+                                        <li>
+                                            <label>Volume:</label>
+                                            <span>0.001 cdm3</span>
+                                        </li>
+                                        <li>
+                                            <label>Gross Weight:</label>
+                                            <span>0.476 kg</span>
+                                        </li>
+                                        <li>
+                                            <label>Net Weight:</label>
+                                            <span>0.476 kg</span>
+                                        </li>
+                                    </ul>
+                                    <h3>Packaging</h3>
+                                    <ul>
+                                        <li>
+                                            <label>Carton Height:</label>
+                                            <span>0.32 m</span>
+                                        </li>
+                                        <li>
+                                            <label>Carton Width:</label>
+                                            <span>0.4 m</span>
+                                        </li>
+                                        <li>
+                                            <label>Carton Length:</label>
+                                            <span>0.6 m</span>
+                                        </li>
+                                        <li>
+                                            <label>Carton Volume:</label>
+                                            <span>0.077 m3</span>
+                                        </li>
+                                        <li>
+                                            <label>Carton Gross Weight:</label>
+                                            <span>23.8 kg</span>
+                                        </li>
+                                        <li>
+                                            <label>Carton Quantity:</label>
+                                            <span>50 pieces</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-6 col-12" bis_skin_checked="1">
+                                    <h3>General</h3>
+                                    <h4>Main material:</h4>
+                                    <ul>
+                                        <li>
+                                            <label>Commodity Code:</label>
+                                            <span>105 1000</span>
+                                        </li>
+                                        <li>
+                                            <label>Country of Origin::</label>
+                                            <span>BD</span>
+                                        </li>
+                                        <li>
+                                            <label>EAN::</label>
+                                            <span>3609371673928</span>
+                                        </li>
+                                        <li>
+                                            <label>PMS Colour::</label>
+                                            <span>9224 C</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            <!--            <script>-->
+            <!--                $(document).ready(function () {-->
+            <!--                // Function to fetch stock data from Odoo-->
+            <!--                function fetchStockData(productId) {-->
+            <!--                console.log('Fetching stock for product ID:', productId);-->
+            <!--                $.ajax({-->
+            <!--                url: '/get_product_stock',-->
+            <!--                method: 'POST',-->
+            <!--                data: JSON.stringify({ product_id: productId }),-->
+            <!--                contentType: 'application/json',-->
+            <!--                success: function (response) {-->
+            <!--                console.log('Stock data received:', response);-->
+            <!--                if (response.result) {-->
+            <!--                updateStockRow(response.result); // Access the 'result' field-->
+            <!--                } else {-->
+            <!--                console.error('No result field in response:', response);-->
+            <!--                }-->
+            <!--                },-->
+            <!--                error: function (xhr, status, error) {-->
+            <!--                console.error('Error fetching stock:', status, error);-->
+            <!--                }-->
+            <!--                });-->
+            <!--                }-->
+
+            <!--                // Function to update stock row-->
+            <!--                function updateStockRow(stockData) {-->
+            <!--                console.log('Updating stock row with:', stockData);-->
+            <!--                const sizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];-->
+            <!--                sizes.forEach(size => {-->
+            <!--                const element = $(`#stock-${size}`);-->
+            <!--                if (element.length) {-->
+            <!--                const stockValue = stockData[size] !== undefined ? stockData[size] : 0;-->
+            <!--                console.log(`Updating ${size} with value ${stockValue}`);-->
+            <!--                element.text(stockValue);-->
+            <!--                } else {-->
+            <!--                console.error(`Element #stock-${size} not found in DOM`);-->
+            <!--                }-->
+            <!--                });-->
+            <!--                }-->
+
+            <!--                // Validate quantity input against stock-->
+            <!--                $('.qty-input').on('change', function () {-->
+            <!--                var size = $(this).data('size');-->
+            <!--                var qty = parseInt($(this).val()) || 0;-->
+            <!--                var stock = parseInt($(`#stock-${size}`).text()) || 0;-->
+            <!--                if (qty > stock) {-->
+            <!--                alert(`Quantity for size ${size} cannot exceed available stock (${stock}).`);-->
+            <!--                $(this).val(stock);-->
+            <!--                }-->
+            <!--                });-->
+
+            <!--                // Fetch stock data for product ID 123 (replace with actual product ID)-->
+            <!--                fetchStockData(123);-->
+            <!--                });-->
+            <!--            </script>-->
+            <script>
+                document.getElementById('add-more-color').addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Get the first color block
+                const originalBlock = document.querySelector('.prd-dtl-2');
+
+                // Clone it
+                const newBlock = originalBlock.cloneNode(true);
+
+                // Reset quantity inputs
+                newBlock.querySelectorAll('input.qty-input').forEach(input => {
+                input.value = 0;
+                });
+
+                // Reset color selection
+                const colorSelect = newBlock.querySelector('select.variation');
+                if (colorSelect) {
+                colorSelect.selectedIndex = 0;
+                }
+
+                // Add remove button if not already present
+                let removeBtn = document.createElement('button');
+                removeBtn.textContent = 'Remove';
+                removeBtn.className = 'remove-color-btn';
+                removeBtn.type = 'button';
+                removeBtn.style.marginLeft = '10px';
+                removeBtn.onclick = function () {
+                newBlock.remove();
+                };
+
+                // Append the button (add it once per cloned block)
+                if (!newBlock.querySelector('.remove-color-btn')) {
+                newBlock.appendChild(removeBtn);
+                }
+
+                // Append to container
+                document.getElementById('color-container').appendChild(newBlock);
+                });
+            </script>
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', function () {
+                const select = document.getElementById('product_color_select');
+                const swatch = document.getElementById('color_swatch');
+
+                function updateSwatch() {
+                const selectedOption = select.options[select.selectedIndex];
+                const colorCode = selectedOption.getAttribute('data-html-color') || '#000000';
+                swatch.style.backgroundColor = colorCode;
+                }
+
+                select.addEventListener('change', updateSwatch);
+
+                // Initialize on load
+                updateSwatch();
+                });
+            </script>
+
+        </xpath>
+    </template>
+</odoo>

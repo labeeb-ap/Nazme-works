@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_target,access_crm_target,model_crm_target,,1,1,1,1
+

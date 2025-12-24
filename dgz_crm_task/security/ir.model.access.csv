@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+dgz_crm_task.access_custom_task,access_custom_task,dgz_crm_task.model_custom_task,base.group_user,1,1,1,1
+dgz_crm_task.access_custom_task_wizard,access_custom_task_wizard,dgz_crm_task.model_custom_task_wizard,base.group_user,1,1,1,1

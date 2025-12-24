@@ -1,0 +1,27 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+dgz_nazme.access_product_status,access_product_status,dgz_nazme.model_product_status,base.group_user,1,1,1,1
+access_product_bundle_line,access_product_bundle_line,model_product_bundle_line,,1,1,1,1
+access_create_rfq_wizard,access_create_rfq_wizard,model_create_rfq_wizard,,1,1,1,1
+access_create_rfq_wizard_line,access_create_rfq_wizard_line,model_create_rfq_wizard_line,,1,1,1,1
+access_invoice_advance_payment,access_invoice_advance_payment,model_invoice_advance_payment,,1,1,1,1
+access_sale_expenses,access_sale_expenses,model_sale_expenses,,1,1,1,1
+access_art_attach_partner,access_art_attach_partner,model_art_attach_partner,,1,1,1,1
+access_expense_provider,access_expense_provider,model_expense_provider,,1,1,1,1
+access_schedule_delivery_wizard,access_schedule_delivery_wizard,model_schedule_delivery_wizard,,1,1,1,1
+access_schedule_delivery_wizard_line,access_schedule_delivery_wizard_line,model_schedule_delivery_wizard_line,,1,1,1,1
+access_sale_checklist,access_sale_checklist,model_sale_checklist,,1,1,1,1
+access_partner_finance_person,access_partner_finance_person,model_partner_finance_person,,1,1,1,1
+access_partner_order_person,access_partner_order_person,model_partner_order_person,,1,1,1,1
+access_sale_payment_mode_user,sale.payment.mode.user,model_sale_payment_mode,,1,1,1,1
+access_courier_agent,access_courier_agent,model_courier_agent,,1,1,1,1
+
+access_delivery_wizard,access_delivery_wizard,model_delivery_wizard,,1,1,1,1
+access_delivery_wizard_line,access_delivery_wizard_line,model_delivery_wizard_line,,1,1,1,1
+dgz_nazme.access_customer_wizard,access_customer_wizard,dgz_nazme.model_customer_wizard,base.group_user,1,1,1,1
+dgz_nazme.access_customer_wizard_line,access_customer_wizard_line,dgz_nazme.model_customer_wizard_line,base.group_user,1,1,1,1
+dgz_nazme.access_customer_delivery_history,access_customer_delivery_history,dgz_nazme.model_customer_delivery_history,base.group_user,1,1,1,1
+dgz_nazme.access_customer_delivery_history_line,access_customer_delivery_history_line,dgz_nazme.model_customer_delivery_history_line,base.group_user,1,1,1,1
+dgz_nazme.access_sale_order_cancel,access_sale_order_cancel,dgz_nazme.model_sale_order_cancel,base.group_user,1,1,1,1
+access_commission_details_user,commission.details user,model_commission_details,base.group_user,1,1,1,1
+
+

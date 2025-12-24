@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_collection_details,access_collection_details,model_collection_details,,1,1,1,1
+access_collection_product_line,access_collection_product_line,model_collection_product_line,,1,1,1,1
+access_art_print,access_art_print,model_art_print,,1,1,1,1
+access_art_move,access_art_move,model_art_move,,1,1,1,1
+access_stock_picking_qc_wizard,access_stock_picking_qc_wizard,model_stock_picking_qc_wizard,,1,1,1,1
+access_art_create_wizard,access_art_create_wizard,model_art_create_wizard,,1,1,1,1
+access_art_create_wizard_line,access_art_create_wizard_line,model_art_create_wizard_line,,1,1,1,1
+access_collection_check,access_collection_check,model_collection_check,,1,1,1,1
+access_qc_check_stock,access_qc_check_stock,model_qc_check_stock,,1,1,1,1
+access_vendor_collection_location,access_vendor_collection_location,model_vendor_collection_location,,1,1,1,1
+

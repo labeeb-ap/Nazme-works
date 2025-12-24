@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_expenses_inherit" model="ir.ui.view">
+        <field name="name">hr.expense.form.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[2]/field[@name='company_id']" position="after">
+                <field name="origin"/>
+                <field name="employee_department_id"/>
+                <field name="provider_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="expenses_provider_form" model="ir.ui.view">
+        <field name="name">expenses.provider.form</field>
+        <field name="model">expense.provider</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="provider_address"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="expenses_provider_tree" model="ir.ui.view">
+        <field name="name">expenses.provider.tree</field>
+        <field name="model">expense.provider</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="provider_address"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_groupby_expenses_inherit" model="ir.ui.view">
+        <field name="name">groupby.expenses.origin</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="company" position="after">
+                <filter string="Department" name="department" domain="[]" context="{'group_by': 'employee_department_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="expenses_provider_action" model="ir.actions.act_window">
+        <field name="name">Expense Provider</field>
+        <field name="res_model">expense.provider</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_expense_providers"
+              name="Expenses providers"
+              action="expenses_provider_action"
+              parent="hr_expense.menu_hr_expense_configuration"
+              sequence="20"/>
+</odoo>

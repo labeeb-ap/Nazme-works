@@ -1,0 +1,164 @@
+<odoo>
+
+    <template id="blog-dtl" name="BLOG DETAIL">
+        <t t-call="website.layout">
+
+            <div class="inner-pages">
+                <div class="inner-banner">
+                    <img src="website_naazme/static/images/blog-dtl-banner.jpg"/>
+                    <div class="banner-title">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h1>Blog
+                                        <br/>
+                                        <span>Online Article</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner-cnt about-page blog-dtl-page">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="page-title">
+                                    <h2>Euroblair
+                                        <br/>
+                                        <span>Blog articles</span>
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-8 col-12">
+                                <div class="blog-dtl-img">
+                                    <img src="website_naazme/static/images/blog.jpg"/>
+                                </div>
+                                <h3>get ready for ramadan - fitness tips to maintain your workout routine</h3>
+                                <div class="blogo-dtl-txt">
+                                    <p>All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks
+                                        as necessary, making this the first true generator on the Internet. It uses a
+                                        dictionary of over 200 Latin words, combined with a handful of model sentence
+                                        structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem
+                                        Ipsum is therefore always free from repetition, injected humour, or
+                                        non-characteristic words etc.It is a long established fact that a reader will be
+                                        distracted by the readable content of a page when looking at its layout. The
+                                        point of using Lorem Ipsum is that it has a more-or-less normal distribution of
+                                        letters,
+                                    </p>
+                                    <p>as opposed to using 'Content here, content here', making it look like readable
+                                        English. Many desktop publishing packages and web page editors now use Lorem
+                                        Ipsum as their default model text, and a search for 'lorem ipsum' will uncover
+                                        many web sites still in their infancy. Various versions have evolved over the
+                                        years, sometimes by accident, sometimes on purpose.Since our inception, we have
+                                        been dedicated to creating high-quality, stylish, and comfortable dresses for
+                                        women of
+                                    </p>
+                                    <p>all shapes, sizes, tastes. Our commitment to excellence and passion for fashion
+                                        has made us one of the most trusted and innovative manufacturers in the
+                                        industry.Many desktop publishing packages and web page editors now use Lorem
+                                        Ipsum as their default model text, and a search for 'lorem ipsum' will uncover
+                                        many web sites still in their infancy. Various versions have evolved over the
+                                        years, sometimes by accident, sometimes on purpose.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-12">
+                                <div class="blog-right-bx">
+                                    <div class="blog-search-bx">
+                                        <input type="text"/>
+                                        <button>
+                                            <i class="fa fa-search" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="blog-right-list">
+                                        <div class="row">
+                                            <div class="col-lg-4 col-4">
+                                                <div class="blog-img">
+                                                    <img src="website_naazme/static/images/blog.jpg"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-8 col-8">
+                                                <h4>05 April 2025</h4>
+                                                <h5>Spotlight on Style: Trend Index Report...</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="blog-right-list">
+                                        <div class="row">
+                                            <div class="col-lg-4 col-4">
+                                                <div class="blog-img">
+                                                    <img src="website_naazme/static/images/blog.jpg"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-8 col-8">
+                                                <h4>05 April 2025</h4>
+                                                <h5>Spotlight on Style: Trend Index Report...</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="blog-right-list">
+                                        <div class="row">
+                                            <div class="col-lg-4 col-4">
+                                                <div class="blog-img">
+                                                    <img src="website_naazme/static/images/blog.jpg"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-8 col-8">
+                                                <h4>05 April 2025</h4>
+                                                <h5>Spotlight on Style: Trend Index Report...</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item-bx01">
+                                        <h3>Categories</h3>
+                                        <ul>
+                                            <li><i class="fa fa-folder-o" aria-hidden="true"></i>Product
+                                            </li>
+                                            <li><i class="fa fa-folder-o" aria-hidden="true"></i>Ramadan
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="item-bx01">
+                                        <h3>Monthly Archive</h3>
+                                        <ul>
+                                            <li>
+                                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                                                January , 2025 (1)
+                                            </li>
+                                            <li>
+                                                <i class="fa fa-calendar" aria-hidden="true"></i>
+                                                January , 2025 (1)
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="item-bx01">
+                                        <h3>Tags</h3>
+                                        <ul class="tags">
+                                            <li>
+                                                <a href="#">Ramadan</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">Ramadan</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">Ramadan</a>
+                                            </li>
+                                            <li>
+                                                <a href="#">Ramadan</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </t>
+    </template>
+</odoo>
